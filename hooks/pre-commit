@@ -1,0 +1,5 @@
+#!/bin/sh
+# Forbidden-word guard on the index (docs/decisions.md, rule 1). Install: git config core.hooksPath hooks
+cd "$(git rev-parse --show-toplevel)" || exit 1
+PY=.venv/bin/python; [ -x "$PY" ] || PY=python3
+exec "$PY" scripts/check_forbidden_word.py --staged

@@ -27,6 +27,18 @@ only; no code is copied from it. Imported files are listed, with their SHA-256 a
 .venv/bin/python -m pytest
 ```
 
+### Forbidden-word guard (install once per clone)
+
+`docs/decisions.md` (rule 1) bans one word from file contents, file and folder names, branch names and commit
+messages. `scripts/check_forbidden_word.py` checks for it; two git hooks run it on every commit:
+
+```bash
+git config core.hooksPath hooks          # enables hooks/pre-commit (index) and hooks/commit-msg (message)
+.venv/bin/python scripts/check_forbidden_word.py --all   # whole repo: files, names, all commits, refs
+```
+
+`tests/test_forbidden_word.py` runs the whole-repository scan and checks that the hooks are installed.
+
 ## Layout
 
 - `src/raipi/`: library code (`metrics.py`).

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Forbidden-word guard on the commit message (docs/decisions.md, rule 1). Install: git config core.hooksPath hooks
+MSG=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
+cd "$(git rev-parse --show-toplevel)" || exit 1
+PY=.venv/bin/python; [ -x "$PY" ] || PY=python3
+exec "$PY" scripts/check_forbidden_word.py --msg "$MSG"
