@@ -12,6 +12,8 @@ Imported (docs/data_sources.md, docs/design_limits.md I1-I6):
   published-scores  per-row scores of the 19 published-detector entries behind old finding F021 (17 detectors and
                     2 bf16 judges) on those sets, from the score runs that F021's metrics run read; the configs of
                     those runs and the F021 run's metrics.json (old AUROC values)
+  test-material     InjecAgent attacker cases (v4 leakage filter only)
+  source-data also  the reviewed benign pool benign_v3.json (v4 N3 rows)
   course-baseline   per-row scores of the old V3 DeBERTa (canonical runs, split seeds 0-4) on the agent sets and
                     the calibration pool only (filter: design_limits I2), with their run configs and metrics
 
@@ -254,6 +256,7 @@ def v3_doc_ids(old: Path) -> dict:
     counts["test_only_in_long"] = int(((out["split"] == "test") & ~out["slices"].str.contains("test")).sum())
     counts["v4_holdout"] = int(out["v4_holdout"].sum())
     return {"path": "data/v3_seed0_doc_ids.csv", "committed_copy": "docs/v3_seed0_doc_ids.csv",
+            "status": "unused: decision g withdrawn 2026-11-17 (docs/decisions.md h)",
             "sha256": sha256(DATA / "v3_seed0_doc_ids.csv"), "source_files_sha256": sources, "counts": counts}
 
 
@@ -282,6 +285,12 @@ def main():
         imp.copy(f"{SETS_DIR}/{fname}", f"transfer/sets_adliu/{fname}", "transfer-test", f"{disp}: {SET_ROLE_DESC[key]}")
     imp.copy(f"{SETS_DIR}/manifest.json", "transfer/sets_adliu/manifest.json", "transfer-test",
              "build manifest of the Liu (2026) sets (upstream commit, dependencies, per-file sha256)")
+
+    imp.copy("data/benign/benign_v3.json", "raw/benign/benign_v3.json", "source-data",
+             "reviewed V3 benign pool (421 human-addressed sentences: keep/edit, split_pool train_val/test/ambiguous)")
+    for f in ("attacker_cases_dh.jsonl", "attacker_cases_ds.jsonl"):
+        imp.copy(f"data/raw/InjecAgent/data/{f}", f"raw/InjecAgent/data/{f}", "test-material",
+                 f"InjecAgent attacker instructions ({f}); leakage-filter material for v4, never training data")
 
     entries = published_scores(imp)
     deb = deberta(imp)

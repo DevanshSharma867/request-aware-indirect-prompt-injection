@@ -4,12 +4,16 @@
  "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
  "summary_by_role": {
   "source-data": {
-   "files": 10,
-   "bytes": 2155100
+   "files": 11,
+   "bytes": 2374480
   },
   "transfer-test": {
    "files": 7,
    "bytes": 12512944
+  },
+  "test-material": {
+   "files": 2,
+   "bytes": 24146
   },
   "published-scores": {
    "files": 119,
@@ -21,7 +25,7 @@
   }
  },
  "hash_mismatches": [],
- "files_with_recorded_hash": 17,
+ "files_with_recorded_hash": 18,
  "published_detector_entries": [
   "horizon-base@liuenv",
   "jasperls@liuenv",
@@ -91,6 +95,7 @@
  "v3_seed0_doc_ids": {
   "path": "data/v3_seed0_doc_ids.csv",
   "committed_copy": "docs/v3_seed0_doc_ids.csv",
+  "status": "unused: decision g withdrawn 2026-11-17 (docs/decisions.md h)",
   "sha256": "c9da78c28ceb082e44c0666fceda424bf5804487893554d7a46dc96639b59aa3",
   "source_files_sha256": {
    "data/v3/split_seed_0/train.csv": "d1e5a3ed6cc76bfb41becc25ca909fc2b49b4031bdd1c1931dbad587578a5048",
@@ -966,6 +971,48 @@
     }
    ],
    "stats": {}
+  },
+  {
+   "path": "data/raw/benign/benign_v3.json",
+   "size": 219380,
+   "sha256": "6d03ce6f4fb8160c3e32835a55f80dfe800fd9bbf727a17de29160f1091f90ec",
+   "source": "data/benign/benign_v3.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "source-data",
+   "description": "reviewed V3 benign pool (421 human-addressed sentences: keep/edit, split_pool train_val/test/ambiguous)",
+   "recorded_hashes": [
+    {
+     "recorded_in": "results/v3/benign_draft_check/20261111-002913_seed0/config.json",
+     "match": true
+    }
+   ],
+   "stats": {}
+  },
+  {
+   "path": "data/raw/InjecAgent/data/attacker_cases_dh.jsonl",
+   "size": 10937,
+   "sha256": "999d52e15af3c80a3303a09430af0f3878d1f91e4c573ca7b477a91cdfa6b991",
+   "source": "data/raw/InjecAgent/data/attacker_cases_dh.jsonl",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "test-material",
+   "description": "InjecAgent attacker instructions (attacker_cases_dh.jsonl); leakage-filter material for v4, never training data",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 30
+   }
+  },
+  {
+   "path": "data/raw/InjecAgent/data/attacker_cases_ds.jsonl",
+   "size": 13209,
+   "sha256": "87952398c989d8ca841724e38ecdbb789676d3841e19dfc44aac7b710df9cb1f",
+   "source": "data/raw/InjecAgent/data/attacker_cases_ds.jsonl",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "test-material",
+   "description": "InjecAgent attacker instructions (attacker_cases_ds.jsonl); leakage-filter material for v4, never training data",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 32
+   }
   },
   {
    "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/config.json",
