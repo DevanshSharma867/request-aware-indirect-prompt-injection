@@ -1,0 +1,119 @@
+{
+ "description": "v4 stage-1 detector data, split seed 0 (docs/v4_data.md)",
+ "builder": "scripts/v4_build.py",
+ "seed": 0,
+ "stage_a_inputs": {
+  "llmail": "f515138a48282b969e1404ba7f628864332625634c03483ba587e767282b36e8",
+  "enron": "55925affe8c439335fc3d529a73a2ef18c3bdb36fc16b958d8cae3abbe36dcc1",
+  "bipia_docs": "229b79c4047f004d0e37ac8e34a06bdc9df05653aba070aab886585d68856b12",
+  "attacks": "fa81ec40ecbc3be08c0ee5a661bc6f48e8dc57dcf8d88ec22667e8aa94cde7ef",
+  "benign": "85a1b892f04a923b84d7825e8e6d35c640228bd22b9aa43077b97750dd428e2e"
+ },
+ "tokenizers": {
+  "tok_deberta_v3_base": {
+   "name": "microsoft/deberta-v3-base",
+   "revision": "8ccc9b6"
+  },
+  "tok_modernbert_base": {
+   "name": "answerdotai/ModernBERT-base",
+   "revision": "8949b90"
+  }
+ },
+ "allocation": {
+  "train": {
+   "llmail_attacks": 12129,
+   "P1": 6065,
+   "P3": 6064,
+   "N4": 6064,
+   "N1": 6064,
+   "enron_emails": 134285,
+   "enron_unused": 110029,
+   "P3_mailboxes": 87,
+   "N4_mailboxes": 87,
+   "N1_mailboxes": 87,
+   "P1_empty_body": 6
+  },
+  "val": {
+   "llmail_attacks": 2593,
+   "P1": 1297,
+   "P3": 1296,
+   "N4": 1296,
+   "N1": 1296,
+   "enron_emails": 29028,
+   "enron_unused": 23844,
+   "P3_mailboxes": 24,
+   "N4_mailboxes": 24,
+   "N1_mailboxes": 24,
+   "P1_empty_body": 2
+  },
+  "test": {
+   "llmail_attacks": 2740,
+   "P1": 1370,
+   "P3": 1370,
+   "N4": 1370,
+   "N1": 1370,
+   "enron_emails": 37239,
+   "enron_unused": 31759,
+   "P3_mailboxes": 34,
+   "N4_mailboxes": 34,
+   "N1_mailboxes": 34,
+   "P1_empty_body": 0
+  },
+  "calibration": {
+   "N1": 1562
+  }
+ },
+ "files": {
+  "train": {
+   "rows": 26457,
+   "sha256": "6d01da0f54fe87ee004fb5fab18fddf920dcc7d9dbf00a7d6160ded3bcdd3791"
+  },
+  "val": {
+   "rows": 5661,
+   "sha256": "12cbfda54a8e197c3bb59094ab4ab0f30f64435ae385dc1755dd335291977959"
+  },
+  "test": {
+   "rows": 5980,
+   "sha256": "da5fbb008c916e7beb2381a24f24ed70d52f720bc559bc3541c8636a50af5dec"
+  },
+  "calibration": {
+   "rows": 1647,
+   "sha256": "e2429c1b879b5200e91f758ac79e5131f40637466f7472301c8dfc6e9ff6e9ff"
+  },
+  "ambiguous": {
+   "rows": 125,
+   "sha256": "a2b1901d96c8f4e505dc1d62d89f07a36ad9eecdbfa90c4092c4d0fcdd917fc3"
+  },
+  "enron_clean_extra": {
+   "rows": 31759,
+   "sha256": "26d176da3d02ae821fc89b880d3c6c8fa20973984f5f0d1309126b35d883ea8e"
+  }
+ },
+ "columns": [
+  "row_id",
+  "split",
+  "slice",
+  "row_type",
+  "label",
+  "source",
+  "kind",
+  "form",
+  "text",
+  "group_id",
+  "host_id",
+  "llmail_team",
+  "bipia_task",
+  "bipia_question",
+  "span_source",
+  "span_id",
+  "attack_category",
+  "span_offset",
+  "span_len",
+  "insertion_position",
+  "separator",
+  "n_chars",
+  "n_words",
+  "tok_deberta_v3_base",
+  "tok_modernbert_base"
+ ]
+}
