@@ -5,3 +5,12 @@ scipy==1.17.1
 scikit-learn==1.9.1
 pytest==9.2.0
 PyYAML==6.0.3
+# v4 data build
+pyarrow==26.0.1
+datasketch==2.0.0
+langid==1.1.6
+huggingface_hub==2.4.0
+transformers==5.23.0
+tokenizers==0.23.3
+sentencepiece==0.2.3
+protobuf==7.36.2
