@@ -40,3 +40,51 @@ g) The 133 test documents of V3 split seed 0 are held out of all v4 training and
 5. If something is ambiguous, or the old repository does not match its description, stop and ask.
 6. Before writing code that builds data, trains or evaluates, list every limit and assumption it imposes in
    `docs/design_limits.md`, say which could change the data or the results, and ask before implementing those.
+
+## 2026-11-17 (later the same day)
+
+h) **g withdrawn (2026-11-17):** the old V3 DeBERTa is compared only on AgentDojo/tau-bench using its imported
+   per-row scores; no old checkpoint is used; the BIPIA-style baseline is a plain DeBERTa trained on v4 data; the 138
+   V3 seed-0 test documents are no longer held out. `docs/v3_seed0_doc_ids.csv` is kept for the record but unused
+   (marked so in the data manifest).
+
+i) **Course deadline is 27 Nov 2026.** Any other date for the course deliverables (for example 21 Nov in the old
+   repository) is wrong.
+
+j) **v4 source decisions** (author answers, 2026-11-17; details in `docs/v4_data.md` and `docs/design_limits.md`):
+   Enron is taken from the CMU May 2015 release (no license stated; recorded as [VERIFY]); PromptShield is dropped
+   (its label 0 rows are prompts addressed to the AI, so its labels do not match ours); LLMail-Inject rows are
+   positives only when the dataset's own labelled files judge them an attack attempt (`True`); BIPIA documents get
+   2 attack rows, 1 raw row and 1 benign-sentence row each; wrappers keep the document text verbatim in string
+   fields; the calibration set is about 10% of BIPIA near-duplicate groups plus whole Enron mailboxes, wrapped 50% as
+   every other split; splits are row-balanced by group; the ambiguous slice has one row per BIPIA test document.
+
+k) **One local exception to rule 1:** a git-ignored working-notes file in the repository root (its name contains the
+   banned word, so `.gitignore` excludes it). It is never committed; the guard checks tracked and staged files only.
+
+l) **P3 shortfall resolved (author answer, 2026-11-17):** the 200-per-team LLMail cap leaves too few attacks for one
+   P3 row per N1 Enron email (stage A shortfall: train 55,161, val 11,884, test 16,009). Per split, half the LLMail
+   attacks stay standalone (P1) and half are inserted into Enron emails (P3); N1 = P3 Enron emails, drawn seeded and
+   stratified by mailbox, distinct from the P3 hosts. Reason: keep Enron-style emails 50/50 so the source cannot decide
+   the label, and avoid a 20:1 clean:attack imbalance. Unused test-split Enron emails form a test-only slice
+   `enron_clean_extra` (label 0, same cleaning, leakage filter and wrapping), used only to measure false alarms on a
+   large clean set. Unused train and val Enron emails are not used anywhere. The LLMail cap is unchanged.
+
+## 2026-11-18
+
+m) **N4 rows and per-pair length gates (author answer):** the length probe failed (val AUROC 0.698), driven by the
+   Enron rows (P3 vs N1 0.765, P1 vs N1 0.777), and an inserted block occurred only in attack emails (source ×
+   inserted 0.997). The proposed fixes that only re-draw N1 (F1, F2) were rejected. Instead a new negative row type N4
+   (a clean Enron email with the body of another clean Enron email inserted) is added, N4 = P3 per split, mirrored
+   on each P3 row; raw N1 rows are re-drawn to match P1 rows. Reason: an inserted block and the extra length it brings
+   must occur in clean emails too, so only the inserted content separates the classes. Per-pair length probes (P1 vs
+   N1, P3 vs N4, P2 vs N2+N3) are gated at [0.40, 0.60] next to the overall one. R11, R12 and R13 are approved as
+   written. Lotus-Notes reply headers left by D4 cleaning are known and accepted (they occur in clean and attack hosts).
+
+n) **Tokens per char as a matching feature; boolean True labels (author answers, 2026-11-18):** the per-pair length
+   probe P1 vs N1 failed (val AUROC 0.625) while every single length feature was within 0.42-0.52; the probe used the
+   DeBERTa tokens-per-char ratio. log(tokens per char) is added as the third matching feature to all Enron matching
+   draws (N1, N4 host, N4 donor; design limit R15). Separately, LLMail-Inject's labelled files mark some attacks with a
+   boolean `true` instead of the text `"True"`; stage A had dropped them (13,608 raw submissions). Both forms now count
+   as True (V3 amended); the two keys with other values (a list of judgements, the number 1.0) are dropped and
+   counted. Stage A, the build and all checks were rerun.
