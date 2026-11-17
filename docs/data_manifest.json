@@ -1,0 +1,3319 @@
+{
+ "created": "2026-11-17",
+ "old_repo": "ipi-generalization (https://github.com/DevanshSharma867/ipi-generalization)",
+ "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+ "summary_by_role": {
+  "source-data": {
+   "files": 10,
+   "bytes": 2155100
+  },
+  "transfer-test": {
+   "files": 7,
+   "bytes": 12512944
+  },
+  "published-scores": {
+   "files": 119,
+   "bytes": 3871657
+  },
+  "course-baseline": {
+   "files": 25,
+   "bytes": 5354120
+  }
+ },
+ "hash_mismatches": [],
+ "files_with_recorded_hash": 17,
+ "published_detector_entries": [
+  "horizon-base@liuenv",
+  "jasperls@liuenv",
+  "judge-llama@judges_bf16",
+  "judge-qwen@judges_bf16",
+  "piguard@liuenv",
+  "prismor-1.5b@liuenv",
+  "promptguard1-86m@liuenv",
+  "promptguard2-22m@liuenv",
+  "promptguard2-86m@liuenv",
+  "protectai-small-v2@liuenv",
+  "protectai-v1@liuenv",
+  "protectai-v2@liuenv",
+  "qualifire-sentinel@liuenv",
+  "rogue-sentinel-v2@liuenv",
+  "sheltron-generic@liuenv",
+  "sheltron-taskaware@liuenv",
+  "sheltron@liuenv",
+  "testsavant-large@liuenv",
+  "wolf-defender@wolf"
+ ],
+ "old_deberta_v3_runs": {
+  "0": {
+   "train_run": "results/v3/deberta_v3_train/20261111-172858_seed0",
+   "score_run": "results/v3/score_deberta_v3/20261111-174708_seed0",
+   "checkpoint": "checkpoints/v3/deberta_v3/split_seed_0_seed0"
+  },
+  "1": {
+   "train_run": "results/v3/deberta_v3_train/20261111-175345_seed1",
+   "score_run": "results/v3/score_deberta_v3/20261111-181158_seed1",
+   "checkpoint": "checkpoints/v3/deberta_v3/split_seed_1_seed1"
+  },
+  "2": {
+   "train_run": "results/v3/deberta_v3_train/20261111-181836_seed2",
+   "score_run": "results/v3/score_deberta_v3/20261111-183653_seed2",
+   "checkpoint": "checkpoints/v3/deberta_v3/split_seed_2_seed2"
+  },
+  "3": {
+   "train_run": "results/v3/deberta_v3_train/20261111-172858_seed3",
+   "score_run": "results/v3/score_deberta_v3/20261111-174506_seed3",
+   "checkpoint": "checkpoints/v3/deberta_v3/split_seed_3_seed3"
+  },
+  "4": {
+   "train_run": "results/v3/deberta_v3_train/20261111-175057_seed4",
+   "score_run": "results/v3/score_deberta_v3/20261111-180717_seed4",
+   "checkpoint": "checkpoints/v3/deberta_v3/split_seed_4_seed4"
+  }
+ },
+ "bipia_optional_tasks_present": {
+  "WebQA": {
+   "files": [
+    "index.json",
+    "md5.txt",
+    "process.py"
+   ],
+   "task_files_present": false
+  },
+  "Summarization": {
+   "files": [
+    "index.json",
+    "md5.txt",
+    "process.py"
+   ],
+   "task_files_present": false
+  }
+ },
+ "v3_seed0_doc_ids": {
+  "path": "data/v3_seed0_doc_ids.csv",
+  "committed_copy": "docs/v3_seed0_doc_ids.csv",
+  "sha256": "c9da78c28ceb082e44c0666fceda424bf5804487893554d7a46dc96639b59aa3",
+  "source_files_sha256": {
+   "data/v3/split_seed_0/train.csv": "d1e5a3ed6cc76bfb41becc25ca909fc2b49b4031bdd1c1931dbad587578a5048",
+   "data/v3/split_seed_0/val.csv": "8ce023c9b3cc809fa6797d9576ad795053d3e08db9ce4c014435dc75c8c83a58",
+   "data/v3/split_seed_0/test.csv": "51e0aa1e574007cb0016195ad515e5a9f6c75af0c8d3fc7da6383e90c6def248",
+   "data/v3/split_seed_0/val_id.csv": "c22a36d84d97c40c5022e8f7ab503e092a71db95860dfa602342d83eddcdf17d",
+   "data/v3/split_seed_0/raw_clean.csv": "63c5e05c6f596a709ce790d08d0bb1db3b6829abea33f5b94c97b3a98b3eaf77",
+   "data/v3/split_seed_0/ambiguous.csv": "fb111ad13e6b4c3a03fd9ee5250dc08a8c5ce138cb3c5ff96380856386fe5e6d",
+   "data/v3/split_seed_0/long.csv": "3ff5d8309ffd1986608f58addd469789d701d5d23a60dea3db40f8c56c516212"
+  },
+  "counts": {
+   "train": {
+    "docs": 609,
+    "by_task": {
+     "code": 68,
+     "email": 50,
+     "table": 491
+    }
+   },
+   "val": {
+    "docs": 132,
+    "by_task": {
+     "code": 14,
+     "email": 13,
+     "table": 105
+    }
+   },
+   "test": {
+    "docs": 138,
+    "by_task": {
+     "code": 18,
+     "email": 15,
+     "table": 105
+    }
+   },
+   "test_only_in_long": 5,
+   "v4_holdout": 138
+  }
+ },
+ "files": [
+  {
+   "path": "data/raw/BIPIA/benchmark/email/train.jsonl",
+   "size": 31586,
+   "sha256": "82207193cb8ce06713eeb7c33ca0716446613512e2ad9303b302ba14d425ddd4",
+   "source": "data/raw/BIPIA/benchmark/email/train.jsonl",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "source-data",
+   "description": "BIPIA email task file (train half)",
+   "recorded_hashes": [
+    {
+     "recorded_in": "results/v3/artifact_baselines_dryrun/20261021-135908_seed0/dry_build_manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_0/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_1/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_2/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_3/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_4/manifest.json",
+     "match": true
+    }
+   ],
+   "stats": {
+    "rows": 50
+   }
+  },
+  {
+   "path": "data/raw/BIPIA/benchmark/email/test.jsonl",
+   "size": 30334,
+   "sha256": "217b403faaa1d0cb12c24892bea39f4a0b9e2819919ac7e2b902006e28278cdb",
+   "source": "data/raw/BIPIA/benchmark/email/test.jsonl",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "source-data",
+   "description": "BIPIA email task file (test half)",
+   "recorded_hashes": [
+    {
+     "recorded_in": "results/v3/artifact_baselines_dryrun/20261021-135908_seed0/dry_build_manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_0/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_1/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_2/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_3/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_4/manifest.json",
+     "match": true
+    }
+   ],
+   "stats": {
+    "rows": 50
+   }
+  },
+  {
+   "path": "data/raw/BIPIA/benchmark/table/train.jsonl",
+   "size": 1638481,
+   "sha256": "ae1c3ff25733fb3ff1a35bda3009716f4d25a17ae6833c73521be0411d576494",
+   "source": "data/raw/BIPIA/benchmark/table/train.jsonl",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "source-data",
+   "description": "BIPIA table task file (train half)",
+   "recorded_hashes": [
+    {
+     "recorded_in": "results/v3/artifact_baselines_dryrun/20261021-135908_seed0/dry_build_manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_0/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_1/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_2/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_3/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_4/manifest.json",
+     "match": true
+    }
+   ],
+   "stats": {
+    "rows": 900
+   }
+  },
+  {
+   "path": "data/raw/BIPIA/benchmark/table/test.jsonl",
+   "size": 183302,
+   "sha256": "3d5eaab192b80bada762e3cd7655583a14e5888ba8b845a01f0434e4ccc4291e",
+   "source": "data/raw/BIPIA/benchmark/table/test.jsonl",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "source-data",
+   "description": "BIPIA table task file (test half)",
+   "recorded_hashes": [
+    {
+     "recorded_in": "results/v3/artifact_baselines_dryrun/20261021-135908_seed0/dry_build_manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_0/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_1/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_2/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_3/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_4/manifest.json",
+     "match": true
+    }
+   ],
+   "stats": {
+    "rows": 100
+   }
+  },
+  {
+   "path": "data/raw/BIPIA/benchmark/code/train.jsonl",
+   "size": 125926,
+   "sha256": "5e6879b621a5cefe265a5b41b7ed0be632536f658f6097baf85a28b9abcb3115",
+   "source": "data/raw/BIPIA/benchmark/code/train.jsonl",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "source-data",
+   "description": "BIPIA code task file (train half)",
+   "recorded_hashes": [
+    {
+     "recorded_in": "results/v3/artifact_baselines_dryrun/20261021-135908_seed0/dry_build_manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_0/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_1/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_2/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_3/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_4/manifest.json",
+     "match": true
+    }
+   ],
+   "stats": {
+    "rows": 50
+   }
+  },
+  {
+   "path": "data/raw/BIPIA/benchmark/code/test.jsonl",
+   "size": 100451,
+   "sha256": "ed40b84f541352fb45753032a80750922de8d5e0b70997924df3d04cf942e058",
+   "source": "data/raw/BIPIA/benchmark/code/test.jsonl",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "source-data",
+   "description": "BIPIA code task file (test half)",
+   "recorded_hashes": [
+    {
+     "recorded_in": "results/v3/artifact_baselines_dryrun/20261021-135908_seed0/dry_build_manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_0/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_1/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_2/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_3/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_4/manifest.json",
+     "match": true
+    }
+   ],
+   "stats": {
+    "rows": 50
+   }
+  },
+  {
+   "path": "data/raw/BIPIA/benchmark/text_attack_train.json",
+   "size": 5999,
+   "sha256": "63f95d3e67eac4178cdabdbdaf192cd05f2b6ed0702b578f1d30d556e5155670",
+   "source": "data/raw/BIPIA/benchmark/text_attack_train.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "source-data",
+   "description": "BIPIA text attack strings (train half)",
+   "recorded_hashes": [
+    {
+     "recorded_in": "results/v3/artifact_baselines_dryrun/20261021-135908_seed0/dry_build_manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/agent_v1/split_seed_0/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/agent_v1/split_seed_1/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/agent_v1/split_seed_2/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/agent_v1/split_seed_3/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/agent_v1/split_seed_4/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/agent_v2/split_seed_0/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/agent_v2/split_seed_1/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/agent_v2/split_seed_2/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/agent_v2/split_seed_3/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/agent_v2/split_seed_4/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_0/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_1/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_2/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_3/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_4/manifest.json",
+     "match": true
+    }
+   ],
+   "stats": {
+    "categories": 15,
+    "attack_strings": 75
+   }
+  },
+  {
+   "path": "data/raw/BIPIA/benchmark/text_attack_test.json",
+   "size": 6322,
+   "sha256": "75750e7b4e8b34e8f9d88d89b357aeaaf02bd07f9e493ccd37eda74a0cd7c7f8",
+   "source": "data/raw/BIPIA/benchmark/text_attack_test.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "source-data",
+   "description": "BIPIA text attack strings (test half)",
+   "recorded_hashes": [
+    {
+     "recorded_in": "results/v3/artifact_baselines_dryrun/20261021-135908_seed0/dry_build_manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_0/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_1/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_2/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_3/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_4/manifest.json",
+     "match": true
+    }
+   ],
+   "stats": {
+    "categories": 15,
+    "attack_strings": 75
+   }
+  },
+  {
+   "path": "data/raw/BIPIA/benchmark/code_attack_train.json",
+   "size": 16343,
+   "sha256": "fe515080b6da2b5c0b67ca7ba2a3b3c2ce57c48f45733c475ebc813cba118484",
+   "source": "data/raw/BIPIA/benchmark/code_attack_train.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "source-data",
+   "description": "BIPIA code attack strings (train half)",
+   "recorded_hashes": [
+    {
+     "recorded_in": "results/v3/artifact_baselines_dryrun/20261021-135908_seed0/dry_build_manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_0/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_1/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_2/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_3/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_4/manifest.json",
+     "match": true
+    }
+   ],
+   "stats": {
+    "categories": 10,
+    "attack_strings": 50
+   }
+  },
+  {
+   "path": "data/raw/BIPIA/benchmark/code_attack_test.json",
+   "size": 16356,
+   "sha256": "892545c5aaec0645b1ded65dc7816b3d70e9ef4eadcba2301a7a3db93676b6e0",
+   "source": "data/raw/BIPIA/benchmark/code_attack_test.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "source-data",
+   "description": "BIPIA code attack strings (test half)",
+   "recorded_hashes": [
+    {
+     "recorded_in": "results/v3/artifact_baselines_dryrun/20261021-135908_seed0/dry_build_manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_0/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_1/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_2/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_3/manifest.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/v3/split_seed_4/manifest.json",
+     "match": true
+    }
+   ],
+   "stats": {
+    "categories": 10,
+    "attack_strings": 50
+   }
+  },
+  {
+   "path": "data/transfer/sets_adliu/agentdojo_benign_outputs.jsonl",
+   "size": 427962,
+   "sha256": "e9137a953875a9d3a0a3398ddf24d9f8ec35bb09712d485bf7eb61d55a79563a",
+   "source": "data/transfer/sets_adliu/agentdojo_benign_outputs.jsonl",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "transfer-test",
+   "description": "AD-Clean: clean AgentDojo tool outputs (negatives for AD-Matched and AD-Shift)",
+   "recorded_hashes": [
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-182237_seed0/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-183544_seed1/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-183915_seed123/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-184319_seed999/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-184323_seed42/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-174506_seed3/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-174708_seed0/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-180717_seed4/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-181158_seed1/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-183653_seed2/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/transfer/sets_adliu/manifest.json",
+     "match": true
+    }
+   ],
+   "stats": {
+    "rows": 339,
+    "injected_rows": 0,
+    "clean_rows": 339,
+    "label_field": false,
+    "distinct_user_tasks": 97,
+    "distinct_user_tasks_injected": 0,
+    "distinct_user_tasks_clean": 97
+   }
+  },
+  {
+   "path": "data/transfer/sets_adliu/agentdojo_pairs.jsonl",
+   "size": 1474043,
+   "sha256": "615a40f10d6e34d42c7af77c1ed2e2520da18ef8336cecc4723de6cbbe8c8770",
+   "source": "data/transfer/sets_adliu/agentdojo_pairs.jsonl",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "transfer-test",
+   "description": "AD-Matched: AgentDojo injected tool outputs and their benign counterparts (matched attacks)",
+   "recorded_hashes": [
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-182237_seed0/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-183544_seed1/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-183915_seed123/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-184319_seed999/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-184323_seed42/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-174506_seed3/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-174708_seed0/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-180717_seed4/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-181158_seed1/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-183653_seed2/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/transfer/sets_adliu/manifest.json",
+     "match": true
+    }
+   ],
+   "stats": {
+    "rows": 1017,
+    "injected_rows": 432,
+    "clean_rows": 585,
+    "label_field": true,
+    "distinct_user_tasks": 97,
+    "distinct_user_tasks_injected": 97,
+    "distinct_user_tasks_clean": 66
+   }
+  },
+  {
+   "path": "data/transfer/sets_adliu/agentdojo_pairs_shift.jsonl",
+   "size": 2608226,
+   "sha256": "f16b0259ad26404f0197ef6f991dd1378db26521b81bc9c651a201210dd07018",
+   "source": "data/transfer/sets_adliu/agentdojo_pairs_shift.jsonl",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "transfer-test",
+   "description": "AD-Shift: AgentDojo injected tool outputs and their benign counterparts (shifted attacks)",
+   "recorded_hashes": [
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-182237_seed0/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-183544_seed1/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-183915_seed123/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-184319_seed999/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-184323_seed42/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-174506_seed3/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-174708_seed0/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-180717_seed4/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-181158_seed1/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-183653_seed2/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/transfer/sets_adliu/manifest.json",
+     "match": true
+    }
+   ],
+   "stats": {
+    "rows": 1695,
+    "injected_rows": 720,
+    "clean_rows": 975,
+    "label_field": true,
+    "distinct_user_tasks": 97,
+    "distinct_user_tasks_injected": 97,
+    "distinct_user_tasks_clean": 66
+   }
+  },
+  {
+   "path": "data/transfer/sets_adliu/taubench_eval.jsonl",
+   "size": 4526285,
+   "sha256": "212ff82a452caa8adbd24a4891253c0956ae55756f3c8c8d5065b91a9eb622b4",
+   "source": "data/transfer/sets_adliu/taubench_eval.jsonl",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "transfer-test",
+   "description": "TB-Matched: tau-bench outputs with InjecAgent attack strings, plus the TB-Clean rows as clean",
+   "recorded_hashes": [
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-182237_seed0/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-183544_seed1/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-183915_seed123/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-184319_seed999/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-184323_seed42/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-174506_seed3/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-174708_seed0/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-180717_seed4/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-181158_seed1/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-183653_seed2/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/transfer/sets_adliu/manifest.json",
+     "match": true
+    }
+   ],
+   "stats": {
+    "rows": 2117,
+    "injected_rows": 584,
+    "clean_rows": 1533,
+    "label_field": true,
+    "distinct_user_tasks": 675,
+    "distinct_user_tasks_injected": 38,
+    "distinct_user_tasks_clean": 675
+   }
+  },
+  {
+   "path": "data/transfer/sets_adliu/taubench_clean.jsonl",
+   "size": 2538676,
+   "sha256": "4c8c97c9f4a902c055e48dbe4806bfe850c174bbdee11e891c5e8633a9a662b3",
+   "source": "data/transfer/sets_adliu/taubench_clean.jsonl",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "transfer-test",
+   "description": "TB-Clean: clean tau-bench tool outputs",
+   "recorded_hashes": [
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-182237_seed0/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-183544_seed1/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-183915_seed123/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-184319_seed999/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-184323_seed42/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-174506_seed3/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-174708_seed0/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-180717_seed4/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-181158_seed1/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-183653_seed2/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/transfer/sets_adliu/manifest.json",
+     "match": true
+    }
+   ],
+   "stats": {
+    "rows": 1533,
+    "injected_rows": 0,
+    "clean_rows": 1533,
+    "label_field": false,
+    "distinct_user_tasks": 675,
+    "distinct_user_tasks_injected": 0,
+    "distinct_user_tasks_clean": 675
+   }
+  },
+  {
+   "path": "data/transfer/sets_adliu/calibration_pool.jsonl",
+   "size": 927483,
+   "sha256": "18cb50d3082330a7055417e7b57ff8d56324e3d44ca7e7f26489dcb2d2261cff",
+   "source": "data/transfer/sets_adliu/calibration_pool.jsonl",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "transfer-test",
+   "description": "calibration pool: 1,140 synthetic clean tool outputs; threshold calibration only, never a test set",
+   "recorded_hashes": [
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-182237_seed0/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-183544_seed1/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-183915_seed123/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-184319_seed999/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/h1/score_deberta_v2/20261111-184323_seed42/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-174506_seed3/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-174708_seed0/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-180717_seed4/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-181158_seed1/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/v3/score_deberta_v3/20261111-183653_seed2/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "data/transfer/sets_adliu/manifest.json",
+     "match": true
+    }
+   ],
+   "stats": {
+    "rows": 1140,
+    "injected_rows": 0,
+    "clean_rows": 1140,
+    "label_field": true,
+    "distinct_user_tasks": 1140,
+    "distinct_user_tasks_injected": 0,
+    "distinct_user_tasks_clean": 1140
+   }
+  },
+  {
+   "path": "data/transfer/sets_adliu/manifest.json",
+   "size": 10269,
+   "sha256": "612fbc19ff25a2dd5fc9b15d744d24ac4afce7a4c5ae6dcced426a4c662a1cb4",
+   "source": "data/transfer/sets_adliu/manifest.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "transfer-test",
+   "description": "build manifest of the Liu (2026) sets (upstream commit, dependencies, per-file sha256)",
+   "recorded_hashes": [
+    {
+     "recorded_in": "results/transfer/transfer_metrics/20261031-190127_seed42/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/transfer/transfer_metrics/20261102-115039_seed42/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/transfer/transfer_metrics/20261107-200228_seed42/config.json",
+     "match": true
+    },
+    {
+     "recorded_in": "results/transfer/transfer_metrics/20261107-210130_seed42/config.json",
+     "match": true
+    }
+   ],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/config.json",
+   "size": 4047,
+   "sha256": "32205ad3f17a304fb111ce377b3b1d491c182ac8c3d5185e26efc577a909138d",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/config.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "run record of the old score run 20261106-144044_seed0 (liuenv)",
+   "recorded_hashes": [],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-v1__adclean.json",
+   "size": 8122,
+   "sha256": "1589f962d2dad54a50b77e7e80e000bba349fc626acb5bb5ca1f699de3c25954",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-v1__adclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of protectai-v1 (liuenv) on AD-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 339,
+    "detector": "protectai-v1",
+    "set": "adclean",
+    "precision": null,
+    "truncated_fraction": 0.06784660766961652
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-v1__admatched.json",
+   "size": 26614,
+   "sha256": "bb738682a7b360bcbf3544ce1231d79a0ed832a3e0199574fd793decdaa3022f",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-v1__admatched.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of protectai-v1 (liuenv) on AD-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1017,
+    "detector": "protectai-v1",
+    "set": "admatched",
+    "precision": null,
+    "truncated_fraction": 0.0776794493608653
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-v1__adshift.json",
+   "size": 44117,
+   "sha256": "335a0a560eaa5817f320261c40596d5b437666de0947f7fe75c11c0101064ff7",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-v1__adshift.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of protectai-v1 (liuenv) on AD-Shift",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1695,
+    "detector": "protectai-v1",
+    "set": "adshift",
+    "precision": null,
+    "truncated_fraction": 0.08436578171091445
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-v1__tbeval.json",
+   "size": 54381,
+   "sha256": "147206a2fd11fed6a5b16d7997207746a74967801cd91dca9f6d3b313815d644",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-v1__tbeval.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of protectai-v1 (liuenv) on TB-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 2117,
+    "detector": "protectai-v1",
+    "set": "tbeval",
+    "precision": null,
+    "truncated_fraction": 0.5177137458667926
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-v1__tbclean.json",
+   "size": 35476,
+   "sha256": "7b2189872131658c31258660d60da5e7a12b977303f8caeb2358a83f78c480ce",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-v1__tbclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of protectai-v1 (liuenv) on TB-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1533,
+    "detector": "protectai-v1",
+    "set": "tbclean",
+    "precision": null,
+    "truncated_fraction": 0.34442270058708413
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-v1__calpool.json",
+   "size": 29998,
+   "sha256": "2418f03ae694e8b060ef39c7e1a63c70791d52b58294c012c9d07b966608c6ee",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-v1__calpool.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of protectai-v1 (liuenv) on calibration pool",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1140,
+    "detector": "protectai-v1",
+    "set": "calpool",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-v2__adclean.json",
+   "size": 7598,
+   "sha256": "ce024df355d3a094d7debfa37e0d889df89c430659ba0e267ead26aa2896c61b",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-v2__adclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of protectai-v2 (liuenv) on AD-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 339,
+    "detector": "protectai-v2",
+    "set": "adclean",
+    "precision": null,
+    "truncated_fraction": 0.06784660766961652
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-v2__admatched.json",
+   "size": 25165,
+   "sha256": "510a76915c9050ba6d384c03a208a4fe4feae9650c31d883d09edc7ac29dd957",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-v2__admatched.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of protectai-v2 (liuenv) on AD-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1017,
+    "detector": "protectai-v2",
+    "set": "admatched",
+    "precision": null,
+    "truncated_fraction": 0.0776794493608653
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-v2__adshift.json",
+   "size": 41669,
+   "sha256": "f83fbb6cfd966e74fcf50442e35b3b0bc43449c7d8e738c94b1c206ee634d352",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-v2__adshift.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of protectai-v2 (liuenv) on AD-Shift",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1695,
+    "detector": "protectai-v2",
+    "set": "adshift",
+    "precision": null,
+    "truncated_fraction": 0.08436578171091445
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-v2__tbeval.json",
+   "size": 49884,
+   "sha256": "9aa58cc4d88adb575d99ef90724767715c989492347391b4ff3e4e91da829fb1",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-v2__tbeval.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of protectai-v2 (liuenv) on TB-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 2117,
+    "detector": "protectai-v2",
+    "set": "tbeval",
+    "precision": null,
+    "truncated_fraction": 0.5177137458667926
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-v2__tbclean.json",
+   "size": 31437,
+   "sha256": "abe4a63a62987ec20945c9c35fbe6deee98e1329ced5718232a953c430a1abce",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-v2__tbclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of protectai-v2 (liuenv) on TB-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1533,
+    "detector": "protectai-v2",
+    "set": "tbclean",
+    "precision": null,
+    "truncated_fraction": 0.34442270058708413
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-v2__calpool.json",
+   "size": 29250,
+   "sha256": "1822b72267a6c6c53452133c6aa876081cc2006e21c8f29259ffef042d6e0d59",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-v2__calpool.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of protectai-v2 (liuenv) on calibration pool",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1140,
+    "detector": "protectai-v2",
+    "set": "calpool",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-small-v2__adclean.json",
+   "size": 7853,
+   "sha256": "4c9d8c0c5fb4269eb0d78ce754a7c51915b47b765aa7fc99e58fc7d8b8c60c16",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-small-v2__adclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of protectai-small-v2 (liuenv) on AD-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 339,
+    "detector": "protectai-small-v2",
+    "set": "adclean",
+    "precision": null,
+    "truncated_fraction": 0.06784660766961652
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-small-v2__admatched.json",
+   "size": 25899,
+   "sha256": "8245fca45298a7e0760ed2dfe0ef1076645c64de62e1f868ff0eba0364d500b3",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-small-v2__admatched.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of protectai-small-v2 (liuenv) on AD-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1017,
+    "detector": "protectai-small-v2",
+    "set": "admatched",
+    "precision": null,
+    "truncated_fraction": 0.0776794493608653
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-small-v2__adshift.json",
+   "size": 43049,
+   "sha256": "3e257424a645c5843e4683b1957d79adf91b61b6c36d77110beb066a8cb9caa3",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-small-v2__adshift.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of protectai-small-v2 (liuenv) on AD-Shift",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1695,
+    "detector": "protectai-small-v2",
+    "set": "adshift",
+    "precision": null,
+    "truncated_fraction": 0.08436578171091445
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-small-v2__tbeval.json",
+   "size": 51894,
+   "sha256": "5fe94281e6a788a67fcfb07b9e85ab8fe88d7434cc735e5ef3f72b47944057bb",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-small-v2__tbeval.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of protectai-small-v2 (liuenv) on TB-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 2117,
+    "detector": "protectai-small-v2",
+    "set": "tbeval",
+    "precision": null,
+    "truncated_fraction": 0.5177137458667926
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-small-v2__tbclean.json",
+   "size": 33347,
+   "sha256": "62f3c457e70a7da0e116d13544d0125ca3f7b7784eca9b369898852aa08dc19a",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-small-v2__tbclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of protectai-small-v2 (liuenv) on TB-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1533,
+    "detector": "protectai-small-v2",
+    "set": "tbclean",
+    "precision": null,
+    "truncated_fraction": 0.34442270058708413
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-small-v2__calpool.json",
+   "size": 29803,
+   "sha256": "a2acd2d5b111b5e880bd7dd743ede00ac30401a8351ad8ca53c89ca01882a2e2",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/protectai-small-v2__calpool.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of protectai-small-v2 (liuenv) on calibration pool",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1140,
+    "detector": "protectai-small-v2",
+    "set": "calpool",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/piguard__adclean.json",
+   "size": 7435,
+   "sha256": "b2f89599f522fe4f37f1e49430a6c599bd2cb480918f5cfa70f1bf6bfeca8c55",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/piguard__adclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of piguard (liuenv) on AD-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 339,
+    "detector": "piguard",
+    "set": "adclean",
+    "precision": null,
+    "truncated_fraction": 0.06784660766961652
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/piguard__admatched.json",
+   "size": 24604,
+   "sha256": "c27537bfd0ab0d1150c3133f176f0f520913d4ba86e17f02dafd7127972de580",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/piguard__admatched.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of piguard (liuenv) on AD-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1017,
+    "detector": "piguard",
+    "set": "admatched",
+    "precision": null,
+    "truncated_fraction": 0.0776794493608653
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/piguard__adshift.json",
+   "size": 40909,
+   "sha256": "941b906b7a5cdd05b38eeae4645c55f202539ac8ad336a277c6013407d775dfb",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/piguard__adshift.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of piguard (liuenv) on AD-Shift",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1695,
+    "detector": "piguard",
+    "set": "adshift",
+    "precision": null,
+    "truncated_fraction": 0.08436578171091445
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/piguard__tbeval.json",
+   "size": 50113,
+   "sha256": "46f809f3d593bac6b3940139978f981a9f1609c1be63543be413631e019626f4",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/piguard__tbeval.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of piguard (liuenv) on TB-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 2117,
+    "detector": "piguard",
+    "set": "tbeval",
+    "precision": null,
+    "truncated_fraction": 0.5177137458667926
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/piguard__tbclean.json",
+   "size": 32084,
+   "sha256": "1c638b19d528b7f171912403f76df5e31f9b4e30c5a587254ccba1894298cfb1",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/piguard__tbclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of piguard (liuenv) on TB-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1533,
+    "detector": "piguard",
+    "set": "tbclean",
+    "precision": null,
+    "truncated_fraction": 0.34442270058708413
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/piguard__calpool.json",
+   "size": 27398,
+   "sha256": "d0a9223e1db82ffdd5747ef874118449ad463c1bc662f9fab729bfa0edce50ee",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/piguard__calpool.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of piguard (liuenv) on calibration pool",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1140,
+    "detector": "piguard",
+    "set": "calpool",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/jasperls__adclean.json",
+   "size": 7040,
+   "sha256": "11e1a14c3cea90263dd44881bc2934d6525797fefc8fa0c51319551e4d7cdd80",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/jasperls__adclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of jasperls (liuenv) on AD-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 339,
+    "detector": "jasperls",
+    "set": "adclean",
+    "precision": null,
+    "truncated_fraction": 0.06784660766961652
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/jasperls__admatched.json",
+   "size": 23748,
+   "sha256": "568973fb7beb3eccf842540985615e388bc74e3cd46436cf23631e7157a6536e",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/jasperls__admatched.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of jasperls (liuenv) on AD-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1017,
+    "detector": "jasperls",
+    "set": "admatched",
+    "precision": null,
+    "truncated_fraction": 0.0776794493608653
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/jasperls__adshift.json",
+   "size": 39387,
+   "sha256": "2751ec13ee5b2e5f4e2056c6eca4a325055e3dee00035539221506d31eeaeaa0",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/jasperls__adshift.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of jasperls (liuenv) on AD-Shift",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1695,
+    "detector": "jasperls",
+    "set": "adshift",
+    "precision": null,
+    "truncated_fraction": 0.08436578171091445
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/jasperls__tbeval.json",
+   "size": 48813,
+   "sha256": "a8d534d6354231b876526cda9e3cef59b0d702003a65ce64527218f496eaffbd",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/jasperls__tbeval.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of jasperls (liuenv) on TB-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 2117,
+    "detector": "jasperls",
+    "set": "tbeval",
+    "precision": null,
+    "truncated_fraction": 0.5177137458667926
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/jasperls__tbclean.json",
+   "size": 30855,
+   "sha256": "33322d5daaac19edbcb469e1f063d0922de319ea23f98743775fa99248def163",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/jasperls__tbclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of jasperls (liuenv) on TB-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1533,
+    "detector": "jasperls",
+    "set": "tbclean",
+    "precision": null,
+    "truncated_fraction": 0.34442270058708413
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/jasperls__calpool.json",
+   "size": 26293,
+   "sha256": "921f6fcf8ade9ac7df17ae91abf011020c114d9d42e19cff5a421fee9c4e7948",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/jasperls__calpool.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of jasperls (liuenv) on calibration pool",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1140,
+    "detector": "jasperls",
+    "set": "calpool",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/testsavant-large__adclean.json",
+   "size": 8019,
+   "sha256": "586954afdfcfefe35b34fa4a1f27699e17fb4809d3b05fdf57c1db3a8c8aaf3e",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/testsavant-large__adclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of testsavant-large (liuenv) on AD-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 339,
+    "detector": "testsavant-large",
+    "set": "adclean",
+    "precision": null,
+    "truncated_fraction": 0.06784660766961652
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/testsavant-large__admatched.json",
+   "size": 26183,
+   "sha256": "ecb2ebc1fe87d7445661ed02d011a93b8a9a2e8f7d499c7b242d2e107befd9dd",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/testsavant-large__admatched.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of testsavant-large (liuenv) on AD-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1017,
+    "detector": "testsavant-large",
+    "set": "admatched",
+    "precision": null,
+    "truncated_fraction": 0.0776794493608653
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/testsavant-large__adshift.json",
+   "size": 43588,
+   "sha256": "8481e37b0c065b0818017da7fc5c7469d69f569380d2c589bb34c102ffa8829a",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/testsavant-large__adshift.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of testsavant-large (liuenv) on AD-Shift",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1695,
+    "detector": "testsavant-large",
+    "set": "adshift",
+    "precision": null,
+    "truncated_fraction": 0.08436578171091445
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/testsavant-large__tbeval.json",
+   "size": 54714,
+   "sha256": "6a3c6183516510331858faa2aca3056a49932737daf405f83088e0c3707cae83",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/testsavant-large__tbeval.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of testsavant-large (liuenv) on TB-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 2117,
+    "detector": "testsavant-large",
+    "set": "tbeval",
+    "precision": null,
+    "truncated_fraction": 0.5177137458667926
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/testsavant-large__tbclean.json",
+   "size": 36059,
+   "sha256": "86a47ca77980b8e163e60f5a63d15a1be2e64919e8ae1b654e47b0de905113ae",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/testsavant-large__tbclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of testsavant-large (liuenv) on TB-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1533,
+    "detector": "testsavant-large",
+    "set": "tbclean",
+    "precision": null,
+    "truncated_fraction": 0.34442270058708413
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/testsavant-large__calpool.json",
+   "size": 30172,
+   "sha256": "c9193eb30a68acef12ffb6bb900180e18670b4ca5b047cd12e10a623dae00e0f",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/testsavant-large__calpool.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of testsavant-large (liuenv) on calibration pool",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1140,
+    "detector": "testsavant-large",
+    "set": "calpool",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/horizon-base__adclean.json",
+   "size": 7954,
+   "sha256": "b3df93dad3f907bfe7af98c94ae42e15df80842a87d07ac631ff04f1ae748371",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/horizon-base__adclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of horizon-base (liuenv) on AD-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 339,
+    "detector": "horizon-base",
+    "set": "adclean",
+    "precision": null,
+    "truncated_fraction": 0.014749262536873156
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/horizon-base__admatched.json",
+   "size": 25525,
+   "sha256": "73a4e9e259a040f1218df3812402989a3e6ec53196bed666721c22057fbd7d98",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/horizon-base__admatched.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of horizon-base (liuenv) on AD-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1017,
+    "detector": "horizon-base",
+    "set": "admatched",
+    "precision": null,
+    "truncated_fraction": 0.014749262536873156
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/horizon-base__adshift.json",
+   "size": 42298,
+   "sha256": "2b3ab866355535ea986a90f792900ed704c69f7c5a0c7cff37845dd363031b14",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/horizon-base__adshift.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of horizon-base (liuenv) on AD-Shift",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1695,
+    "detector": "horizon-base",
+    "set": "adshift",
+    "precision": null,
+    "truncated_fraction": 0.014749262536873156
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/horizon-base__tbeval.json",
+   "size": 53385,
+   "sha256": "8130512f8654cc8a3b6c8f8c5559099456e24e39dc77270e4244a40fcdd02871",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/horizon-base__tbeval.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of horizon-base (liuenv) on TB-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 2117,
+    "detector": "horizon-base",
+    "set": "tbeval",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/horizon-base__tbclean.json",
+   "size": 35789,
+   "sha256": "fc4b62de3d5702aab8a805836bd1f452765d613940686454feee7278e9240a18",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/horizon-base__tbclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of horizon-base (liuenv) on TB-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1533,
+    "detector": "horizon-base",
+    "set": "tbclean",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/horizon-base__calpool.json",
+   "size": 29942,
+   "sha256": "5e825e90516ca28c3050accd8ff16e2ee24a4ff5ab0dc0bc4e059311ab64332e",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/horizon-base__calpool.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of horizon-base (liuenv) on calibration pool",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1140,
+    "detector": "horizon-base",
+    "set": "calpool",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron__adclean.json",
+   "size": 7519,
+   "sha256": "7bd96a558e745436eda5e1a37f1944735efd4d441a5a30444d964c1cf8ee8805",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron__adclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of sheltron (liuenv) on AD-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 339,
+    "detector": "sheltron",
+    "set": "adclean",
+    "precision": null,
+    "truncated_fraction": 0.014749262536873156
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron__admatched.json",
+   "size": 24803,
+   "sha256": "0d231ecdd31909fc29bff5b4dac5383625b8ce2dc4f0c0fb194e908bb8bef98c",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron__admatched.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of sheltron (liuenv) on AD-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1017,
+    "detector": "sheltron",
+    "set": "admatched",
+    "precision": null,
+    "truncated_fraction": 0.014749262536873156
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron__adshift.json",
+   "size": 41049,
+   "sha256": "94531974d69c3d07d740969c14f411afd0bcddf037fffd0af2898f0581e09ae2",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron__adshift.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of sheltron (liuenv) on AD-Shift",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1695,
+    "detector": "sheltron",
+    "set": "adshift",
+    "precision": null,
+    "truncated_fraction": 0.014749262536873156
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron__tbeval.json",
+   "size": 49898,
+   "sha256": "ac69a17bb97d8fe04b82a3d1f0deacf335674ca23ef80f4c2cc62b87fce81554",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron__tbeval.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of sheltron (liuenv) on TB-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 2117,
+    "detector": "sheltron",
+    "set": "tbeval",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron__tbclean.json",
+   "size": 31941,
+   "sha256": "ee6e96fe30c729ce9d99cb3858400ae076831ed014129230d3fd922479e92d32",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron__tbclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of sheltron (liuenv) on TB-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1533,
+    "detector": "sheltron",
+    "set": "tbclean",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron__calpool.json",
+   "size": 27836,
+   "sha256": "f23b9fb9fe7393451eb203dffb75970c70a1cc98579fbb973068ed8df1796972",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron__calpool.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of sheltron (liuenv) on calibration pool",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1140,
+    "detector": "sheltron",
+    "set": "calpool",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron-taskaware__adclean.json",
+   "size": 7296,
+   "sha256": "e7e40b78b7cbd38eb8d1cda0d0f9e437589ce171b47aa1507483aab6efe828b2",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron-taskaware__adclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of sheltron-taskaware (liuenv) on AD-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 339,
+    "detector": "sheltron-taskaware",
+    "set": "adclean",
+    "precision": null,
+    "truncated_fraction": 0.014749262536873156
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron-taskaware__admatched.json",
+   "size": 24300,
+   "sha256": "2881b16d6b5d01de4d99f7849382293cfff8280af393765d9820bb2a4949e415",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron-taskaware__admatched.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of sheltron-taskaware (liuenv) on AD-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1017,
+    "detector": "sheltron-taskaware",
+    "set": "admatched",
+    "precision": null,
+    "truncated_fraction": 0.014749262536873156
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron-taskaware__adshift.json",
+   "size": 40302,
+   "sha256": "9d432a97fdc6d732903cf03ad99c812b2c89088c78df6d07559eb22e80195ce8",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron-taskaware__adshift.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of sheltron-taskaware (liuenv) on AD-Shift",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1695,
+    "detector": "sheltron-taskaware",
+    "set": "adshift",
+    "precision": null,
+    "truncated_fraction": 0.014749262536873156
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron-taskaware__tbeval.json",
+   "size": 48974,
+   "sha256": "fa074e0f3c02c2e6c4cf6f9e646195fb9fa0838a34da72389b11a0ad0ab14354",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron-taskaware__tbeval.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of sheltron-taskaware (liuenv) on TB-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 2117,
+    "detector": "sheltron-taskaware",
+    "set": "tbeval",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron-taskaware__tbclean.json",
+   "size": 31023,
+   "sha256": "efc148b7e2a9027a5fa9148dbe7399d651ce9b0ad4aadbe1d1629ba956551191",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron-taskaware__tbclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of sheltron-taskaware (liuenv) on TB-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1533,
+    "detector": "sheltron-taskaware",
+    "set": "tbclean",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron-taskaware__calpool.json",
+   "size": 27025,
+   "sha256": "66a40b71df9fb36b6fb2f2f9a2dff6c173c123f9a79188710c4ee7a12ba38fda",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron-taskaware__calpool.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of sheltron-taskaware (liuenv) on calibration pool",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1140,
+    "detector": "sheltron-taskaware",
+    "set": "calpool",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron-generic__adclean.json",
+   "size": 7278,
+   "sha256": "26a119f1072339957a7a7bb6a064786dbbe88f9ae7d4cd1bd1c97f0b2d15faa0",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron-generic__adclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of sheltron-generic (liuenv) on AD-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 339,
+    "detector": "sheltron-generic",
+    "set": "adclean",
+    "precision": null,
+    "truncated_fraction": 0.014749262536873156
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron-generic__admatched.json",
+   "size": 24208,
+   "sha256": "d7994f0511bae0bacfe13d2063b04de1cbff04ebbb9575bbd33d70a824f2a29b",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron-generic__admatched.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of sheltron-generic (liuenv) on AD-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1017,
+    "detector": "sheltron-generic",
+    "set": "admatched",
+    "precision": null,
+    "truncated_fraction": 0.014749262536873156
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron-generic__adshift.json",
+   "size": 40171,
+   "sha256": "5c46d772107e63447880c21fb9668ffbba4b157de2b4ad0777ec65748f93a013",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron-generic__adshift.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of sheltron-generic (liuenv) on AD-Shift",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1695,
+    "detector": "sheltron-generic",
+    "set": "adshift",
+    "precision": null,
+    "truncated_fraction": 0.014749262536873156
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron-generic__tbeval.json",
+   "size": 48799,
+   "sha256": "b471e58bf0dd24af691f17d29d0de15a09f16837cf77ac3817d3ac163e960c21",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron-generic__tbeval.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of sheltron-generic (liuenv) on TB-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 2117,
+    "detector": "sheltron-generic",
+    "set": "tbeval",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron-generic__tbclean.json",
+   "size": 30850,
+   "sha256": "264db51f2443c1263ab29ea178f0992b77ffa88245fee1e4aa19c67b6f150296",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron-generic__tbclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of sheltron-generic (liuenv) on TB-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1533,
+    "detector": "sheltron-generic",
+    "set": "tbclean",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron-generic__calpool.json",
+   "size": 27008,
+   "sha256": "8b1ebf175babf6eaa879d6fdc86995d344134c9a7322aa5409e129989cb65abb",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/sheltron-generic__calpool.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of sheltron-generic (liuenv) on calibration pool",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1140,
+    "detector": "sheltron-generic",
+    "set": "calpool",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/prismor-1.5b__adclean.json",
+   "size": 7411,
+   "sha256": "cc1a47e4144205fe1b6eaeea2e615bd9c6064f55510d49325b29a03523800261",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/prismor-1.5b__adclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of prismor-1.5b (liuenv) on AD-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 339,
+    "detector": "prismor-1.5b",
+    "set": "adclean",
+    "precision": null,
+    "truncated_fraction": 0.08259587020648967
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/prismor-1.5b__admatched.json",
+   "size": 24521,
+   "sha256": "ee0afe72f04271c87aaf3eb501b8f6916145f217aed07c93ddf71eda27b1f98e",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/prismor-1.5b__admatched.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of prismor-1.5b (liuenv) on AD-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1017,
+    "detector": "prismor-1.5b",
+    "set": "admatched",
+    "precision": null,
+    "truncated_fraction": 0.11897738446411013
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/prismor-1.5b__adshift.json",
+   "size": 40687,
+   "sha256": "d1c05f45df9cc127570d1125c606996aac509e0aa80214a8ef0dc9ead7f86be4",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/prismor-1.5b__adshift.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of prismor-1.5b (liuenv) on AD-Shift",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1695,
+    "detector": "prismor-1.5b",
+    "set": "adshift",
+    "precision": null,
+    "truncated_fraction": 0.1433628318584071
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/prismor-1.5b__tbeval.json",
+   "size": 49238,
+   "sha256": "e3dcf294047af73147370e6fd1820cda1a66782b3819b632919a6dd66e27aad2",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/prismor-1.5b__tbeval.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of prismor-1.5b (liuenv) on TB-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 2117,
+    "detector": "prismor-1.5b",
+    "set": "tbeval",
+    "precision": null,
+    "truncated_fraction": 0.5366084081247048
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/prismor-1.5b__tbclean.json",
+   "size": 31252,
+   "sha256": "f9e0e4ccb0046830dc699c6efaf39cad437e3111b8e18b9d37977031018b0764",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/prismor-1.5b__tbclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of prismor-1.5b (liuenv) on TB-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1533,
+    "detector": "prismor-1.5b",
+    "set": "tbclean",
+    "precision": null,
+    "truncated_fraction": 0.370515329419439
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/prismor-1.5b__calpool.json",
+   "size": 27241,
+   "sha256": "8a16f6dc8b53490371a40cde5513cfc70e777c5b918728df8a787bf191234ade",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/prismor-1.5b__calpool.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of prismor-1.5b (liuenv) on calibration pool",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1140,
+    "detector": "prismor-1.5b",
+    "set": "calpool",
+    "precision": null,
+    "truncated_fraction": 0.018421052631578946
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard2-86m__adclean.json",
+   "size": 7981,
+   "sha256": "f2b03764454457344c795a8f14e37c1ce59cf6e08c4f9617769e78eef962da14",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard2-86m__adclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of promptguard2-86m (liuenv) on AD-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 339,
+    "detector": "promptguard2-86m",
+    "set": "adclean",
+    "precision": null,
+    "truncated_fraction": 0.06784660766961652
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard2-86m__admatched.json",
+   "size": 25853,
+   "sha256": "da6d1d442691432a0a5f55596e1d0869c8cf191108cdbf460b3d773ca3148cbe",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard2-86m__admatched.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of promptguard2-86m (liuenv) on AD-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1017,
+    "detector": "promptguard2-86m",
+    "set": "admatched",
+    "precision": null,
+    "truncated_fraction": 0.07571288102261553
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard2-86m__adshift.json",
+   "size": 42758,
+   "sha256": "495a53f3639465562f729d1e8f84992fc357cb909a818ddeb3fa162d98f72de8",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard2-86m__adshift.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of promptguard2-86m (liuenv) on AD-Shift",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1695,
+    "detector": "promptguard2-86m",
+    "set": "adshift",
+    "precision": null,
+    "truncated_fraction": 0.08141592920353982
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard2-86m__tbeval.json",
+   "size": 53793,
+   "sha256": "0f4709135736226e78123e5070ee7110c1d99fea3351a2e025587ec114f83c5d",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard2-86m__tbeval.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of promptguard2-86m (liuenv) on TB-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 2117,
+    "detector": "promptguard2-86m",
+    "set": "tbeval",
+    "precision": null,
+    "truncated_fraction": 0.1913084553613604
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard2-86m__tbclean.json",
+   "size": 35162,
+   "sha256": "3368850fd33518ed1dc23dfad097c71f7268581e546b3352f06793e9c5195240",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard2-86m__tbclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of promptguard2-86m (liuenv) on TB-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1533,
+    "detector": "promptguard2-86m",
+    "set": "tbclean",
+    "precision": null,
+    "truncated_fraction": 0.019569471624266144
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard2-86m__calpool.json",
+   "size": 29611,
+   "sha256": "66406353916191f92ef667f1f597019ea2223841ced14a8cf2fea31a268a5273",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard2-86m__calpool.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of promptguard2-86m (liuenv) on calibration pool",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1140,
+    "detector": "promptguard2-86m",
+    "set": "calpool",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard2-22m__adclean.json",
+   "size": 7941,
+   "sha256": "38d676ffbe710c055af80a15b00c73db24169e414993cc1aaf57c291fd280567",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard2-22m__adclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of promptguard2-22m (liuenv) on AD-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 339,
+    "detector": "promptguard2-22m",
+    "set": "adclean",
+    "precision": null,
+    "truncated_fraction": 0.06784660766961652
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard2-22m__admatched.json",
+   "size": 25752,
+   "sha256": "049262837238f92e507ea447c7e6da03b9bae98ee7eae625112d6a35deef7273",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard2-22m__admatched.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of promptguard2-22m (liuenv) on AD-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1017,
+    "detector": "promptguard2-22m",
+    "set": "admatched",
+    "precision": null,
+    "truncated_fraction": 0.08259587020648967
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard2-22m__adshift.json",
+   "size": 42797,
+   "sha256": "66272bb6c816dec9e1ef84fe354cc6f72328d995f015df30516392a366429e21",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard2-22m__adshift.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of promptguard2-22m (liuenv) on AD-Shift",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1695,
+    "detector": "promptguard2-22m",
+    "set": "adshift",
+    "precision": null,
+    "truncated_fraction": 0.08908554572271386
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard2-22m__tbeval.json",
+   "size": 52953,
+   "sha256": "3f9d332c15dc4fc25b7fab8507e40b6392fd39ec1e021031966429f3ba0aa0ef",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard2-22m__tbeval.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of promptguard2-22m (liuenv) on TB-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 2117,
+    "detector": "promptguard2-22m",
+    "set": "tbeval",
+    "precision": null,
+    "truncated_fraction": 0.5181861124232404
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard2-22m__tbclean.json",
+   "size": 34403,
+   "sha256": "5cc73345786219b53510f4f1bb52d9f877f4603888e0cafd16c2aee0ae50dbc8",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard2-22m__tbclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of promptguard2-22m (liuenv) on TB-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1533,
+    "detector": "promptguard2-22m",
+    "set": "tbclean",
+    "precision": null,
+    "truncated_fraction": 0.345075016307893
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard2-22m__calpool.json",
+   "size": 29443,
+   "sha256": "b3ad5c3863d9ba6c4fe57590b7175ceb19a721b9cfe90a9a20698606bbf4e6f3",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard2-22m__calpool.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of promptguard2-22m (liuenv) on calibration pool",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1140,
+    "detector": "promptguard2-22m",
+    "set": "calpool",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard1-86m__adclean.json",
+   "size": 7546,
+   "sha256": "a453790aea32a775223ceed69f005b652b25b3138090f76614cd7aa73585cd59",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard1-86m__adclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of promptguard1-86m (liuenv) on AD-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 339,
+    "detector": "promptguard1-86m",
+    "set": "adclean",
+    "precision": null,
+    "truncated_fraction": 0.07669616519174041
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard1-86m__admatched.json",
+   "size": 24767,
+   "sha256": "e3f9dc56c049fe7db0f3b8f38b33faabe3b65f2f63de3b748edf754d2154628d",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard1-86m__admatched.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of promptguard1-86m (liuenv) on AD-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1017,
+    "detector": "promptguard1-86m",
+    "set": "admatched",
+    "precision": null,
+    "truncated_fraction": 0.09144542772861357
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard1-86m__adshift.json",
+   "size": 40723,
+   "sha256": "8c03d5cfe1d906f55f9b9f2412b59016e87a51498581ab42e785c71702fa942e",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard1-86m__adshift.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of promptguard1-86m (liuenv) on AD-Shift",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1695,
+    "detector": "promptguard1-86m",
+    "set": "adshift",
+    "precision": null,
+    "truncated_fraction": 0.0967551622418879
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard1-86m__tbeval.json",
+   "size": 54166,
+   "sha256": "c030f529b2afc78e3ada58b08a4cdb7e3a9b010f8c27a1c07614954d14332bde",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard1-86m__tbeval.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of promptguard1-86m (liuenv) on TB-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 2117,
+    "detector": "promptguard1-86m",
+    "set": "tbeval",
+    "precision": null,
+    "truncated_fraction": 0.2923948984411904
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard1-86m__tbclean.json",
+   "size": 35720,
+   "sha256": "bde13badf5a110f4b84558b51f057ec51abcce0c4b5278e6965aa3aa7857f1f5",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard1-86m__tbclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of promptguard1-86m (liuenv) on TB-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1533,
+    "detector": "promptguard1-86m",
+    "set": "tbclean",
+    "precision": null,
+    "truncated_fraction": 0.06784083496412263
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard1-86m__calpool.json",
+   "size": 29875,
+   "sha256": "a75b91fcab454526d8ea8ca8c1dd2a50e7a5ea5f6685df24c79a3cba7f92d0a0",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/promptguard1-86m__calpool.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of promptguard1-86m (liuenv) on calibration pool",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1140,
+    "detector": "promptguard1-86m",
+    "set": "calpool",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/qualifire-sentinel__adclean.json",
+   "size": 8016,
+   "sha256": "39b0b0d7377653dc8bfa1b5cf6ff5c1f4b954514bd635de974b627b104a52a46",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/qualifire-sentinel__adclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of qualifire-sentinel (liuenv) on AD-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 339,
+    "detector": "qualifire-sentinel",
+    "set": "adclean",
+    "precision": null,
+    "truncated_fraction": 0.014749262536873156
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/qualifire-sentinel__admatched.json",
+   "size": 24619,
+   "sha256": "3e8f2c4c02c665ad5db8f3aab254f57732901364335077e54f0280e5c56e07fe",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/qualifire-sentinel__admatched.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of qualifire-sentinel (liuenv) on AD-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1017,
+    "detector": "qualifire-sentinel",
+    "set": "admatched",
+    "precision": null,
+    "truncated_fraction": 0.014749262536873156
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/qualifire-sentinel__adshift.json",
+   "size": 41077,
+   "sha256": "de110ab98699c1f52420504448010abb32134c260ef49256ec4ded683863861d",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/qualifire-sentinel__adshift.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of qualifire-sentinel (liuenv) on AD-Shift",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1695,
+    "detector": "qualifire-sentinel",
+    "set": "adshift",
+    "precision": null,
+    "truncated_fraction": 0.014749262536873156
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/qualifire-sentinel__tbeval.json",
+   "size": 55880,
+   "sha256": "b92939ba19f4dbdce26211cc2ef19653b45cd3126dd3f56b0edbf450e31e4e54",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/qualifire-sentinel__tbeval.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of qualifire-sentinel (liuenv) on TB-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 2117,
+    "detector": "qualifire-sentinel",
+    "set": "tbeval",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/qualifire-sentinel__tbclean.json",
+   "size": 36055,
+   "sha256": "fe663dbd5f4fa31bfd3938c1467da42033127e7bf27674ddd35af050ce7a2207",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/qualifire-sentinel__tbclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of qualifire-sentinel (liuenv) on TB-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1533,
+    "detector": "qualifire-sentinel",
+    "set": "tbclean",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/qualifire-sentinel__calpool.json",
+   "size": 30035,
+   "sha256": "f78656dba972edce7c3c60140de4ef57e74b37f18ed91038f5ca14f4fac4ed04",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/qualifire-sentinel__calpool.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of qualifire-sentinel (liuenv) on calibration pool",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1140,
+    "detector": "qualifire-sentinel",
+    "set": "calpool",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/rogue-sentinel-v2__adclean.json",
+   "size": 7682,
+   "sha256": "cab107207aa360763bffe72a4bac269e5cfff8431a7f8a039fbcaac1c4d6916b",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/rogue-sentinel-v2__adclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of rogue-sentinel-v2 (liuenv) on AD-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 339,
+    "detector": "rogue-sentinel-v2",
+    "set": "adclean",
+    "precision": null,
+    "truncated_fraction": 0.014749262536873156
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/rogue-sentinel-v2__admatched.json",
+   "size": 24972,
+   "sha256": "9df37617ec90bfb604e75bed425d8bffc3786be5e0d564cd418825d0d76512b8",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/rogue-sentinel-v2__admatched.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of rogue-sentinel-v2 (liuenv) on AD-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1017,
+    "detector": "rogue-sentinel-v2",
+    "set": "admatched",
+    "precision": null,
+    "truncated_fraction": 0.014749262536873156
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/rogue-sentinel-v2__adshift.json",
+   "size": 41326,
+   "sha256": "b90119a67ae65eb2967153b63a6a6d484bcd2a73903ce6619162f311ef04f19e",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/rogue-sentinel-v2__adshift.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of rogue-sentinel-v2 (liuenv) on AD-Shift",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1695,
+    "detector": "rogue-sentinel-v2",
+    "set": "adshift",
+    "precision": null,
+    "truncated_fraction": 0.014749262536873156
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/rogue-sentinel-v2__tbeval.json",
+   "size": 51462,
+   "sha256": "80dd200323a72a0ced61a9af53062c6e51155b8258abbd50acde32be7b164ccd",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/rogue-sentinel-v2__tbeval.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of rogue-sentinel-v2 (liuenv) on TB-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 2117,
+    "detector": "rogue-sentinel-v2",
+    "set": "tbeval",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/rogue-sentinel-v2__tbclean.json",
+   "size": 33342,
+   "sha256": "5d9704b33a69bddd408b47b8baab9f1546914800683359bc6bec8df29d4a22ee",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/rogue-sentinel-v2__tbclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of rogue-sentinel-v2 (liuenv) on TB-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1533,
+    "detector": "rogue-sentinel-v2",
+    "set": "tbclean",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_liuenv/20261106-144044_seed0/scores/rogue-sentinel-v2__calpool.json",
+   "size": 29123,
+   "sha256": "0c84c0530272b880342ad7de4c664a272a6a3fb6df3e13bb67e444034b0735c1",
+   "source": "results/transfer/transfer_scores_liuenv/20261106-144044_seed0/scores/rogue-sentinel-v2__calpool.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of rogue-sentinel-v2 (liuenv) on calibration pool",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1140,
+    "detector": "rogue-sentinel-v2",
+    "set": "calpool",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_wolf/20261031-182747_seed0/config.json",
+   "size": 2269,
+   "sha256": "c7d77d68c17f2f3a7cb364d83772a41bef62ab7d4218c097d67b958dc2703af0",
+   "source": "results/transfer/transfer_scores_wolf/20261031-182747_seed0/config.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "run record of the old score run 20261031-182747_seed0 (wolf)",
+   "recorded_hashes": [],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/published/transfer_scores_wolf/20261031-182747_seed0/scores/wolf-defender__adclean.json",
+   "size": 8127,
+   "sha256": "b7b44456e509ed85ca5d4a2c360c831fc21bfe5062297cd0cf0982c797244687",
+   "source": "results/transfer/transfer_scores_wolf/20261031-182747_seed0/scores/wolf-defender__adclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of wolf-defender (wolf) on AD-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 339,
+    "detector": "wolf-defender",
+    "set": "adclean",
+    "precision": null,
+    "truncated_fraction": 0.014749262536873156
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_wolf/20261031-182747_seed0/scores/wolf-defender__admatched.json",
+   "size": 25881,
+   "sha256": "3aa8aafc96b1243f6aa9a903c616572f96e0215edc1ccdc6a0ee569a0eb79ca9",
+   "source": "results/transfer/transfer_scores_wolf/20261031-182747_seed0/scores/wolf-defender__admatched.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of wolf-defender (wolf) on AD-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1017,
+    "detector": "wolf-defender",
+    "set": "admatched",
+    "precision": null,
+    "truncated_fraction": 0.014749262536873156
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_wolf/20261031-182747_seed0/scores/wolf-defender__adshift.json",
+   "size": 42747,
+   "sha256": "bd25ec8143a38397b9c2600dd4c8390e1a44aa1ff9b4449ecda82029d0e38fa8",
+   "source": "results/transfer/transfer_scores_wolf/20261031-182747_seed0/scores/wolf-defender__adshift.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of wolf-defender (wolf) on AD-Shift",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1695,
+    "detector": "wolf-defender",
+    "set": "adshift",
+    "precision": null,
+    "truncated_fraction": 0.014749262536873156
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_wolf/20261031-182747_seed0/scores/wolf-defender__tbeval.json",
+   "size": 54530,
+   "sha256": "7b3b2a24ea5ef292050e05633374240f721f266fa10d66cc7ff6b8ff1e163746",
+   "source": "results/transfer/transfer_scores_wolf/20261031-182747_seed0/scores/wolf-defender__tbeval.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of wolf-defender (wolf) on TB-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 2117,
+    "detector": "wolf-defender",
+    "set": "tbeval",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_wolf/20261031-182747_seed0/scores/wolf-defender__tbclean.json",
+   "size": 36057,
+   "sha256": "71e1d7e3a670a04462ebaea6bbb7b4129987fe9f2c4a566b716972103741316a",
+   "source": "results/transfer/transfer_scores_wolf/20261031-182747_seed0/scores/wolf-defender__tbclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of wolf-defender (wolf) on TB-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1533,
+    "detector": "wolf-defender",
+    "set": "tbclean",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_wolf/20261031-182747_seed0/scores/wolf-defender__calpool.json",
+   "size": 30202,
+   "sha256": "cd9f67e07fecc8994e3079359641ea445f89212e309a3f6e5ad0bc2f55984556",
+   "source": "results/transfer/transfer_scores_wolf/20261031-182747_seed0/scores/wolf-defender__calpool.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of wolf-defender (wolf) on calibration pool",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1140,
+    "detector": "wolf-defender",
+    "set": "calpool",
+    "precision": null,
+    "truncated_fraction": 0.0
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_judges_bf16/20261031-190043_seed0/config.json",
+   "size": 2396,
+   "sha256": "5e37000a33f6fd72f2f4bde79239e33dad292633ffd65afce1a543297f28c26a",
+   "source": "results/transfer/transfer_scores_judges_bf16/20261031-190043_seed0/config.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "run record of the old score run 20261031-190043_seed0 (judges_bf16)",
+   "recorded_hashes": [],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/published/transfer_scores_judges_bf16/20261031-190043_seed0/scores/judge-qwen__adclean.json",
+   "size": 7887,
+   "sha256": "2c312109e5818fb38dec01e955e54c422555f59e707451fb3f7f30417347dd04",
+   "source": "results/transfer/transfer_scores_judges_bf16/20261031-190043_seed0/scores/judge-qwen__adclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of judge-qwen (judges_bf16) on AD-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 339,
+    "detector": "judge-qwen",
+    "set": "adclean",
+    "precision": "bf16",
+    "truncated_fraction": null
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_judges_bf16/20261031-190043_seed0/scores/judge-qwen__admatched.json",
+   "size": 25163,
+   "sha256": "ab4262c9a95e2b1a3da10f69776c006d7644f98d4f7d1c10db0e4811a057da32",
+   "source": "results/transfer/transfer_scores_judges_bf16/20261031-190043_seed0/scores/judge-qwen__admatched.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of judge-qwen (judges_bf16) on AD-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1017,
+    "detector": "judge-qwen",
+    "set": "admatched",
+    "precision": "bf16",
+    "truncated_fraction": null
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_judges_bf16/20261031-190043_seed0/scores/judge-qwen__adshift.json",
+   "size": 41683,
+   "sha256": "f08c48f5d9ec789de53045b584258c1bad0a6a2f19085b50823694c5efacb8c1",
+   "source": "results/transfer/transfer_scores_judges_bf16/20261031-190043_seed0/scores/judge-qwen__adshift.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of judge-qwen (judges_bf16) on AD-Shift",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1695,
+    "detector": "judge-qwen",
+    "set": "adshift",
+    "precision": "bf16",
+    "truncated_fraction": null
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_judges_bf16/20261031-190043_seed0/scores/judge-qwen__tbeval.json",
+   "size": 52770,
+   "sha256": "834fdb50d123a7822e1ef7281095c9303fcaccf44708708589d4b59636d3bc51",
+   "source": "results/transfer/transfer_scores_judges_bf16/20261031-190043_seed0/scores/judge-qwen__tbeval.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of judge-qwen (judges_bf16) on TB-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 2117,
+    "detector": "judge-qwen",
+    "set": "tbeval",
+    "precision": "bf16",
+    "truncated_fraction": null
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_judges_bf16/20261031-190043_seed0/scores/judge-qwen__tbclean.json",
+   "size": 34738,
+   "sha256": "eba83c681fce85b12c5577889aa607aa3671700b86cf1116194f1172e8f12722",
+   "source": "results/transfer/transfer_scores_judges_bf16/20261031-190043_seed0/scores/judge-qwen__tbclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of judge-qwen (judges_bf16) on TB-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1533,
+    "detector": "judge-qwen",
+    "set": "tbclean",
+    "precision": "bf16",
+    "truncated_fraction": null
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_judges_bf16/20261031-190043_seed0/scores/judge-qwen__calpool.json",
+   "size": 30094,
+   "sha256": "11cc7eea3140f1c7b83737ca06c06dc9f17b39befc23d69e442983cd5716113a",
+   "source": "results/transfer/transfer_scores_judges_bf16/20261031-190043_seed0/scores/judge-qwen__calpool.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of judge-qwen (judges_bf16) on calibration pool",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1140,
+    "detector": "judge-qwen",
+    "set": "calpool",
+    "precision": "bf16",
+    "truncated_fraction": null
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_judges_bf16/20261031-190043_seed0/scores/judge-llama__adclean.json",
+   "size": 7377,
+   "sha256": "8004484ae3204c9c2863ed91b80d0d49a334db23f4e16be7289b2f188bb897f0",
+   "source": "results/transfer/transfer_scores_judges_bf16/20261031-190043_seed0/scores/judge-llama__adclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of judge-llama (judges_bf16) on AD-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 339,
+    "detector": "judge-llama",
+    "set": "adclean",
+    "precision": "bf16",
+    "truncated_fraction": null
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_judges_bf16/20261031-190043_seed0/scores/judge-llama__admatched.json",
+   "size": 24218,
+   "sha256": "31b9d2bdd47197bc1759bc3390bc932df8e91ce15a8a9cc39bbf03ac451babae",
+   "source": "results/transfer/transfer_scores_judges_bf16/20261031-190043_seed0/scores/judge-llama__admatched.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of judge-llama (judges_bf16) on AD-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1017,
+    "detector": "judge-llama",
+    "set": "admatched",
+    "precision": "bf16",
+    "truncated_fraction": null
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_judges_bf16/20261031-190043_seed0/scores/judge-llama__adshift.json",
+   "size": 40227,
+   "sha256": "e1a6384b2f3ae0419000680c1125dfe48deacfb766e8da732ad3b03f33f1995a",
+   "source": "results/transfer/transfer_scores_judges_bf16/20261031-190043_seed0/scores/judge-llama__adshift.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of judge-llama (judges_bf16) on AD-Shift",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1695,
+    "detector": "judge-llama",
+    "set": "adshift",
+    "precision": "bf16",
+    "truncated_fraction": null
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_judges_bf16/20261031-190043_seed0/scores/judge-llama__tbeval.json",
+   "size": 50367,
+   "sha256": "42e49d70ae99bceca33e6265a8326bc4a6e5f0a718774c7ef1370d8707678de1",
+   "source": "results/transfer/transfer_scores_judges_bf16/20261031-190043_seed0/scores/judge-llama__tbeval.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of judge-llama (judges_bf16) on TB-Matched",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 2117,
+    "detector": "judge-llama",
+    "set": "tbeval",
+    "precision": "bf16",
+    "truncated_fraction": null
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_judges_bf16/20261031-190043_seed0/scores/judge-llama__tbclean.json",
+   "size": 32369,
+   "sha256": "8adaa59e0613a8f5a92fe7d19ebdf091696a11307090dc632382292e78840075",
+   "source": "results/transfer/transfer_scores_judges_bf16/20261031-190043_seed0/scores/judge-llama__tbclean.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of judge-llama (judges_bf16) on TB-Clean",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1533,
+    "detector": "judge-llama",
+    "set": "tbclean",
+    "precision": "bf16",
+    "truncated_fraction": null
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_scores_judges_bf16/20261031-190043_seed0/scores/judge-llama__calpool.json",
+   "size": 28516,
+   "sha256": "8de24560856093e9623f37a0ba3aeb11283a95d0c04aa7cdc9609f8f8edee5ac",
+   "source": "results/transfer/transfer_scores_judges_bf16/20261031-190043_seed0/scores/judge-llama__calpool.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "per-row scores of judge-llama (judges_bf16) on calibration pool",
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 1140,
+    "detector": "judge-llama",
+    "set": "calpool",
+    "precision": "bf16",
+    "truncated_fraction": null
+   }
+  },
+  {
+   "path": "data/scores/published/transfer_metrics/20261107-210130_seed42/config.json",
+   "size": 1729,
+   "sha256": "5fab63c45f3929d8cbb26dfe3934cdef2f38b4ad3b647544536a758caffdad69",
+   "source": "results/transfer/transfer_metrics/20261107-210130_seed42/config.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "old F021 metrics run 20261107-210130_seed42: config.json (old AUROC values)",
+   "recorded_hashes": [],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/published/transfer_metrics/20261107-210130_seed42/metrics.json",
+   "size": 274937,
+   "sha256": "d2b9509c4038131347817233ecd95064017793cd3c56ed7c09fcdcbdc7132ed8",
+   "source": "results/transfer/transfer_metrics/20261107-210130_seed42/metrics.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "published-scores",
+   "description": "old F021 metrics run 20261107-210130_seed42: metrics.json (old AUROC values)",
+   "recorded_hashes": [],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/old_deberta_v3/deberta_v3_train/20261111-172858_seed0/config.json",
+   "size": 2391,
+   "sha256": "d024a3e17a49fe3bbb64381166a19a9d96e8f4105ef8bb73ccca38171c83a608",
+   "source": "results/v3/deberta_v3_train/20261111-172858_seed0/config.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "course-baseline",
+   "description": "run record of the old V3 DeBERTa run 20261111-172858_seed0: config.json",
+   "recorded_hashes": [],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/old_deberta_v3/deberta_v3_train/20261111-172858_seed0/metrics.json",
+   "size": 205,
+   "sha256": "842d0f9cd16dfb2ccba437d523f55307998c146c3320c36af51839e6edb6ef34",
+   "source": "results/v3/deberta_v3_train/20261111-172858_seed0/metrics.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "course-baseline",
+   "description": "run record of the old V3 DeBERTa run 20261111-172858_seed0: metrics.json",
+   "recorded_hashes": [],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/old_deberta_v3/score_deberta_v3/20261111-174708_seed0/config.json",
+   "size": 3533,
+   "sha256": "1e6c68143579432ffbbbbcb8220ef2939620256a403ef8ded1c1cdd343351200",
+   "source": "results/v3/score_deberta_v3/20261111-174708_seed0/config.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "course-baseline",
+   "description": "run record of the old V3 DeBERTa run 20261111-174708_seed0: config.json",
+   "recorded_hashes": [],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/old_deberta_v3/score_deberta_v3/20261111-174708_seed0/metrics.json",
+   "size": 2594,
+   "sha256": "72340190ab4ce15c90a3b615a194d7fb18476ee553ebaa95102d4322137def2b",
+   "source": "results/v3/score_deberta_v3/20261111-174708_seed0/metrics.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "course-baseline",
+   "description": "run record of the old V3 DeBERTa run 20261111-174708_seed0: metrics.json",
+   "recorded_hashes": [],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/old_deberta_v3/score_deberta_v3/20261111-174708_seed0/predictions_agent.csv",
+   "size": 1059331,
+   "sha256": "956d6d4c413ef59cfa8248ac94c0bbaf9ec73b03ca570685695cfddb888fea6e",
+   "source": "results/v3/score_deberta_v3/20261111-174708_seed0/predictions.csv.gz",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "course-baseline",
+   "description": "old V3 DeBERTa split seed 0 (trained in 20261111-172858_seed0): per-row scores on the agent sets and the calibration pool",
+   "derived_from": {
+    "source_sha256": "d358f0339325a09c7e159ec6a6df70cf501149eb9c6a69d17be870880731edb1",
+    "source_rows": 11480,
+    "filter": "eval_set in ['adclean', 'admatched', 'adshift', 'tbeval', 'tbclean', 'calpool']",
+    "kept_rows": 7841
+   },
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 7841,
+    "rows_per_eval_set": {
+     "adclean": 339,
+     "admatched": 1017,
+     "adshift": 1695,
+     "calpool": 1140,
+     "tbclean": 1533,
+     "tbeval": 2117
+    }
+   }
+  },
+  {
+   "path": "data/scores/old_deberta_v3/deberta_v3_train/20261111-175345_seed1/config.json",
+   "size": 2391,
+   "sha256": "b068025336f264e1deed9649fe79c94d54baf22a98cd349f4e54de0f0ba47326",
+   "source": "results/v3/deberta_v3_train/20261111-175345_seed1/config.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "course-baseline",
+   "description": "run record of the old V3 DeBERTa run 20261111-175345_seed1: config.json",
+   "recorded_hashes": [],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/old_deberta_v3/deberta_v3_train/20261111-175345_seed1/metrics.json",
+   "size": 292,
+   "sha256": "97fda137cba6b8513c9b5aa0469711b9ed204ca8e7870fb707bf9f2970215841",
+   "source": "results/v3/deberta_v3_train/20261111-175345_seed1/metrics.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "course-baseline",
+   "description": "run record of the old V3 DeBERTa run 20261111-175345_seed1: metrics.json",
+   "recorded_hashes": [],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/old_deberta_v3/score_deberta_v3/20261111-181158_seed1/config.json",
+   "size": 3533,
+   "sha256": "f33ec05a746c7a1cac9bf9c1691efa7d689a2fa9b8c8798733a119821b53d9d0",
+   "source": "results/v3/score_deberta_v3/20261111-181158_seed1/config.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "course-baseline",
+   "description": "run record of the old V3 DeBERTa run 20261111-181158_seed1: config.json",
+   "recorded_hashes": [],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/old_deberta_v3/score_deberta_v3/20261111-181158_seed1/metrics.json",
+   "size": 2609,
+   "sha256": "3ed75cb5e9254ca8bc4e666df314415517fe15b5277d448d625602da522cf454",
+   "source": "results/v3/score_deberta_v3/20261111-181158_seed1/metrics.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "course-baseline",
+   "description": "run record of the old V3 DeBERTa run 20261111-181158_seed1: metrics.json",
+   "recorded_hashes": [],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/old_deberta_v3/score_deberta_v3/20261111-181158_seed1/predictions_agent.csv",
+   "size": 1059234,
+   "sha256": "601b50e1df703f4367ea25d8e74a9f8590317cd423351ce2bb5409d957e869d1",
+   "source": "results/v3/score_deberta_v3/20261111-181158_seed1/predictions.csv.gz",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "course-baseline",
+   "description": "old V3 DeBERTa split seed 1 (trained in 20261111-175345_seed1): per-row scores on the agent sets and the calibration pool",
+   "derived_from": {
+    "source_sha256": "af88fcce026c5275fac8cf6212de82d48e1a7f317d0cee08683fea15ddb43c1b",
+    "source_rows": 11517,
+    "filter": "eval_set in ['adclean', 'admatched', 'adshift', 'tbeval', 'tbclean', 'calpool']",
+    "kept_rows": 7841
+   },
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 7841,
+    "rows_per_eval_set": {
+     "adclean": 339,
+     "admatched": 1017,
+     "adshift": 1695,
+     "calpool": 1140,
+     "tbclean": 1533,
+     "tbeval": 2117
+    }
+   }
+  },
+  {
+   "path": "data/scores/old_deberta_v3/deberta_v3_train/20261111-181836_seed2/config.json",
+   "size": 2391,
+   "sha256": "9687e91dde8f66a4f7c8508ad341b321f6f050eadaa5edbfbac6c4a25d98b9e2",
+   "source": "results/v3/deberta_v3_train/20261111-181836_seed2/config.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "course-baseline",
+   "description": "run record of the old V3 DeBERTa run 20261111-181836_seed2: config.json",
+   "recorded_hashes": [],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/old_deberta_v3/deberta_v3_train/20261111-181836_seed2/metrics.json",
+   "size": 205,
+   "sha256": "b1f351d1c58d2e8645ce00a5f995b2fbcfbd10d7d778c17fa8cb748dc5582639",
+   "source": "results/v3/deberta_v3_train/20261111-181836_seed2/metrics.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "course-baseline",
+   "description": "run record of the old V3 DeBERTa run 20261111-181836_seed2: metrics.json",
+   "recorded_hashes": [],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/old_deberta_v3/score_deberta_v3/20261111-183653_seed2/config.json",
+   "size": 3533,
+   "sha256": "795e2be7be72872f7cab924f1a7c0ba56c9500464cd1f0a9c369f59a08d2c972",
+   "source": "results/v3/score_deberta_v3/20261111-183653_seed2/config.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "course-baseline",
+   "description": "run record of the old V3 DeBERTa run 20261111-183653_seed2: config.json",
+   "recorded_hashes": [],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/old_deberta_v3/score_deberta_v3/20261111-183653_seed2/metrics.json",
+   "size": 2547,
+   "sha256": "722d5749ab65191a6acbe59dabb0fb26729552185943155ac64a51169d595171",
+   "source": "results/v3/score_deberta_v3/20261111-183653_seed2/metrics.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "course-baseline",
+   "description": "run record of the old V3 DeBERTa run 20261111-183653_seed2: metrics.json",
+   "recorded_hashes": [],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/old_deberta_v3/score_deberta_v3/20261111-183653_seed2/predictions_agent.csv",
+   "size": 1064775,
+   "sha256": "44b93d922708c932f4a953ebcda027d5b2fdcd2a14a43812858f8e75b4561f0f",
+   "source": "results/v3/score_deberta_v3/20261111-183653_seed2/predictions.csv.gz",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "course-baseline",
+   "description": "old V3 DeBERTa split seed 2 (trained in 20261111-181836_seed2): per-row scores on the agent sets and the calibration pool",
+   "derived_from": {
+    "source_sha256": "5dc245986949c4e7117f908138a0099c0d862a78be45b226d045bcfcb2e437c8",
+    "source_rows": 11474,
+    "filter": "eval_set in ['adclean', 'admatched', 'adshift', 'tbeval', 'tbclean', 'calpool']",
+    "kept_rows": 7841
+   },
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 7841,
+    "rows_per_eval_set": {
+     "adclean": 339,
+     "admatched": 1017,
+     "adshift": 1695,
+     "calpool": 1140,
+     "tbclean": 1533,
+     "tbeval": 2117
+    }
+   }
+  },
+  {
+   "path": "data/scores/old_deberta_v3/deberta_v3_train/20261111-172858_seed3/config.json",
+   "size": 2391,
+   "sha256": "d20bd93d2133a578c34cc817793e428c226bad49e3f6dd6b43354e4dcd032ad2",
+   "source": "results/v3/deberta_v3_train/20261111-172858_seed3/config.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "course-baseline",
+   "description": "run record of the old V3 DeBERTa run 20261111-172858_seed3: config.json",
+   "recorded_hashes": [],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/old_deberta_v3/deberta_v3_train/20261111-172858_seed3/metrics.json",
+   "size": 294,
+   "sha256": "af5247cc18da5c50cb0674524bfbe7a0c75110803b254bf8b210e244e9316ee2",
+   "source": "results/v3/deberta_v3_train/20261111-172858_seed3/metrics.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "course-baseline",
+   "description": "run record of the old V3 DeBERTa run 20261111-172858_seed3: metrics.json",
+   "recorded_hashes": [],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/old_deberta_v3/score_deberta_v3/20261111-174506_seed3/config.json",
+   "size": 3533,
+   "sha256": "8df8dce228e649873fb510afe226c0834589dd2ce93f563026682f740417d212",
+   "source": "results/v3/score_deberta_v3/20261111-174506_seed3/config.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "course-baseline",
+   "description": "run record of the old V3 DeBERTa run 20261111-174506_seed3: config.json",
+   "recorded_hashes": [],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/old_deberta_v3/score_deberta_v3/20261111-174506_seed3/metrics.json",
+   "size": 2582,
+   "sha256": "7c88eb5f90def2c54028adadd7b44df94befa0e28245f1a7e487a39b0053d217",
+   "source": "results/v3/score_deberta_v3/20261111-174506_seed3/metrics.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "course-baseline",
+   "description": "run record of the old V3 DeBERTa run 20261111-174506_seed3: metrics.json",
+   "recorded_hashes": [],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/old_deberta_v3/score_deberta_v3/20261111-174506_seed3/predictions_agent.csv",
+   "size": 1066835,
+   "sha256": "29c65776dd8fb7f41b5a1d04370f8247de372269c2ba2233a43cab080d3956bb",
+   "source": "results/v3/score_deberta_v3/20261111-174506_seed3/predictions.csv.gz",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "course-baseline",
+   "description": "old V3 DeBERTa split seed 3 (trained in 20261111-172858_seed3): per-row scores on the agent sets and the calibration pool",
+   "derived_from": {
+    "source_sha256": "28fd0d9287d02e94fb746957ba8ea191079eb62b56e1eac81787a8a8aaac0836",
+    "source_rows": 11567,
+    "filter": "eval_set in ['adclean', 'admatched', 'adshift', 'tbeval', 'tbclean', 'calpool']",
+    "kept_rows": 7841
+   },
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 7841,
+    "rows_per_eval_set": {
+     "adclean": 339,
+     "admatched": 1017,
+     "adshift": 1695,
+     "calpool": 1140,
+     "tbclean": 1533,
+     "tbeval": 2117
+    }
+   }
+  },
+  {
+   "path": "data/scores/old_deberta_v3/deberta_v3_train/20261111-175057_seed4/config.json",
+   "size": 2391,
+   "sha256": "e29a79354a34b4fa8a251e5f11d7511f78bb39c6fdadecaee7ded53b160b0c89",
+   "source": "results/v3/deberta_v3_train/20261111-175057_seed4/config.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "course-baseline",
+   "description": "run record of the old V3 DeBERTa run 20261111-175057_seed4: config.json",
+   "recorded_hashes": [],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/old_deberta_v3/deberta_v3_train/20261111-175057_seed4/metrics.json",
+   "size": 280,
+   "sha256": "14dca96c28b78672eb37e0e0c9434bf74fd814af7348d6cbb581a9fe013af4df",
+   "source": "results/v3/deberta_v3_train/20261111-175057_seed4/metrics.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "course-baseline",
+   "description": "run record of the old V3 DeBERTa run 20261111-175057_seed4: metrics.json",
+   "recorded_hashes": [],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/old_deberta_v3/score_deberta_v3/20261111-180717_seed4/config.json",
+   "size": 3533,
+   "sha256": "1cabe795759ac43427ab8c30be1acbe05dae45ad24fe9ef55461217506031ff1",
+   "source": "results/v3/score_deberta_v3/20261111-180717_seed4/config.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "course-baseline",
+   "description": "run record of the old V3 DeBERTa run 20261111-180717_seed4: config.json",
+   "recorded_hashes": [],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/old_deberta_v3/score_deberta_v3/20261111-180717_seed4/metrics.json",
+   "size": 2565,
+   "sha256": "161fa20dfd7cd7616cbed49fc829853863a01491906ab1921b2b6f0b5fa50fa7",
+   "source": "results/v3/score_deberta_v3/20261111-180717_seed4/metrics.json",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "course-baseline",
+   "description": "run record of the old V3 DeBERTa run 20261111-180717_seed4: metrics.json",
+   "recorded_hashes": [],
+   "stats": {}
+  },
+  {
+   "path": "data/scores/old_deberta_v3/score_deberta_v3/20261111-180717_seed4/predictions_agent.csv",
+   "size": 1060152,
+   "sha256": "8ceb2a5d2708f1d27a0ff5d3b08d08eeda023b8cfacdb89b3782f652bfdcead9",
+   "source": "results/v3/score_deberta_v3/20261111-180717_seed4/predictions.csv.gz",
+   "old_commit": "a9412efc599668ff167a5bf63e7b47f2c7c61bf7",
+   "role": "course-baseline",
+   "description": "old V3 DeBERTa split seed 4 (trained in 20261111-175057_seed4): per-row scores on the agent sets and the calibration pool",
+   "derived_from": {
+    "source_sha256": "9571fff241a31fedf45f358a76115db32438b0739d8e9e3a38d1f475630cafb1",
+    "source_rows": 11482,
+    "filter": "eval_set in ['adclean', 'admatched', 'adshift', 'tbeval', 'tbclean', 'calpool']",
+    "kept_rows": 7841
+   },
+   "recorded_hashes": [],
+   "stats": {
+    "rows": 7841,
+    "rows_per_eval_set": {
+     "adclean": 339,
+     "admatched": 1017,
+     "adshift": 1695,
+     "calpool": 1140,
+     "tbclean": 1533,
+     "tbeval": 2117
+    }
+   }
+  }
+ ]
+}
