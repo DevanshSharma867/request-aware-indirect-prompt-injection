@@ -48,7 +48,11 @@ def load_model(spec: Spec, tiny: bool = False, seed: int = 0, path: str | None =
     """Single-logit sequence classifier. path: a saved fine-tuned model directory (scoring)."""
     from transformers import AutoConfig, AutoModelForSequenceClassification
 
-    kw = {"attn_implementation": "sdpa"} if "ModernBERT" in spec.hf_name else {}
+    # Parameters are always fp32 (J5: mixed precision only through autocast). transformers 5 loads a checkpoint in its
+    # stored dtype by default, and deberta-v3-base is stored in fp16, which made training non-finite from step 2.
+    kw = {"dtype": torch.float32}
+    if "ModernBERT" in spec.hf_name:
+        kw["attn_implementation"] = "sdpa"
     if path is not None:
         return AutoModelForSequenceClassification.from_pretrained(path, **kw)
     torch.manual_seed(seed)  # the new head (and a tiny model) start from the seed

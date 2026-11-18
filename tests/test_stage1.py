@@ -204,3 +204,12 @@ def test_results_table_refuses_unlisted_runs(tmp_path):
     assert len(T.load_canonical(canon, [str(run)], root=tmp_path)) == 1
     with pytest.raises(SystemExit):           # a second, unlisted run
         T.load_canonical(canon, [str(run), str(tmp_path / "results" / "M3_seed1")], root=tmp_path)
+
+
+@pytest.mark.parametrize("model", ["M1", "M3"])
+def test_parameters_load_in_fp32(model, tmp_path):
+    """deberta-v3-base is stored in fp16; parameters must still be fp32 (J5), also when reloaded for scoring."""
+    m = load_model(SPECS[model])
+    assert {q.dtype for q in m.parameters()} == {torch.float32}
+    m.half().save_pretrained(tmp_path)
+    assert {q.dtype for q in load_model(SPECS[model], path=str(tmp_path)).parameters()} == {torch.float32}
