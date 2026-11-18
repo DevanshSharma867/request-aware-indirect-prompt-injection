@@ -116,3 +116,8 @@ r) **Plan v2 exported for registration (2026-11-18):** `docs/plan_v2.pdf` (3 pag
    with markdown 3.7 and xhtml2pdf 0.2.16), SHA-256 `9d0389ceba965766a7cfe9a9a1ee91ad80c43ec727344d9d666b30319e1f8035`;
    source `docs/plan_v2.md` SHA-256 `8bc834a16a045d3239166300e9d6cb39ce7823282def31b285c28d86ad04d435`. The author registers this exact PDF on OSF; no
    training job is submitted before the registration link is recorded here.
+
+s) **No OSF registration before training (author answer, 2026-11-18):** the author waived the OSF step. Training
+   starts without a registration link. The plan in force is `docs/plan_v2.md` / `docs/plan_v2.pdf` as committed in
+   e31e13a (PDF SHA-256 in r), pushed to the remote before any training job was submitted; the git history is the
+   only timestamp. Results are reported as following that committed plan, not as preregistered.
