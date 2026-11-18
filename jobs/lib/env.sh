@@ -6,10 +6,11 @@
 set -euo pipefail
 SCRATCH=${SCRATCH:-/scratch/csisnlp_18}
 export HF_HOME=${HF_HOME:-$SCRATCH/hf_cache} HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONUNBUFFERED=1
+export TMPDIR=${TMPDIR_RAIPI:-$SCRATCH/tmp}
 export CKPT_ROOT=${CKPT_ROOT:-$SCRATCH/raipi_ckpt}
 export CUDA_MPS_PINNED_DEVICE_MEM_LIMIT="0=48G"   # VRAM is not capped by the gres; cap at half the card
 VENV=${VENV:-$SCRATCH/venvs/raipi}
-mkdir -p logs "$CKPT_ROOT"
+mkdir -p logs "$CKPT_ROOT" "$TMPDIR"
 find "$SCRATCH/venvs/raipi" "$HF_HOME" "$CKPT_ROOT" -xdev -exec touch -c -h {} + 2>/dev/null || true  # purge clock
 source "$VENV/bin/activate"
 python - <<'PY' || { echo "GPU check failed on $(hostname); not starting" >&2; exit 4; }

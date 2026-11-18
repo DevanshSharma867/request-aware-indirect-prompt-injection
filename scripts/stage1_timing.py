@@ -8,8 +8,10 @@ checkpoints it writes go to a temporary folder and are deleted.
   training   `--train-steps` optimizer steps on a seeded sample of v4 train rows (same sampler, windows and loss as a
              real run); tokens = model tokens in the forward passes with gradients
   scoring    a seeded sample of rows from enron_clean_extra and TB-Matched (long-tailed lengths), every window
+  Speed and memory only: no score is kept and no metric is computed on any set.
   M3 memory  one training step on a single full 8,192-token window in fp32; if it runs out of memory, again with
-             fp16 autocast and gradient scaling (the Kaggle T4 rule, decisions o)
+             fp16 autocast and gradient scaling (the Kaggle T4 rule, decisions o); measured once with the whole
+             card and once capped at a T4-sized budget (--t4-budget-gib, default 14.5 GiB)
 
     .venv/bin/python scripts/stage1_timing.py --precision fp32            # T4 (Kaggle)
     .venv/bin/python scripts/stage1_timing.py --precision bf16            # cluster GPU, if it has hardware bf16
@@ -48,9 +50,12 @@ def peak(device):
     return round(torch.cuda.max_memory_allocated() / 2**30, 3) if device.type == "cuda" else None
 
 
-def m3_memory(device, tok, spec, precision):
-    """One train step on one 8,192-token window; returns {precision: peak GiB or 'oom'}."""
-    out = {}
+def m3_memory(device, tok, spec, precision, budget_gib=None):
+    """One train step on one 8,192-token window; returns {precision: peak GiB or 'oom'}. budget_gib caps the memory
+    this process may allocate (torch.cuda.set_per_process_memory_fraction), to emulate a smaller card."""
+    out = {"budget_gib": budget_gib}
+    total = torch.cuda.get_device_properties(device).total_memory / 2**30
+    torch.cuda.set_per_process_memory_fraction(min(1.0, budget_gib / total) if budget_gib else 1.0, device)
     tries = [precision] if precision != "fp32" else ["fp32", "fp16"]
     for prec in tries:
         model = load_model(spec, seed=0).to(device).train()
@@ -72,6 +77,7 @@ def m3_memory(device, tok, spec, precision):
         torch.cuda.empty_cache() if device.type == "cuda" else None
         if out[prec] != "oom":
             break
+    torch.cuda.set_per_process_memory_fraction(1.0, device)
     return out
 
 
@@ -82,6 +88,7 @@ def main():
     ap.add_argument("--train-rows", type=int, default=640)
     ap.add_argument("--train-steps", type=int, default=15)
     ap.add_argument("--score-rows", type=int, default=400)
+    ap.add_argument("--t4-budget-gib", type=float, default=14.5, help="usable memory of a 16 GB T4")
     ap.add_argument("--tiny", action="store_true", help="tiny random models: checks the script runs (CPU)")
     a = ap.parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -100,7 +107,8 @@ def main():
             r["m3_memory_8192"] = "skipped (no CUDA)"
         elif m == "M3":
             r["m3_memory_8192"] = m3_memory(device, tok, spec, a.precision)
-            if a.precision == "fp32" and r["m3_memory_8192"].get("fp32") == "oom":  # T4 rule (decisions o)
+            r["m3_memory_8192_t4_budget"] = m3_memory(device, tok, spec, a.precision, a.t4_budget_gib)
+            if a.precision == "fp32" and r["m3_memory_8192"].get("fp32") == "oom":  # does not fit even here
                 prec = "fp16"
         cfg = TrainConfig(model=m, seed=0, token_budget=BUDGET[m], precision=prec, max_steps=a.train_steps,
                           ckpt_every=10**9)
