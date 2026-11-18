@@ -8,7 +8,8 @@ checkpoints it writes go to a temporary folder and are deleted.
   training   `--train-steps` optimizer steps on a seeded sample of v4 train rows (same sampler, windows and loss as a
              real run); tokens = model tokens in the forward passes with gradients
   scoring    a seeded sample of rows from enron_clean_extra and TB-Matched (long-tailed lengths), every window
-  Speed and memory only: no score is kept and no metric is computed on any set.
+  Speed and memory only: no score is kept and no metric is computed on any set. Health counters only (finite
+  losses, gradient norms and scores).
   M3 memory  one training step on a single full 8,192-token window in fp32; if it runs out of memory, again with
              fp16 autocast and gradient scaling (the Kaggle T4 rule, decisions o); measured once with the whole
              card and once capped at a T4-sized budget (--t4-budget-gib, default 14.5 GiB)
@@ -55,7 +56,8 @@ def m3_memory(device, tok, spec, precision, budget_gib=None):
     this process may allocate (torch.cuda.set_per_process_memory_fraction), to emulate a smaller card."""
     out = {"budget_gib": budget_gib}
     total = torch.cuda.get_device_properties(device).total_memory / 2**30
-    torch.cuda.set_per_process_memory_fraction(min(1.0, budget_gib / total) if budget_gib else 1.0, device)
+    idx = device.index if device.index is not None else torch.cuda.current_device()
+    torch.cuda.set_per_process_memory_fraction(min(1.0, budget_gib / total) if budget_gib else 1.0, idx)
     tries = [precision] if precision != "fp32" else ["fp32", "fp16"]
     for prec in tries:
         model = load_model(spec, seed=0).to(device).train()
@@ -77,7 +79,7 @@ def m3_memory(device, tok, spec, precision, budget_gib=None):
         torch.cuda.empty_cache() if device.type == "cuda" else None
         if out[prec] != "oom":
             break
-    torch.cuda.set_per_process_memory_fraction(1.0, device)
+    torch.cuda.set_per_process_memory_fraction(1.0, idx)
     return out
 
 
@@ -113,6 +115,9 @@ def main():
         cfg = TrainConfig(model=m, seed=0, token_budget=BUDGET[m], precision=prec, max_steps=a.train_steps,
                           ckpt_every=10**9)
         model = load_model(spec, tiny=a.tiny, seed=0)
+        probe = encode_rows(next(iter(sc.values())), tok, spec)
+        r["health_before_training"] = {"nonfinite_scores": int((~np.isfinite(
+            score_rows(model.to(device), probe, spec, tok, BUDGET[m], prec, device).score)).sum()), "rows": len(probe)}
         if device.type == "cuda":
             torch.cuda.reset_peak_memory_stats()
         t = time.time()
@@ -123,6 +128,11 @@ def main():
         steady = log[1:]  # the first step includes CUDA warm-up
         ntok = sum(x["n_tokens"] for x in steady)
         dt = log[-1]["seconds"] - log[0]["seconds"]
+        r["health_training"] = {"steps": len(log), "nonfinite_losses": sum(not np.isfinite(x["loss"]) for x in log),
+                                "nonfinite_grad_norms": sum(not np.isfinite(x["grad_norm"]) for x in log),
+                                "first_nonfinite_step": next((x["global_step"] for x in log
+                                                              if not np.isfinite(x["loss"] + x["grad_norm"])), None),
+                                "params_finite": bool(all(torch.isfinite(q).all() for q in model.parameters()))}
         r["train"] = {"precision": prec, "steps_timed": len(steady), "rows": sum(x["n_rows"] for x in steady),
                       "tokens": ntok, "seconds": round(dt, 2), "tokens_per_second": round(ntok / dt, 1),
                       "seconds_per_step": round(dt / len(steady), 3), "wall_seconds_incl_load_and_save":
@@ -139,7 +149,7 @@ def main():
             secs = time.time() - t
             ntok = int((out.n_text_tokens.clip(upper=spec.length) if spec.mode == "cut" else
                         out.n_text_tokens).sum() + 2 * out.n_windows.sum())
-            r["score"][s] = {"rows": len(d), "windows": int(out.n_windows.sum()), "tokens": ntok,
+            r["score"][s] = {"nonfinite_scores": int((~np.isfinite(out.score)).sum()), "rows": len(d), "windows": int(out.n_windows.sum()), "tokens": ntok,
                              "seconds": round(secs, 2), "tokens_per_second": round(ntok / secs, 1),
                              "peak_gib": peak(device)}
         rec["models"][m] = r
