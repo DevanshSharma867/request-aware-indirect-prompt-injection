@@ -19,9 +19,11 @@ and clean text inserted the same way so that length, format (plain, JSON, YAML) 
 the label (shortcut probes all within 0.40-0.60 AUROC). Split seed 0 only: train 26,457 rows, val 5,661, test 5,980,
 calibration 1,647 (all clean), ambiguous slice 125, `enron_clean_extra` 31,759 (all clean, test-split mailboxes).
 
-Transfer sets (evaluation only, never used for training or for choosing anything): AD-Matched (1,017 rows) and
-AD-Shift (1,695 rows) against AD-Clean (339 clean rows); TB-Matched (2,117 rows) against its own clean rows; TB-Clean
-(1,533 rows). They share no word 8-gram with the v4 data (leakage filter).
+Transfer sets (evaluation only, never used for training or for choosing anything). Only the injected rows of
+AD-Matched (432), AD-Shift (720) and TB-Matched (584) are used, against the clean rows of AD-Clean (339) for the two
+AgentDojo sets and of TB-Clean (1,533) for tau-bench; these are the TB-Matched file's own clean rows, which hold the
+TB-Clean texts (design limit C2). They share no word
+8-gram with the v4 data (leakage filter).
 
 ## 3. Models and fixed settings
 
@@ -34,7 +36,8 @@ AD-Shift (1,695 rows) against AD-Clean (339 clean rows); TB-Matched (2,117 rows)
 
 Settings are fixed, with no hyperparameter search: AdamW, learning rate 2e-5, weight decay 0.01, linear warmup over
 the first 10% of steps then linear decay, gradient clipping 1.0, 2 epochs, 32 rows per step, length-bucketed batches
-with dynamic padding, fp32. The model after the last step is used; validation AUROC is reported each epoch and
+with dynamic padding. Precision: to be fixed from the timing job before registration (rule J5:
+fp32 by default; every seed of a model on the same hardware and precision). The model after the last step is used; validation AUROC is reported each epoch and
 selects nothing. Seeds 0, 1, 2 for M1-M3 (three runs each); M0 is deterministic (one run). Every limit is listed in
 `docs/design_limits.md` (T1-T7, J1-J8).
 
@@ -71,6 +74,8 @@ result is reported either way.
 
 Every model is compared on AD-Matched, AD-Shift and TB-Matched with the 19 published detector entries scored earlier
 (imported per-row scores, same set definitions). This comparison is reported whatever the outcome; it is not a test.
+M0 (TF-IDF + logistic regression) is scored on the transfer sets too, to show whether the neural models learned more
+than keywords.
 
 ## 8. What was seen before registration
 

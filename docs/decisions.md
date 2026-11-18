@@ -96,3 +96,10 @@ o) **Stage-1 length rules approved (author answer, 2026-11-18):** T1-T7 of `docs
    hashes, resumable across sessions; fp32 for DeBERTa; ModernBERT in fp32 unless a measured T4 memory budget
    forces fp16 autocast with gradient scaling); the cluster stays the main path. Runtime estimates wait for a timing
    job on the cluster GPU and on a T4.
+
+p) **Stage-1 implementation choices and precision rule (author answers, 2026-11-18):** J1-J8 approved as written,
+   with J5 replaced by the precision rule: every seed of a model on the same hardware and precision, default fp32;
+   M3 may use bf16 on the cluster only if the timing job shows that three fp32 M3 seeds cannot finish there by
+   23 Nov 2026 with one half-card job at a time; M1 and M2 stay fp32, all seeds of one model in one place (cluster or
+   Kaggle). The timing job reports speed and memory only, no metric on any set. The 9 stale cluster jobs of the old
+   project are cancelled.
