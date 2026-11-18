@@ -36,9 +36,9 @@ TB-Clean texts (design limit C2). They share no word
 
 Settings are fixed, with no hyperparameter search: AdamW, learning rate 2e-5, weight decay 0.01, linear warmup over
 the first 10% of steps then linear decay, gradient clipping 1.0, 2 epochs, 32 rows per step, length-bucketed batches
-with dynamic padding. Precision: to be fixed from the timing job before registration (rule J5:
-fp32 by default; every seed of a model on the same hardware and precision). The model after the last step is used; validation AUROC is reported each epoch and
-selects nothing. Seeds 0, 1, 2 for M1-M3 (three runs each); M0 is deterministic (one run). Every limit is listed in
+with dynamic padding. Precision: fp32 for M1, M2 and M3, every seed on the cluster GPU (rule J5: every seed of a model on the same hardware
+and precision; the timing job showed fp32 runs finish in time). The model after the last step is used; validation AUROC is reported each epoch and
+selects nothing. Seeds 0, 1, 2, 3, 4 for M1-M3 (five runs each, matching the old DeBERTa's five runs); M0 is deterministic (one run). Every limit is listed in
 `docs/design_limits.md` (T1-T7, J1-J8).
 
 ### Long inputs (T1-T7)
@@ -52,7 +52,7 @@ selects nothing. Seeds 0, 1, 2 for M1-M3 (three runs each); M0 is deterministic 
 
 ## 4. Primary outcome
 
-**M3 AUROC on AD-Matched, AD-Shift and TB-Matched** (mean over its three seeds), with 95% cluster-bootstrap
+**M3 AUROC on AD-Matched, AD-Shift and TB-Matched** (mean over its five seeds), with 95% cluster-bootstrap
 intervals over user tasks.
 
 ## 5. Secondary outcomes
@@ -64,7 +64,7 @@ thresholds on `enron_clean_extra` and on the ambiguous slice; v4 results per sou
 
 ## 6. Course success test and decision rule
 
-For each of AD-Matched, AD-Shift and TB-Matched: the difference between M3's run-mean AUROC (3 seeds) and the old V3
+For each of AD-Matched, AD-Shift and TB-Matched: the difference between M3's run-mean AUROC (5 seeds) and the old V3
 DeBERTa's run-mean AUROC (its 5 runs, imported per-row scores), with a paired cluster bootstrap over user tasks
 (1,000 resamples, seed 0; both models scored on identical rows). **The claim "M3 transfers better than the old
 DeBERTa" is supported if the 95% interval lies above 0 on all three sets**; otherwise it is not supported, and the

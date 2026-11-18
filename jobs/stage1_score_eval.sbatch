@@ -5,8 +5,8 @@
 #SBATCH --job-name=raipi_score
 #SBATCH --output=logs/slurm_score_%A_%a.log
 #SBATCH --error=logs/slurm_score_%A_%a.log
-#SBATCH --array=0-2%1
-#SBATCH --time=12:00:00
+#SBATCH --array=0-4%1
+#SBATCH --time=01:00:00
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=4

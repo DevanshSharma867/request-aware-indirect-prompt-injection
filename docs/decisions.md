@@ -103,3 +103,16 @@ p) **Stage-1 implementation choices and precision rule (author answers, 2026-11-
    23 Nov 2026 with one half-card job at a time; M1 and M2 stay fp32, all seeds of one model in one place (cluster or
    Kaggle). The timing job reports speed and memory only, no metric on any set. The 9 stale cluster jobs of the old
    project are cancelled.
+
+q) **Precision, seeds and time limits fixed (author answers, 2026-11-18):** fp32 for M1, M2 and M3, all seeds on the
+   cluster GPU (J5; timing job 458035). Seeds 0-4 for M1, M2 and M3 (five runs each, matching the old DeBERTa's five
+   runs); M0 stays one deterministic run. Job time limits per task: M1 2 h, M2 3 h, M3 4 h, scoring-only 1 h.
+   Measured fp32 run times (train 2 epochs + score every set): M1 about 10 min, M2 about 30 min, M3 about 38 min, so
+   the 15 M1-M3 runs need about 6.5 GPU-hours, one half-card job at a time. Schedule after registration: M0, M1
+   seeds 0-4 and M2 seeds 0-4 first, then M3 seeds 0-4 (about 3.2 h), then the results table; 21-23 Nov kept free for
+   queue waits or reruns. No training job is submitted before plan v2 is registered on OSF.
+
+r) **Plan v2 exported for registration (2026-11-18):** `docs/plan_v2.pdf` (3 pages, built from `docs/plan_v2.md`
+   with markdown 3.7 and xhtml2pdf 0.2.16), SHA-256 `9d0389ceba965766a7cfe9a9a1ee91ad80c43ec727344d9d666b30319e1f8035`;
+   source `docs/plan_v2.md` SHA-256 `8bc834a16a045d3239166300e9d6cb39ce7823282def31b285c28d86ad04d435`. The author registers this exact PDF on OSF; no
+   training job is submitted before the registration link is recorded here.
