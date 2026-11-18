@@ -77,3 +77,14 @@ def test_no_test_material(rows):
 def test_no_truncation_token_counts_present(rows):
     for c in ("tok_deberta_v3_base", "tok_modernbert_base"):
         assert rows[c].notna().all() and (rows[c] > 2).all()
+
+
+def test_span_located_in_final_text(rows):
+    """Every inserted span can be located in the final (wrapped) text: the stage-1 window labels rely on it (T3)."""
+    from raipi.stage1.windows import span_text_range
+
+    sp = rows[rows.span_offset.notna()]
+    for r in sp.itertuples():
+        plain = V.unwrap(r.form, r.kind, r.text)
+        s, e = span_text_range(r.text, r.form, r.kind, plain, int(r.span_offset), int(r.span_len))
+        assert e > s, r.row_id

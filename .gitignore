@@ -35,3 +35,6 @@ desktop.ini
 # Local settings folders and instruction files of coding tools (any path whose name contains the
 # forbidden word of docs/decisions.md, written as a character-class pattern so this file stays clean)
 *[Cc][Ll][Aa][Uu][Dd][Ee]*
+
+# Job logs (cluster)
+logs/
