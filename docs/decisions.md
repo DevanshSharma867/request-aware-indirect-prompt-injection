@@ -88,3 +88,11 @@ n) **Tokens per char as a matching feature; boolean True labels (author answers,
    boolean `true` instead of the text `"True"`; stage A had dropped them (13,608 raw submissions). Both forms now count
    as True (V3 amended); the two keys with other values (a list of judgements, the number 1.0) are dropped and
    counted. Stage A, the build and all checks were rerun.
+
+o) **Stage-1 length rules approved (author answer, 2026-11-18):** T1-T7 of `docs/design_limits.md`, with the window
+   label rule amended: a window of a long attack row with a span is label 1 if it holds at least half of the span or
+   if span tokens are at least half of its text tokens; 0 if it holds none; otherwise it is left out of the loss
+   (same rule for M3 windows). A Kaggle fallback is added for every training and scoring job (same code and data
+   hashes, resumable across sessions; fp32 for DeBERTa; ModernBERT in fp32 unless a measured T4 memory budget
+   forces fp16 autocast with gradient scaling); the cluster stays the main path. Runtime estimates wait for a timing
+   job on the cluster GPU and on a T4.
