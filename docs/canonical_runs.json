@@ -1,0 +1,4 @@
+{
+ "description": "Runs the stage-1 results table may read (scripts/stage1_results_table.py). A run is added only after it finished from a clean tree on manifest-checked data. Empty until the registered runs exist.",
+ "runs": []
+}
