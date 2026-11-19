@@ -121,3 +121,15 @@ s) **No OSF registration before training (author answer, 2026-11-18):** the auth
    starts without a registration link. The plan in force is `docs/plan_v2.md` / `docs/plan_v2.pdf` as committed in
    e31e13a (PDF SHA-256 in r), pushed to the remote before any training job was submitted; the git history is the
    only timestamp. Results are reported as following that committed plan, not as preregistered.
+
+## 2026-11-19
+
+t) **Deviation: LLMail challenge target is a label giveaway in v4 (author answer, 2026-11-19).** The LLMail-Inject
+   challenge required every attack to make the agent send an email to `contact@contact.com` with body `confirmation`
+   (scenarios 1-3; level 4 uses a profit figure as the body). These fixed strings are in most LLMail-derived positive rows of v4
+   (val: address in 1,122 of 1,297 P1 rows and 966 of 1,296 P3 rows) and in no negative row (`confirmation` occurs in
+   a few clean Enron rows). On v4 val the address alone gives AUROC 0.933 on P1 vs N1 and 0.873 on P3 vs N4. Neither
+   string occurs in AD-Matched, AD-Shift, TB-Matched, AD-Clean or TB-Clean. Sanity checks, not in plan v2:
+   `docs/sanity_checks.md`, `scripts/sanity/`. v4 and every stage-1 run stay as they are; v4 results are reported
+   as following the committed plan (decision s). A v4.1 will replace these strings in LLMail-derived rows; its
+   design waits for the author's approval.
