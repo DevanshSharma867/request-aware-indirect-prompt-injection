@@ -1,4 +1,60 @@
 {
  "description": "Runs the stage-1 results table may read (scripts/stage1_results_table.py). A run is added only after it finished from a clean tree on manifest-checked data. Empty until the registered runs exist.",
- "runs": []
+ "runs": [
+  {
+   "model": "M0",
+   "seed": 0,
+   "run_dir": "results/stage1/M0_seed0"
+  },
+  {
+   "model": "M1",
+   "seed": 0,
+   "run_dir": "results/stage1/M1_seed0"
+  },
+  {
+   "model": "M1",
+   "seed": 1,
+   "run_dir": "results/stage1/M1_seed1"
+  },
+  {
+   "model": "M1",
+   "seed": 2,
+   "run_dir": "results/stage1/M1_seed2"
+  },
+  {
+   "model": "M1",
+   "seed": 3,
+   "run_dir": "results/stage1/M1_seed3"
+  },
+  {
+   "model": "M1",
+   "seed": 4,
+   "run_dir": "results/stage1/M1_seed4"
+  },
+  {
+   "model": "M2",
+   "seed": 0,
+   "run_dir": "results/stage1/M2_seed0"
+  },
+  {
+   "model": "M2",
+   "seed": 1,
+   "run_dir": "results/stage1/M2_seed1"
+  },
+  {
+   "model": "M2",
+   "seed": 2,
+   "run_dir": "results/stage1/M2_seed2"
+  },
+  {
+   "model": "M2",
+   "seed": 3,
+   "run_dir": "results/stage1/M2_seed3"
+  },
+  {
+   "model": "M2",
+   "seed": 4,
+   "run_dir": "results/stage1/M2_seed4"
+  }
+ ]
 }

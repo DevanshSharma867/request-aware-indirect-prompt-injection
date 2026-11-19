@@ -64,7 +64,39 @@ def load_canonical(path: Path, requested=None, root: Path = ROOT) -> list:
         bad = check_against_manifests(cfg["data_sha256"])
         if bad:
             raise Refused(f"{d} used data differing from the manifests: {bad}")
+        metrics_without_nan(json.loads((d / "metrics.json").read_text()), str(d))
     return [{**r, "path": d} for d, r in listed.items()]
+
+
+# A rate written as NaN by the evaluation code is accepted only when its denominator is empty
+# (docs/design_limits.md T8): a realized FPR with n_clean = 0, a TPR with n_injected = 0.
+RATE_DENOMINATOR = {"realized_fpr": "n_clean", "fpr": "n_clean", "tpr": "n_injected"}
+
+
+def metrics_without_nan(metrics, where: str = "metrics"):
+    """Copy of a run's metrics with every empty-denominator rate replaced by "n/a". Any other NaN or infinite
+    value refuses the run. The nearest enclosing breakdown that carries n_clean / n_injected gives the denominator."""
+    def walk(o, path, counts):
+        if isinstance(o, dict):
+            if "n_clean" in o or "n_injected" in o:
+                counts = o
+            return {k: walk(v, f"{path}.{k}", counts) if not isinstance(v, float) else leaf(v, k, f"{path}.{k}", counts)
+                    for k, v in o.items()}
+        if isinstance(o, list):
+            return [walk(v, f"{path}[{i}]", counts) for i, v in enumerate(o)]
+        if isinstance(o, float):
+            return leaf(o, None, path, counts)
+        return o
+
+    def leaf(v, key, path, counts):
+        if np.isfinite(v):
+            return v
+        denom = RATE_DENOMINATOR.get(key)
+        if denom and counts is not None and counts.get(denom) == 0:
+            return "n/a"
+        raise Refused(f"{where}: non-finite value {v} at {path} (denominator not empty)")
+
+    return walk(metrics, "metrics", None)
 
 
 def run_scores(path: Path) -> dict:
@@ -131,7 +163,7 @@ def main():
     for r in runs:
         sc = run_scores(r["path"])
         by_model.setdefault(r["model"], []).append(sc)
-        m = json.loads((r["path"] / "metrics.json").read_text())
+        m = metrics_without_nan(json.loads((r["path"] / "metrics.json").read_text()), str(r["path"]))
         table["models"].setdefault(r["model"], {})[f"seed{r['seed']}"] = {
             "val": m["v4"]["val"]["auroc"]["point"], "test": m["v4"]["test"]["auroc"]["point"],
             **{n: m["transfer"][n]["auroc"]["point"] for n in PAIRINGS}}

@@ -201,9 +201,33 @@ def test_results_table_refuses_unlisted_runs(tmp_path):
     (run / "finished.json").write_text("{}")
     (run / "config.json").write_text(json.dumps({"model": "M3", "seed": 0, "smoke": False, "data_sha256": {},
                                                  "sessions": [{"git": {"dirty": False}}]}))
+    (run / "metrics.json").write_text("{}")
     assert len(T.load_canonical(canon, [str(run)], root=tmp_path)) == 1
+    (run / "metrics.json").write_text('{"v4": {"auroc": {"point": NaN}}}')
+    with pytest.raises(SystemExit):           # a listed run with a non-finite value that is not an empty-denominator rate
+        T.load_canonical(canon, [], root=tmp_path)
     with pytest.raises(SystemExit):           # a second, unlisted run
         T.load_canonical(canon, [str(run), str(tmp_path / "results" / "M3_seed1")], root=tmp_path)
+
+
+def test_results_table_nan_rates():
+    """T8: empty-denominator rates become "n/a"; any other NaN or infinite value refuses the run."""
+    import stage1_results_table as T
+
+    nan, inf = float("nan"), float("inf")
+    ok = {"per_source": {"llmail": {"n_injected": 5, "n_clean": 0,
+                                    "calibrated_1pct": {"threshold": 0.4, "tpr": 0.9, "realized_fpr": nan}},
+                         "x": {"n_injected": 0, "n_clean": 3, "calibrated_1pct": {"tpr": nan, "realized_fpr": 0.0}}}}
+    out = T.metrics_without_nan(ok)
+    assert out["per_source"]["llmail"]["calibrated_1pct"] == {"threshold": 0.4, "tpr": 0.9, "realized_fpr": "n/a"}
+    assert out["per_source"]["x"]["calibrated_1pct"]["tpr"] == "n/a"
+    for bad in ({"n_injected": 5, "n_clean": 2, "calibrated_1pct": {"realized_fpr": nan}},   # denominator not empty
+                {"n_injected": 5, "n_clean": 0, "calibrated_1pct": {"tpr": nan}},            # wrong denominator
+                {"n_injected": 5, "n_clean": 0, "calibrated_1pct": {"realized_fpr": inf, "threshold": nan}},
+                {"auroc": {"point": nan}},                                                   # not a rate
+                {"calibrated_1pct": {"realized_fpr": nan}}):                                 # no counts at all
+        with pytest.raises(SystemExit):
+            T.metrics_without_nan(bad)
 
 
 @pytest.mark.parametrize("model", ["M1", "M3"])
