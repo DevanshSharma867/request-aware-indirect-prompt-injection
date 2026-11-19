@@ -60,6 +60,11 @@
    "model": "M3",
    "seed": 0,
    "run_dir": "results/stage1/M3_seed0"
+  },
+  {
+   "model": "M3",
+   "seed": 1,
+   "run_dir": "results/stage1/M3_seed1"
   }
  ]
 }
