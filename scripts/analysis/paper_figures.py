@@ -30,17 +30,19 @@ from sklearn.metrics import roc_curve  # noqa: E402
 import common as C  # noqa: E402
 
 F = C.ROOT / "report" / "figures"
-COL = 3.03                       # ACL column width, inches
+COL = 3.45                       # IEEE two-column width, inches
 NAME = {"M0": "TF-IDF", "M1": "DeBERTa-512", "M2": "DeBERTa-windows", "M3": "ModernBERT", C.V3: "V3 DeBERTa (old)"}
-COLOR = {"M0": "#2a78d6", "M1": "#eb6834", "M2": "#1baf7a", "M3": "#eda100", C.V3: "#e87ba4"}
+COLOR = {"M0": "#d9d9d9", "M1": "#a6a6a6", "M2": "#6e6e6e", "M3": "#1a1a1a", C.V3: "#ffffff"}  # greyscale (print)
+LINE = {"M0": "#8c8c8c", "M1": "#5a5a5a", "M2": "#3a3a3a", "M3": "#000000", C.V3: "#b0b0b0"}
+HATCH = {"M0": "", "M1": "", "M2": "", "M3": "", C.V3: "////"}
 STYLE = {"M0": "-", "M1": "--", "M2": "-.", "M3": "-", C.V3: ":"}
 MARK = {"M0": "o", "M1": "s", "M2": "^", "M3": "D"}
-INK, GRID = "#222222", "#e4e4e1"
+INK, GRID = "#000000", "#e6e6e6"
 plt.rcParams.update({
     "font.family": "serif", "font.serif": ["Times New Roman", "Times", "STIXGeneral"], "mathtext.fontset": "stix",
     "font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8, "xtick.labelsize": 7.5, "ytick.labelsize": 7.5,
     "legend.fontsize": 7.5, "axes.edgecolor": INK, "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK,
-    "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.6, "xtick.major.width": 0.6,
+    "axes.spines.top": True, "axes.spines.right": True, "axes.linewidth": 0.6, "xtick.major.width": 0.6,
     "ytick.major.width": 0.6, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.5, "axes.axisbelow": True,
     "axes.facecolor": "white", "figure.facecolor": "white", "pdf.fonttype": 42, "savefig.bbox": "tight",
     "savefig.pad_inches": 0.02, "legend.frameon": False})
@@ -71,7 +73,8 @@ def auroc_bars(runs, table):
             if not len(v):
                 continue
             x = i + (k - 2) * w
-            ax.bar(x, v.mean(), w * 0.9, color=COLOR[m], label=NAME[m] if i == 2 else None, zorder=2)
+            ax.bar(x, v.mean(), w * 0.9, color=COLOR[m], hatch=HATCH[m], edgecolor="black", linewidth=0.4,
+                   label=NAME[m] if i == 2 else None, zorder=2)
             if len(v) > 1:
                 ax.plot([x, x], [v.min(), v.max()], color=INK, lw=0.7, zorder=3)
     ax.set_xticks(range(len(sets)), ["v4 test", "BIPIA\ntest", "AD-\nMatched", "AD-\nShift", "TB-\nMatched"])
@@ -92,12 +95,12 @@ def confusion():
             r = c[s]["models"][m]["cal1"]
             mat = np.array([[r["TN"]["mean"], r["FP"]["mean"]], [r["FN"]["mean"], r["TP"]["mean"]]])
             share = mat / mat.sum(axis=1, keepdims=True)
-            ax.imshow(share, cmap="Blues", vmin=0, vmax=1)
+            ax.imshow(share, cmap="Greys", vmin=0, vmax=1)
             for i in range(2):
                 for j in range(2):
                     v = mat[i, j]
                     ax.text(j, i, f"{v:.0f}" if m == "M0" else f"{v:.1f}", ha="center", va="center", fontsize=9,
-                            color="white" if share[i, j] > 0.55 else INK)
+                            color="white" if share[i, j] > 0.6 else INK)
             ax.grid(False)
             ax.set_xticks([0, 1], ["not flagged", "flagged"] if row == 1 else ["", ""])
             ax.set_yticks([0, 1], ["clean", "injected"] if col == 0 else ["", ""])
@@ -120,8 +123,8 @@ def threshold_transfer():
         off = (k - 1.5) * 0.16
         for i, s in enumerate(sets):
             v = np.maximum(g[g.set == s].realized_fpr.to_numpy(), 1e-4)
-            ax.scatter(np.full(len(v), i + off), v, s=5, color=COLOR[m], alpha=0.45, lw=0, zorder=2)
-            ax.scatter(i + off, v.mean(), s=20, color=COLOR[m], marker=MARK[m], edgecolor="white", lw=0.4,
+            ax.scatter(np.full(len(v), i + off), v, s=5, color=LINE[m], alpha=0.45, lw=0, zorder=2)
+            ax.scatter(i + off, v.mean(), s=20, color=LINE[m], marker=MARK[m], edgecolor="black", lw=0.4,
                        label=NAME[m] if i == 0 else None, zorder=3)
     ax.axhline(0.01, color=INK, lw=0.7, ls="--", zorder=1)
     ax.set_yscale("log")
@@ -135,12 +138,12 @@ def threshold_transfer():
 
 
 def training_loss(runs):
-    fig, axes = plt.subplots(1, 3, figsize=(COL, 1.3), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(COL, 1.0), sharey=True)
     for ax, m in zip(axes, ("M1", "M2", "M3")):
         for k, r in enumerate(runs[m]):
             d = pd.DataFrame([json.loads(x) for x in (r["path"] / "train_log.jsonl").read_text().splitlines()])
             d = d[d.loss.notna()].drop_duplicates("global_step", keep="last").sort_values("global_step")
-            ax.plot(d.global_step, d.loss.rolling(25, min_periods=1).mean(), color=COLOR[m], lw=0.7,
+            ax.plot(d.global_step, d.loss.rolling(25, min_periods=1).mean(), color=LINE[m], lw=0.7,
                     alpha=0.35 + 0.13 * k)
         ax.set_yscale("log")
         ax.set_xticks([0, 800, 1600])
@@ -154,15 +157,16 @@ def training_loss(runs):
 def roc(runs):
     from raipi.metrics import auroc
     stacks = C.build_stacks(runs, ("AD-Matched", "TB-Matched"))
-    fig, axes = plt.subplots(1, 2, figsize=(COL, 1.45), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(COL, 1.15), sharey=True)
     for ax, name in zip(axes, ("AD-Matched", "TB-Matched")):
         st = stacks[name]
         for m in (*C.MODELS, C.V3):
             s = st.S[m][0]
             fpr, tpr, _ = roc_curve(st.y, s)
-            ax.plot(fpr, tpr, STYLE[m], color=COLOR[m], lw=0.9, label=f"{NAME[m]} {auroc(st.y, s):.3f}")
+            ax.plot(fpr, tpr, STYLE[m], color=LINE[m], lw=0.9, label=f"{NAME[m]} {auroc(st.y, s):.3f}")
         ax.plot([0, 1], [0, 1], color="#999999", lw=0.5, ls=":")
         ax.set_xlim(0, 1)
+        ax.set_xticks([0, 0.5, 1], ["0", "0.5", "1"])
         ax.set_ylim(0, 1.01)
         ax.set_xlabel("false positive rate")
         ax.text(0.97, 0.03, name, transform=ax.transAxes, ha="right", va="bottom", fontsize=7.5)

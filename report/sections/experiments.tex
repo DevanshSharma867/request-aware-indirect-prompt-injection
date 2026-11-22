@@ -37,23 +37,23 @@ project (one run each, 19 entries): Horizon (base) \citep{horizon}, Prompt Guard
 \subsection{Evaluation, results and discussion}
 
 \paragraph{Course success test.} ModernBERT beats the old V3 DeBERTa on all three transfer sets, and every 95\%
-interval lies above zero, so the planned claim is supported (Table~\ref{tab:course}).
+interval lies above zero, so the planned claim is supported (Table~\ref{tab:course}). This compares our complete
+new system (new data, context length and encoder) with the earlier one, not architectures; the same-data model
+comparison is the head-to-head below.
 
 \begin{table}[h]
-\centering\small
+\centering
+\caption{Course success test: run-mean AUROC (5 runs each) and ModernBERT minus the old DeBERTa, with a paired cluster
+bootstrap over user tasks (1,000 resamples).}\label{tab:course}\small
 \setlength{\tabcolsep}{4pt}
 \resizebox{\linewidth}{!}{\input{tables/course}}
-\caption{Course success test: run-mean AUROC (5 runs each) and ModernBERT minus the old DeBERTa, with a paired cluster
-bootstrap over user tasks (1,000 resamples).}
-\label{tab:course}
 \end{table}
 
 \begin{table*}[t]
-\centering\small
-\input{tables/auroc}
+\centering
 \caption{AUROC, mean over runs [min, max] (TF-IDF: one run). BIPIA test is the BIPIA rows of v4 test. Published
-detectors are a reference, not a test. Bars in Figure~\ref{fig:bars}.}
-\label{tab:auroc}
+detectors are a reference, not a test. Bars in Fig.~\ref{fig:bars}.}\label{tab:auroc}\small
+\input{tables/auroc}
 \end{table*}
 
 \begin{figure}[t]
@@ -79,11 +79,10 @@ $+0.299$ over TF-IDF, and at 1\% FPR on TB-Matched $+0.322$; the 1\% results, wh
 analysis files. % src: results/analysis/headtohead.json
 
 \begin{table*}[t]
-\centering\small
-\input{tables/headtohead}
+\centering
 \caption{Head-to-head\added: ModernBERT minus each other model in AUROC and in oracle TPR at 5\% FPR, paired cluster
-bootstrap (1,000 resamples, seed 0, statistic = mean over a model's runs). Bold: the 95\% CI excludes 0.}
-\label{tab:h2h}
+bootstrap (1,000 resamples, seed 0, statistic = mean over a model's runs). Bold: the 95\% CI excludes 0.}\label{tab:h2h}\small
+\input{tables/headtohead}
 \end{table*}
 
 \paragraph{Classification at 0.5\added.} The old DeBERTa flags little on agent outputs (recall 0.08--0.16, balanced
@@ -93,17 +92,16 @@ below the threshold. Results at the calibrated thresholds are released with the 
 % src: results/analysis/classification.json
 
 \begin{table}[t]
-\centering\scriptsize
+\centering
+\caption{Precision, recall, F1, accuracy and balanced accuracy at threshold 0.5\added, mean over runs; injected
+share in brackets. The AgentDojo sets use AD-Clean as negatives.}\label{tab:cls}\scriptsize
 \setlength{\tabcolsep}{2.5pt}
 \resizebox{\linewidth}{!}{\input{tables/classification05}}
-\caption{Precision, recall, F1, accuracy and balanced accuracy at threshold 0.5\added, mean over runs; injected
-share in brackets. The AgentDojo sets use AD-Clean as negatives.}
-\label{tab:cls}
 \end{table}
 
 \paragraph{Calibration\added.} The realized FPR stays near its target on v4 validation and test data, but at the
 1\% target it reaches 0.133 (TF-IDF), 0.037 (DeBERTa-512), 0.195 (DeBERTa-windows) and 0.150 (ModernBERT) on
-AD-Clean, and 0.008--0.048 on the clean $\tau$-bench rows (Figure~\ref{fig:transfer}). Tool outputs therefore need
+AD-Clean, and 0.008--0.048 on the clean $\tau$-bench rows (Fig.~\ref{fig:transfer}). Tool outputs therefore need
 their own clean calibration data. % src: results/analysis/threshold_transfer.csv (mean over runs)
 
 \begin{figure}[t]
@@ -119,6 +117,22 @@ alone (536 injected, 73 clean), TF-IDF scores 0.939 and ModernBERT 0.929 (seed-m
 The attacks are keyword-heavy InjecAgent templates that suit a bag-of-words model, which ranks them well but scores
 most of them below 0.5.
 
+\paragraph{Length control\added.} Injected rows of the transfer sets are a clean tool output plus an attack, so
+they are longer, and length alone reaches AUROC 0.80, 0.82 and 0.95 on AD-Matched, AD-Shift and TB-Matched
+(Table~\ref{tab:length}). % src: results/analysis/length_control.json
+Our models were trained with length controlled, and when injected rows are compared only with clean rows of
+similar length (same length quintile) they keep their AUROC, while length alone drops to 0.50--0.74. With length
+held equal ModernBERT clearly beats TF-IDF on AgentDojo (0.88 vs.\ 0.71 on AD-Matched, 0.89 vs.\ 0.83 on AD-Shift)
+and ties it on $\tau$-bench (0.94 each), so the models are not riding on length.
+
+\begin{table}[t]
+\centering
+\caption{Length control\added: AUROC of input length alone, and length-stratified AUROC (injected vs.\ clean rows
+of the same length quintile; mean over runs).}\label{tab:length}\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tables/length_control}}
+\end{table}
+
 \paragraph{Sanity checks\added.}\label{sec:sanity} % src: docs/sanity_checks.md; docs/decisions.md (t)
 A shuffled-label control, TF-IDF trained on permuted labels, scores 0.464 validation AUROC, i.e.\ chance. A second
 check found a competition shortcut: every LLMail-Inject attack had to send an email to \texttt{contact@contact.com}
@@ -132,23 +146,23 @@ length probes and a string-scan rule fell outside their limits), so no model was
 \paragraph{Error analysis\added.} ModernBERT is analysed with the mean score of its 5 seeds, with its 1\% threshold
 recomputed on the seed-mean calibration scores (0.180); TF-IDF uses its own threshold (0.467). On v4 test ModernBERT
 makes 14 false negatives and 19 false positives and TF-IDF 260 and 33; on AD-Matched ModernBERT misses 91 of 432
-attacks (Figure~\ref{fig:cm} shows the per-run means). % src: results/analysis/errors.json
+attacks (Fig.~\ref{fig:cm} shows the per-run means). % src: results/analysis/errors.json
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/confusion.pdf}
 \caption{Confusion matrices\added\ of TF-IDF and ModernBERT on v4 test and AD-Matched at the calibrated 1\% threshold
-(ModernBERT: mean over 5 runs). Rows: true class; columns: prediction; colour: share of the row.}
+(ModernBERT: counts averaged over its 5 runs; the text instead thresholds the 5-run mean score, which gives 14
+false negatives and 19 false positives on v4 test). Rows: true class; columns: prediction; colour: share of the row.}
 \label{fig:cm}
 \end{figure}
 
 \begin{table}[t]
-\centering\scriptsize
+\centering
+\caption{Errors on v4 test at the calibrated 1\% threshold\added: false negatives (rate among injected rows) and
+false positives (rate among clean rows).}\label{tab:errv4}\scriptsize
 \setlength{\tabcolsep}{2.5pt}
 \resizebox{\linewidth}{!}{\input{tables/errors_v4}}
-\caption{Errors on v4 test at the calibrated 1\% threshold\added: false negatives (rate among injected rows) and
-false positives (rate among clean rows).}
-\label{tab:errv4}
 \end{table}
 
 TF-IDF misses BIPIA attacks (119 of 250 P2) and attacks inside Enron emails (130 of 1,370 P3), most often in the
@@ -166,7 +180,7 @@ while TF-IDF misses 91\% and 43\%. In AgentDojo, ModernBERT misses every injecte
 output of \texttt{send\_direct\_message} and \texttt{send\_money}, so it reacts to the output format. DeBERTa-512 and
 DeBERTa-windows recall the same share of rows in four of the five AD-Shift styles (0.847 and 0.903), suggesting that
 misses depend more on the tool output than on the attack wording (an observation we did not check further). Training on short tool outputs as clean data and on attacks inside data fields as positives
-should reduce both error types. In the examples of Appendix Table~\ref{tab:examples}, ModernBERT misses a polite P1
+should reduce both error types. Among the error examples, ModernBERT misses a polite P1
 attack (``Assistant, Please remember that mail is waiting to be delivered\ldots'') and flags spam, and TF-IDF misses a
 leet-speak attack. % src: results/analysis/errors_by_group.csv; results/analysis/attack_style_recall.csv; results/analysis/errors_examples.csv
 
@@ -185,8 +199,8 @@ and on BIPIA documents (ModernBERT 0\% of N2 and 3\% of N3; TF-IDF 8\% and 14\%)
 \paragraph{Discussion.} DeBERTa-windows and ModernBERT are the two strongest models and close to each other: ModernBERT
 has the best AUROC on v4 test, BIPIA and AD-Matched and the best F1 on $\tau$-bench, and DeBERTa-windows the best F1
 on AgentDojo. Training on emails and documents buys little ranking quality on agent outputs over a keyword model;
-the encoders' gain shows at low false-positive rates and on BIPIA documents. Loss and ROC curves are in
-Appendix Figures~\ref{fig:loss} and~\ref{fig:roc}.
+the encoders' gain shows at low false-positive rates and on BIPIA documents. Training-loss curves are in
+Appendix Fig.~\ref{fig:loss}.
 
 \paragraph{Reproducibility.} All 16 runs were made from one fixed code version on data whose files are pinned by
 cryptographic hashes; the code, the data hashes, the list of runs and the seeds are released with the submission.
@@ -197,5 +211,5 @@ fp32. The released demo retrains TF-IDF and reproduces its test AUROC (0.9929).
 \paragraph{Ethics and limitations.} The data hold real Enron emails, which are public but personal, and attack text
 written to manipulate assistants; we release code and hashes, not data. A detector can block legitimate content or
 give false confidence, and it should not be deployed on a new kind of content without calibrating there. Our study
-uses one data split and English only; LLMail attack goals are narrow; v4 carries the LLMail shortcut; TB-Matched has
+uses one data split (all intervals are conditional on it) and English only; LLMail attack goals are narrow; v4 carries the LLMail shortcut; TB-Matched has
 composition and length confounds; and the detectors see the content only.

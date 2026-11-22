@@ -23,8 +23,10 @@ overlapping by 1,024 tokens, again taking the maximum. The windowed models never
 
 \paragraph{Training long rows.} For the windowed models, a window of a long attack row is labelled 1 if it holds at
 least half of the inserted span (or is at least half span), 0 if it holds none, and is otherwise left out;
-standalone LLMail attacks are trained on their highest-scoring window. DeBERTa-windows uses at most 32 windows per
-row per epoch. % src: docs/plan_v2.md (Long inputs); docs/decisions.md (o)
+standalone LLMail attacks have no known span and are trained as a bag: at each step the current model scores all
+of the row's windows and the highest-scoring one is trained as positive (multiple-instance learning). When a row
+has more than 32 windows, DeBERTa-windows keeps every window holding the inserted span plus a seeded random sample
+of the others, up to 32 per row per epoch; bags are never capped. % src: docs/plan_v2.md (Long inputs); docs/decisions.md (o)
 
 \paragraph{Optimisation.} We use AdamW (learning rate $2\times10^{-5}$, weight decay 0.01) with 10\% linear warm-up
 and linear decay, gradient clipping at 1.0, 32 rows per step, 2 epochs, binary cross-entropy and fp32 precision;
@@ -32,14 +34,13 @@ the model after the last step is used. The three encoders are trained with seeds
 % src: src/raipi/stage1/train.py; results/analysis/model_details.json
 
 \begin{table}[t]
-\centering\scriptsize
-\setlength{\tabcolsep}{3pt}
-\resizebox{\linewidth}{!}{\input{tables/models}}
+\centering
 \caption{Encoder details\added. Train time: minutes for 2 epochs, mean [min, max] over 5 seeds, on half an NVIDIA RTX
 PRO 6000 Blackwell GPU. One ModernBERT run was interrupted after its first epoch and resumed from its checkpoint;
-its time (19.4 min) is the summed active training time. TF-IDF fits and scores every set in 0.3 min on a CPU.}
+its time (19.4 min) is the summed active training time. TF-IDF fits and scores every set in 0.3 min on a CPU.}\label{tab:models}\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\input{tables/models}}
 % src: results/analysis/training_time.csv; results/analysis/model_details.json
-\label{tab:models}
 \end{table}
 
 \paragraph{Thresholds.} Two operating points are set on a held-out calibration set of 1,647 clean rows: the

@@ -1,7 +1,7 @@
 \section{Literature survey: why the problem matters}
 \label{sec:lit}
 
-\citet{greshake2023signed} showed that LLM-integrated applications can be compromised by instructions planted in
+Greshake et al.~\cite{greshake2023signed} showed that LLM-integrated applications can be compromised by instructions planted in
 content they retrieve, such as web pages, emails and documents, without access to the user's prompt. BIPIA
 \citep{yi2023bipia} turned this into a benchmark over emails, tables and code and found that LLMs follow injected
 instructions widely. In agents the stakes rise because the model can act: InjecAgent
@@ -14,7 +14,7 @@ email assistant; every attack there had to make the assistant send an email.
 A common defence is a separate classifier that screens content before the agent reads it. Examples are fine-tuned
 encoders such as Prompt Guard~2, part of LlamaFirewall \citep{chennabasappa2025llamafirewall}, and PIGuard
 \citep{li-etal-2025-piguard}, which targets over-defence (false alarms on benign text with trigger words), as well
-as LLM judges. Detectors are mostly trained and tested in distribution. \citet{liu2026passing} re-evaluated
+as LLM judges. Detectors are mostly trained and tested in distribution. Liu~\cite{liu2026passing} re-evaluated
 detectors on benign-by-construction AgentDojo and $\tau$-bench tool outputs, found that the best BIPIA detector did
 not transfer, and recommended evaluation on the agent's own tool outputs and at low false-positive rates. Our
 transfer sets were built with their scripts. % src: docs/data_sources.md (Liu (2026) scripts; transfer sets)

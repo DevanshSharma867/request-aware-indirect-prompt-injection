@@ -1,14 +1,14 @@
-% CS F429 final project report. Build: cd report && tectonic -X compile main.tex  (writes main.pdf; copied to final_report.pdf)
+% CS F429 final project report (IEEE conference layout). Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
 % Every number is generated into tables/*.tex by scripts/analysis/report_tables.py or carries a "% src:" comment
-% naming the file it comes from. Analyses marked "added after plan v2" are not in the committed plan (docs/plan_v2.md).
-\documentclass[11pt]{article}
-\usepackage[final]{acl}
-\usepackage{times}
-\usepackage{latexsym}
+% naming the file it comes from. Analyses marked with a dagger were added after the analysis plan was fixed.
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[top=0.75in,bottom=1in,left=0.625in,right=0.625in,columnsep=0.25in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{courier}
 \usepackage{microtype}
-\usepackage{inconsolata}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{array}
@@ -16,19 +16,50 @@
 \usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{leftmargin=*,itemsep=0pt,topsep=2pt}
+
+% IEEE-style headings: I. INTRODUCTION / A. Subsection / Run-in: text
+\usepackage{titlesec}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\titleformat{\section}{\centering\normalsize\scshape}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{8pt plus 2pt}{4pt}
+\titleformat{\subsection}{\normalsize\itshape}{\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{6pt plus 2pt}{3pt}
+\titleformat{\paragraph}[runin]{\normalsize\itshape}{}{0pt}{}
+\titlespacing*{\paragraph}{\parindent}{3pt plus 1pt}{0.4em}
+\makeatletter
+\renewcommand{\p@subsection}{\thesection-}
+\makeatother
+
+% IEEE-style captions: TABLE I above tables (small caps), Fig. 1. below figures
+\usepackage{caption}
+\renewcommand{\thetable}{\Roman{table}}
+\captionsetup{font=footnotesize,labelsep=period,skip=4pt}
+\captionsetup[table]{name=TABLE,labelsep=newline,justification=centering,textfont=sc,position=top}
+\captionsetup[figure]{name=Fig.}
+
+% IEEE-style abstract
+\renewenvironment{abstract}{\noindent\footnotesize\bfseries\textit{Abstract}---\ignorespaces}{\par\vspace{2pt}
+  \noindent\footnotesize\bfseries\textit{Index Terms}---prompt injection, LLM agents, text classification,
+  dataset shortcuts, out-of-distribution evaluation.\par\vspace{4pt}}
 
 \newcommand{\added}{\textsuperscript{\dag}}
+\pagestyle{empty}
 
-\title{Detecting Indirect Prompt Injection in Emails and Tool Outputs:\\
+\title{\LARGE Detecting Indirect Prompt Injection in Emails and Tool Outputs:\\
 Shortcut-Controlled Training Data and a Transfer Test on Unseen Agent Benchmarks}
-
-\author{Devansh Sharma \\
-  ID 2022A3PS1298H \\
-  Group [number], CS F429 Natural Language Processing \\
-  BITS Pilani, Hyderabad Campus}
+\author{\normalsize Devansh Sharma (2022A3PS1298H)\\
+  \normalsize CS F429 Natural Language Processing, Group 18\\
+  \normalsize\textit{BITS Pilani, Hyderabad Campus}}
+\date{}
 
 \begin{document}
 \maketitle
+\thispagestyle{empty}
 \input{sections/abstract}
 \input{sections/introduction}
 \input{sections/literature}
@@ -38,10 +69,8 @@ Shortcut-Controlled Training Data and a Transfer Test on Unseen Agent Benchmarks
 \input{sections/challenges}
 \input{sections/conclusion}
 
-\let\oldthebibliography\thebibliography
-\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}}
-\bibliography{refs}
-
+\bibliographystyle{ieeetr}
+{\footnotesize\setlength{\itemsep}{0pt}\bibliography{refs}}
 
 \input{sections/appendix}
 \end{document}

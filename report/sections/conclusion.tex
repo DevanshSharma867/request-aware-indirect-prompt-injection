@@ -1,10 +1,10 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-A ModernBERT detector trained on our shortcut-controlled data transfers to unseen AgentDojo and $\tau$-bench outputs
+Our new system, a ModernBERT detector trained on data that controls selected shortcuts, transfers to unseen AgentDojo and $\tau$-bench outputs
 far better than our earlier V3 DeBERTa (AUROC +0.31 to +0.37, all intervals above zero), and DeBERTa-windows and
 ModernBERT are the strongest of our models, catching many more attacks than TF-IDF at low false-positive rates and
-on BIPIA documents. % src: tables/course.tex; tables/headtohead.tex
+on BIPIA documents; with input length held equal, ModernBERT also beats TF-IDF on AgentDojo. % src: tables/course.tex; tables/headtohead.tex; results/analysis/length_control.json
 Our models do not, however, beat the best published detectors, they only tie a TF-IDF baseline in transfer AUROC,
 which even wins on $\tau$-bench, and thresholds calibrated on our data do not hold on agent outputs. Next steps are
 to train on the corrected data version once its construction passes its checks, to build request-aware detection

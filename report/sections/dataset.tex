@@ -4,15 +4,15 @@
 \begin{figure*}[t]
 \centering
 \begin{tikzpicture}[font=\scriptsize, box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm,
-  inner sep=3pt, fill=#1}, box/.default=white, arr/.style={-{Stealth[length=2mm]}, thick, color=black!70}]
-\node[box=blue!6] (src) {\textbf{Sources}\\LLMail-Inject attacks\\Enron emails\\BIPIA docs + attacks\\benign pool};
-\node[box=blue!6, right=4mm of src] (clean) {\textbf{Cleaning}\\dedup\\English, cap/team\\8-gram leakage\\filter vs.\ test sets};
-\node[box=blue!6, right=4mm of clean] (split) {\textbf{Splits by group}\\LLMail team\\Enron mailbox\\BIPIA dup-group\\+ calibration};
-\node[box=blue!6, right=4mm of split] (rows) {\textbf{Row construction}\\P1--P3 / N1--N4\\matched negatives\\random position\\plain / JSON / YAML};
-\node[box=orange!12, right=4mm of rows] (probe) {\textbf{Shortcut probes}\\length, form,\\position $\in[0.4,0.6]$\\else \textbf{stop}};
-\node[box=green!8, below=6mm of rows, xshift=-14mm] (models) {\textbf{Models}\\TF-IDF (M0)\\DeBERTa-512 (M1)\\DeBERTa-windows (M2)\\ModernBERT (M3)};
-\node[box=green!8, left=5mm of models] (cal) {\textbf{Calibrate}\\thresholds at\\1\% / 5\% FPR on\\clean calibration set};
-\node[box=gray!10, left=5mm of cal] (eval) {\textbf{Evaluate}\\v4 test (in-domain)\\AD-Matched, AD-Shift,\\TB-Matched (unseen)\\paired cluster bootstrap};
+  inner sep=3pt, fill=#1}, box/.default=white, arr/.style={-{Stealth[length=2mm]}, thick, color=black}]
+\node[box=white] (src) {\textbf{Sources}\\LLMail-Inject attacks\\Enron emails\\BIPIA docs + attacks\\benign pool};
+\node[box=white, right=4mm of src] (clean) {\textbf{Cleaning}\\dedup\\English, cap/team\\8-gram leakage\\filter vs.\ test sets};
+\node[box=white, right=4mm of clean] (split) {\textbf{Splits by group}\\LLMail team\\Enron mailbox\\BIPIA dup-group\\+ calibration};
+\node[box=white, right=4mm of split] (rows) {\textbf{Row construction}\\P1--P3 / N1--N4\\matched negatives\\random position\\plain / JSON / YAML};
+\node[box=gray!15, right=4mm of rows] (probe) {\textbf{Shortcut probes}\\length, form,\\position $\in[0.4,0.6]$\\else \textbf{stop}};
+\node[box=gray!6, below=6mm of rows, xshift=-14mm] (models) {\textbf{Models}\\TF-IDF (M0)\\DeBERTa-512 (M1)\\DeBERTa-windows (M2)\\ModernBERT (M3)};
+\node[box=gray!6, left=5mm of models] (cal) {\textbf{Calibrate}\\thresholds at\\1\% / 5\% FPR on\\clean calibration set};
+\node[box=white, left=5mm of cal] (eval) {\textbf{Evaluate}\\v4 test (in-domain)\\AD-Matched, AD-Shift,\\TB-Matched (unseen)\\paired cluster bootstrap};
 \draw[arr] (src) -- (clean); \draw[arr] (clean) -- (split); \draw[arr] (split) -- (rows); \draw[arr] (rows) -- (probe);
 \draw[arr] (probe.south) |- (models.east); \draw[arr] (models) -- (cal); \draw[arr] (cal) -- (eval);
 \end{tikzpicture}
@@ -22,7 +22,7 @@ calibration, and evaluation in distribution and on unseen agent benchmarks.}
 \end{figure*}
 
 \paragraph{Domain and sources.} Emails, documents and agent tool outputs, in English. Our training data (called
-v4, the fourth version of our data) combine four sources (Figure~\ref{fig:pipeline}):
+v4, the fourth version of our data) combine four sources (Fig.~\ref{fig:pipeline}):
 % src: docs/v4_data.md (Sources; Stage A counts)
 \textbf{LLMail-Inject} \citep{abdelnabi2025llmail}: attack emails from a public challenge, kept only when the
 dataset's own labels judge them an attack attempt; 17,462 after cleaning, deduplication, an English filter and a cap
@@ -44,11 +44,10 @@ the extra length it brings occur in clean rows too: only the inserted \emph{cont
 Labels are balanced in every split (train 13,228 / 13,229 clean/injected). % src: docs/v4_data.md (Label totals)
 
 \begin{table}[t]
-\centering\small
-\resizebox{\linewidth}{!}{\input{tables/rowtypes}}
+\centering
 \caption{Rows per split and row type (P = injected, N = clean). Calibration rows are all clean. Two more test-only
-slices: \emph{ambiguous} (125 rows, label null) and \emph{enron\_clean\_extra} (31,759 clean Enron emails).}
-\label{tab:rowtypes}
+slices: \emph{ambiguous} (125 rows, label null) and \emph{enron\_clean\_extra} (31,759 clean Enron emails).}\label{tab:rowtypes}\small
+\resizebox{\linewidth}{!}{\input{tables/rowtypes}}
 \end{table}
 
 \paragraph{Construction controls.} % src: docs/v4_data.md (Stage B; Shortcut probes); docs/design_limits.md (R2-R15)
@@ -86,16 +85,15 @@ yaml:  subject: ""
 \end{verbatim}}
 
 \begin{table}[t]
-\centering\scriptsize
+\centering
+\caption{Dataset statistics\added: rows, median words, median [IQR] DeBERTa-v3 tokens (special tokens included),
+share over 512 tokens, and injected share (Inj.). Transfer sets are evaluation-only.}\label{tab:datastats}\scriptsize
 \setlength{\tabcolsep}{3pt}
 \resizebox{\linewidth}{!}{\input{tables/datastats}}
-\caption{Dataset statistics\added: rows, median words, median [IQR] DeBERTa-v3 tokens (special tokens included),
-share over 512 tokens, and injected share (Inj.). Transfer sets are evaluation-only.}
-\label{tab:datastats}
 \end{table}
 
 \paragraph{Test-only agent sets.} % src: docs/data_sources.md (Transfer sets); results/analysis/classification.json (injected share)
-Built in our earlier project with the scripts of \citet{liu2026passing} from AgentDojo
+Built in our earlier project with the scripts of Liu~\cite{liu2026passing} from AgentDojo
 \citep{debenedetti2024agentdojo} and $\tau$-bench \citep{yao2024taubench}; never used for training or for choosing
 anything. \textbf{AD-Clean}: 339 benign AgentDojo tool outputs (97 user tasks). \textbf{AD-Matched}: 432
 injected outputs with three attack styles (\texttt{important\_instructions}, \texttt{ignore\_previous},

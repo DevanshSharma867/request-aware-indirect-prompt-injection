@@ -1,10 +1,11 @@
 \begin{abstract}
 Indirect prompt injection places an instruction aimed at the AI inside data an agent reads. We train content
 detectors on a 26,457-row set built from LLMail-Inject, Enron and BIPIA % src: docs/v4_data.md
-in which length, format, insertion position and inserted blocks do not reveal the label, with shortcut probes that
-stop the build. We compare TF-IDF with logistic regression, DeBERTa-v3 cut at 512 tokens or read in windows, and
-long-context ModernBERT on two unseen agent benchmarks, AgentDojo and $\tau$-bench. ModernBERT beats our earlier
-V3 DeBERTa on all three transfer sets (AUROC +0.37, +0.35, +0.31; intervals above zero). % src: results/stage1_table.json
-TF-IDF ties the transformers in transfer AUROC and wins on $\tau$-bench; the transformers catch more attacks at low
-false-positive rates. Calibrated thresholds do not transfer, and no model reaches the best published detectors.
+that controls selected shortcuts (length, format, insertion position, inserted blocks) with probes that stop the
+build. We compare TF-IDF with logistic regression, DeBERTa-v3 cut at 512 tokens or read in windows, and
+long-context ModernBERT on two unseen agent benchmarks, AgentDojo and $\tau$-bench. Our new system (new data and
+models) beats our earlier V3 DeBERTa detector on all three transfer sets (ModernBERT: AUROC +0.37, +0.35, +0.31;
+intervals above zero). % src: results/stage1_table.json
+TF-IDF ties the transformers in raw transfer AUROC and wins on $\tau$-bench, but with input length held equal
+ModernBERT clearly beats it on AgentDojo, and the transformers catch more attacks at low false-positive rates. Calibrated thresholds do not transfer, and no model reaches the best published detectors.
 \end{abstract}

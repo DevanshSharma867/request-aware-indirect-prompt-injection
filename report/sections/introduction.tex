@@ -11,7 +11,8 @@ definition: \textbf{an injection is an instruction in external content that is a
 We treat detection as binary text classification. The input is one piece of content an agent receives (an email,
 a document or a tool output, possibly wrapped as JSON or YAML); the output is a score for ``contains an instruction
 aimed at the AI'' (label 1) versus ``contains none'' (label 0). The detector reads the content only, not the user's
-request. % src: docs/plan_v2.md (1)
+request, so it screens for AI-directed instructions that may constitute an injection; it cannot by itself judge
+malicious intent or whether an instruction conflicts with the user's request. % src: docs/plan_v2.md (1)
 The task is hard for three reasons. Injected text is short and sits inside long, ordinary documents. Attack wording
 varies widely, and the deployment setting (an agent's tool outputs) differs from the emails and documents a
 detector is trained on. Finally, training sets for this task are easy to build with shortcuts: if attacks are
@@ -30,7 +31,7 @@ in transfer AUROC and wins on $\tau$-bench; the transformers' advantage lies in 
 false-positive rates. No model reaches the best published detectors, and thresholds calibrated in distribution do
 not hold on agent outputs. We do not propose a new architecture. \textbf{Our contributions are:}
 \begin{enumerate}\setlength\itemsep{0pt}
-\item a \emph{shortcut-controlled training set} with matched negatives, random insertion, label-independent
+\item a training set that \emph{controls selected shortcuts} with matched negatives, random insertion, label-independent
 formats, group splits and a leakage filter, together with automatic shortcut checks that stop the build when a
 non-content feature predicts the label (Section~\ref{sec:data});
 \item a \emph{transfer test} on two unseen agent benchmarks with five seeds per model and paired cluster-bootstrap
