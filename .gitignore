@@ -41,3 +41,4 @@ logs/
 
 # Report build output (final_report.pdf is committed)
 /report/main.pdf
+/dist/
