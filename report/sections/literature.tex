@@ -1,27 +1,25 @@
 \section{Literature survey: why the problem matters}
 \label{sec:lit}
 
-\paragraph{The threat.} \citet{greshake2023signed} showed that LLM-integrated applications can be compromised by
-instructions planted in content they retrieve (web pages, emails, documents), without access to the user's
-prompt. BIPIA \citep{yi2023bipia} turned this into a benchmark over emails, tables and code, and found that
-LLMs follow injected instructions widely. In agents the stakes rise because the model can act: InjecAgent
+\citet{greshake2023signed} showed that LLM-integrated applications can be compromised by instructions planted in
+content they retrieve, such as web pages, emails and documents, without access to the user's prompt. BIPIA
+\citep{yi2023bipia} turned this into a benchmark over emails, tables and code and found that LLMs follow injected
+instructions widely. In agents the stakes rise because the model can act: InjecAgent
 \citep{zhan-etal-2024-injecagent} measures attacks that make tool-using agents perform harmful actions, AgentDojo
-\citep{debenedetti2024agentdojo} provides realistic suites (workspace, banking, Slack, travel) where tool outputs
+\citep{debenedetti2024agentdojo} provides realistic suites (workspace, banking, Slack, travel) whose tool outputs
 carry injections, and $\tau$-bench \citep{yao2024taubench} supplies customer-service tool conversations.
-LLMail-Inject \citep{abdelnabi2025llmail} collected attack emails from an adaptive public challenge against an
-LLM email assistant; every attack there had to make the assistant send an email.
+LLMail-Inject \citep{abdelnabi2025llmail} collected attack emails from an adaptive public challenge against an LLM
+email assistant; every attack there had to make the assistant send an email.
 
-\paragraph{Detectors.} A common defence is a separate classifier that screens content before the agent reads it:
-fine-tuned encoders such as Prompt Guard~2 (part of LlamaFirewall; \citealp{chennabasappa2025llamafirewall}),
-PIGuard \citep{li-etal-2025-piguard}, which targets over-defence (false alarms on benign text with trigger words), or
-LLM judges. Detectors are mostly trained and tested on in-distribution prompts. \citet{liu2026passing}
-re-evaluated detectors on benign-by-construction AgentDojo and $\tau$-bench tool outputs and found that the
-best BIPIA detector did not transfer, recommending evaluation on the agent's own tool outputs and at low
-false-positive rates. We use the transfer sets built with their scripts.
-% src: docs/data_sources.md (Liu (2026) scripts; transfer sets)
+A common defence is a separate classifier that screens content before the agent reads it. Examples are fine-tuned
+encoders such as Prompt Guard~2, part of LlamaFirewall \citep{chennabasappa2025llamafirewall}, and PIGuard
+\citep{li-etal-2025-piguard}, which targets over-defence (false alarms on benign text with trigger words), as well
+as LLM judges. Detectors are mostly trained and tested in distribution. \citet{liu2026passing} re-evaluated
+detectors on benign-by-construction AgentDojo and $\tau$-bench tool outputs, found that the best BIPIA detector did
+not transfer, and recommended evaluation on the agent's own tool outputs and at low false-positive rates. Our
+transfer sets were built with their scripts. % src: docs/data_sources.md (Liu (2026) scripts; transfer sets)
 
-\paragraph{Shortcuts.} Classifiers learn annotation artifacts \citep{gururangan-etal-2018-annotation} and
-heuristics that hold in the training distribution \citep{mccoy-etal-2019-right,geirhos2020shortcut}. For
-injection detection this risk is concrete: attack rows are often built differently from clean rows. Our earlier
-data had such an artifact (insertion position decided the label; Section~\ref{sec:challenges}). This motivates the
-construction controls and the out-of-distribution test that form our contribution.
+Classifiers also learn annotation artifacts and heuristics that hold only in the training distribution
+\citep{gururangan-etal-2018-annotation,mccoy-etal-2019-right,geirhos2020shortcut}; for injection detection, attack
+rows are often built differently from clean rows, as in our own earlier data (Section~\ref{sec:challenges}). This
+motivates our construction controls and out-of-distribution test.

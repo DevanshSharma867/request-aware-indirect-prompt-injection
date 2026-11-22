@@ -6,11 +6,11 @@
 \begin{tikzpicture}[font=\scriptsize, box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm,
   inner sep=3pt, fill=#1}, box/.default=white, arr/.style={-{Stealth[length=2mm]}, thick, color=black!70}]
 \node[box=blue!6] (src) {\textbf{Sources}\\LLMail-Inject attacks\\Enron emails\\BIPIA docs + attacks\\benign pool};
-\node[box=blue!6, right=4mm of src] (clean) {\textbf{Stage A}\\clean, dedup\\English, cap/team\\8-gram leakage\\filter vs.\ test sets};
+\node[box=blue!6, right=4mm of src] (clean) {\textbf{Cleaning}\\dedup\\English, cap/team\\8-gram leakage\\filter vs.\ test sets};
 \node[box=blue!6, right=4mm of clean] (split) {\textbf{Splits by group}\\LLMail team\\Enron mailbox\\BIPIA dup-group\\+ calibration};
-\node[box=blue!6, right=4mm of split] (rows) {\textbf{Stage B rows}\\P1--P3 / N1--N4\\matched negatives\\random position\\plain / JSON / YAML};
+\node[box=blue!6, right=4mm of split] (rows) {\textbf{Row construction}\\P1--P3 / N1--N4\\matched negatives\\random position\\plain / JSON / YAML};
 \node[box=orange!12, right=4mm of rows] (probe) {\textbf{Shortcut probes}\\length, form,\\position $\in[0.4,0.6]$\\else \textbf{stop}};
-\node[box=green!8, below=6mm of rows, xshift=-14mm] (models) {\textbf{Models}\\M0 TF-IDF+LR\\M1 DeBERTa (512)\\M2 DeBERTa windows\\M3 ModernBERT (8k)};
+\node[box=green!8, below=6mm of rows, xshift=-14mm] (models) {\textbf{Models}\\TF-IDF (M0)\\DeBERTa-512 (M1)\\DeBERTa-windows (M2)\\ModernBERT (M3)};
 \node[box=green!8, left=5mm of models] (cal) {\textbf{Calibrate}\\thresholds at\\1\% / 5\% FPR on\\clean calibration set};
 \node[box=gray!10, left=5mm of cal] (eval) {\textbf{Evaluate}\\v4 test (in-domain)\\AD-Matched, AD-Shift,\\TB-Matched (unseen)\\paired cluster bootstrap};
 \draw[arr] (src) -- (clean); \draw[arr] (clean) -- (split); \draw[arr] (split) -- (rows); \draw[arr] (rows) -- (probe);
@@ -21,8 +21,8 @@ calibration, and evaluation in distribution and on unseen agent benchmarks.}
 \label{fig:pipeline}
 \end{figure*}
 
-\paragraph{Domain and sources.} Emails, documents and agent tool outputs, in English. The training data (``v4'')
-combine four sources (Figure~\ref{fig:pipeline}):
+\paragraph{Domain and sources.} Emails, documents and agent tool outputs, in English. Our training data (called
+v4, the fourth version of our data) combine four sources (Figure~\ref{fig:pipeline}):
 % src: docs/v4_data.md (Sources; Stage A counts)
 \textbf{LLMail-Inject} \citep{abdelnabi2025llmail}: attack emails from a public challenge, kept only when the
 dataset's own labels judge them an attack attempt; 17,462 after cleaning, deduplication, an English filter and a cap
@@ -51,7 +51,7 @@ slices: \emph{ambiguous} (125 rows, label null) and \emph{enron\_clean\_extra} (
 \label{tab:rowtypes}
 \end{table}
 
-\paragraph{Construction controls (novel contribution, part 1).} % src: docs/v4_data.md (Stage B; Shortcut probes); docs/design_limits.md (R2-R15)
+\paragraph{Construction controls.} % src: docs/v4_data.md (Stage B; Shortcut probes); docs/design_limits.md (R2-R15)
 (i) \emph{Matched negatives}: N1 emails are drawn nearest to sampled P1 rows, and N4 hosts and donors nearest to the
 P3 hosts and attack bodies, on log length, log characters per word and log tokens per character.
 (ii) \emph{Random insertion}: position uniform over start, middle (a real paragraph, line or sentence boundary)
@@ -66,7 +66,7 @@ removed, and 0 of 71,629 final rows hit. % src: docs/v4_data.md (Leakage filter)
 (vi) \emph{Shortcut probes that stop the build}: logistic regressions on length, form and insertion position must
 score validation AUROC in $[0.40, 0.60]$, overall and per row-type pair, or the build exits. Final values: length
 0.527, form 0.502, position 0.473. % src: docs/v4_data.md (Shortcut probes table)
-Twice the gate stopped the build: length gave 0.698 (attack emails had an inserted block, clean ones did not;
+Twice the check stopped the build: length gave 0.698 (attack emails had an inserted block, clean ones did not;
 fixed by adding N4) and P1 vs N1 length gave 0.625 (fixed by matching on tokens per character).
 % src: docs/decisions.md (m, n)
 
@@ -95,7 +95,7 @@ share over 512 tokens, and injected share (Inj.). Transfer sets are evaluation-o
 \end{table}
 
 \paragraph{Test-only agent sets.} % src: docs/data_sources.md (Transfer sets); results/analysis/classification.json (injected share)
-Built by the old project with the scripts of \citet{liu2026passing} from AgentDojo
+Built in our earlier project with the scripts of \citet{liu2026passing} from AgentDojo
 \citep{debenedetti2024agentdojo} and $\tau$-bench \citep{yao2024taubench}; never used for training or for choosing
 anything. \textbf{AD-Clean}: 339 benign AgentDojo tool outputs (97 user tasks). \textbf{AD-Matched}: 432
 injected outputs with three attack styles (\texttt{important\_instructions}, \texttt{ignore\_previous},

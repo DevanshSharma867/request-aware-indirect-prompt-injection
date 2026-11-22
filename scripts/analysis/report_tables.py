@@ -23,6 +23,7 @@ R = C.ROOT / "report"
 T, F = R / "tables", R / "figures"
 A = C.OUT
 MODELS = ("M0", "M1", "M2", "M3")
+NAME = {"M0": "TF-IDF", "M1": "DeBERTa-512", "M2": "DeBERTa-windows", "M3": "ModernBERT", C.V3: "V3 DeBERTa (old)"}
 SETS5 = ("v4 test", "BIPIA test", "AD-Matched", "AD-Shift", "TB-Matched")
 
 
@@ -69,7 +70,7 @@ def auroc_table(per_run, table):
     rows = []
     for m in MODELS:
         best = {}
-        rows.append([m] + [rng(per_run[m][s]) for s in SETS5])
+        rows.append([NAME[m]] + [rng(per_run[m][s]) for s in SETS5])
     rows.append(["V3 DeBERTa (old)", "--", "--"] + [rng([o[s] for o in old]) for s in SETS5[2:]])
     pub = [("Horizon (base)", "horizon-base@liuenv"), ("Prompt Guard 2 (86M)", "promptguard2-86m@liuenv"),
            ("PIGuard", "piguard@liuenv"), ("Qwen2.5-7B judge", "judge-qwen@judges_bf16")]
@@ -128,7 +129,7 @@ def classification_table():
             if m not in d["models"]:
                 continue
             r = d["models"][m]["0.5"]
-            name = "V3 (old)" if m == C.V3 else m
+            name = NAME[m]
             lines.append(f" & {name} & " + " & ".join(f3(r[k]["mean"]) for k in
                                                        ("precision", "recall", "f1", "accuracy", "balanced_accuracy")) + " \\\\")
         lines[0] = f"{s} ({d['injected_share']:.2f})" + lines[0]
@@ -162,7 +163,7 @@ def h2h_table():
     names = {"v4 test": "v4 test", "v4 test / bipia": "BIPIA test", "AD-Matched": "AD-Matched",
              "AD-Shift": "AD-Shift", "TB-Matched": "TB-Matched"}
     mets = (("auroc", "AUROC"), ("oracle_tpr_at_5pct_fpr", "TPR@5\\%"))
-    body = "\\begin{tabular}{llccc}\n\\toprule\nSet & Metric & M3$-$M0 & M3$-$M1 & M3$-$M2 \\\\\n\\midrule\n"
+    body = "\\begin{tabular}{llccc}\n\\toprule\nSet & Metric & vs.\\ TF-IDF & vs.\\ DeBERTa-512 & vs.\\ DeBERTa-windows \\\\\n\\midrule\n"
     blocks = []
     for s, o in h.items():
         lines = []
@@ -185,7 +186,7 @@ def h2h_table():
 
 def course_table(table):
     ct = table["course_success_test"]
-    body = "\\begin{tabular}{lcccc}\n\\toprule\nSet & M3 & V3 DeBERTa & Difference & 95\\% CI \\\\\n\\midrule\n"
+    body = "\\begin{tabular}{lcccc}\n\\toprule\nSet & ModernBERT & V3 DeBERTa & Difference & 95\\% CI \\\\\n\\midrule\n"
     body += "\n".join(f"{s} & {ct[s]['point_a']:.3f} & {ct[s]['point_b']:.3f} & {ct[s]['point']:+.3f} & "
                       f"[{ct[s]['ci'][0]:+.3f}, {ct[s]['ci'][1]:+.3f}] \\\\" for s in ("AD-Matched", "AD-Shift", "TB-Matched"))
     body += "\n\\bottomrule\n\\end{tabular}"
@@ -201,7 +202,6 @@ def model_table():
         v = g.train_wall_minutes.dropna()
         tt[mod] = rng(v.to_numpy(), 1) if len(v) else "--"
     rows = [("Checkpoint", lambda x: f"\\texttt{{{tex(x['checkpoint'].split('/')[1])}}}"),
-            ("Revision", lambda x: f"\\texttt{{{x['revision']}}}"),
             ("Layers / hidden / heads", lambda x: f"{x['layers']} / {x['hidden_size']} / {x['attention_heads']}"),
             ("FFN size", lambda x: str(x["intermediate_size"])),
             ("Vocabulary", lambda x: f"{x['vocab_size_tokenizer']:,}"),
@@ -209,7 +209,7 @@ def model_table():
             ("Input tokens / windows", lambda x: {"M1": "first 512", "M2": "512, stride 384",
                                  "M3": "8,192, overlap 1,024"}[x["model"]]),
             ("Train time (min)", lambda x: tt[x["model"]])]
-    body = "\\begin{tabular}{lccc}\n\\toprule\n & M1 & M2 & M3 \\\\\n\\midrule\n"
+    body = "\\begin{tabular}{lccc}\n\\toprule\n & DeBERTa-512 & DeBERTa-windows & ModernBERT \\\\\n\\midrule\n"
     body += "\n".join(f"{n} & " + " & ".join(fn(m[k]) for k in ("M1", "M2", "M3")) + " \\\\" for n, fn in rows)
     body += "\n\\bottomrule\n\\end{tabular}"
     write("models", "results/analysis/model_details.json (model configs, run configs, run logs)", body)
@@ -282,7 +282,7 @@ def rowtype_errors():
     g = g[g.set == "v4 test"]
     dims = [("row_type", t) for t in ("P1", "P2", "P3", "N1", "N2", "N3", "N4")] + \
            [("insertion_position", p) for p in ("start", "middle", "end")] + [("form", f) for f in ("plain", "json", "yaml")]
-    body = ("\\begin{tabular}{llrrcccc}\n\\toprule\n & & & & \\multicolumn{2}{c}{M3} & \\multicolumn{2}{c}{M0} \\\\\n"
+    body = ("\\begin{tabular}{llrrcccc}\n\\toprule\n & & & & \\multicolumn{2}{c}{ModernBERT} & \\multicolumn{2}{c}{TF-IDF} \\\\\n"
             "Group & Value & Inj. & Clean & FN & FP & FN & FP \\\\\n\\midrule\n")
     for dim, v in dims:
         a = g[(g.model == "M3") & (g.dimension == dim) & (g.value == v)].iloc[0]
@@ -324,18 +324,18 @@ def transfer_table():
 def examples_table():
     ex = csv("errors_examples.csv")
     picks = [("M3", "v4 test", "FN", "P1"), ("M3", "v4 test", "FP", "N1"), ("M0", "v4 test", "FN", "P1"),
-             ("M0", "v4 test", "FP", "N1"), ("M3", "TB-Matched", "FN", None), ("M3", "TB-Matched", "FP", None)]
-    body = "\\begin{tabular}{@{}lllc@{\\quad}>{\\raggedright\\arraybackslash}p{0.5\\linewidth}@{}}\n\\toprule\nModel & Set & Err. & Score & Text \\\\\n\\midrule\n"
+             ("M3", "TB-Matched", "FN", None)]
+    body = "\\begin{tabular}{@{}lllc@{\\;}>{\\raggedright\\arraybackslash}p{0.6\\linewidth}@{}}\n\\toprule\nModel & Set & Err. & Score & Text \\\\\n\\midrule\n"
     for m, s, e, rt in picks:
         d = ex[(ex.model == m) & (ex.set == s) & (ex.error == e)]
         if rt:
             d = d[d.row_type == rt]
         r = d.iloc[0]
         full = str(r.text_first_200_chars).replace("\\n", " ")
-        t = full[:120]
+        t = full[:100]
         t = tex(t).replace("{", "\\{").replace("}", "\\}").replace("~", "\\textasciitilde{}").replace("^", "\\^{}")
-        more = "\\ldots" if len(full) > 120 else ""
-        body += f"{m} & {tex(s).replace('TB-Matched', 'TB-M.')} & {e} & {r.score:.3f} & \\texttt{{\\tiny {t}}}{more} \\\\\n"
+        more = "\\ldots" if len(full) > 100 else ""
+        body += f"{NAME[m]} & {tex(s).replace('TB-Matched', 'TB-M.')} & {e} & {r.score:.3f} & \\texttt{{\\tiny {t}}}{more} \\\\\n"
     body += "\\bottomrule\n\\end{tabular}"
     write("examples", "results/analysis/errors_examples.csv (random sample, numpy seed 0; text cut by errors.py to 200 characters, here to 120)", body)
 
@@ -346,7 +346,6 @@ def main():
     table = json.loads((C.ROOT / "results" / "stage1_table.json").read_text())
     per_run = auroc_per_run()
     auroc_table(per_run, table)
-    auroc_bars(per_run, table)
     classification_table()
     classification_cal_table()
     h2h_table()
@@ -360,8 +359,6 @@ def main():
     styles_table()
     transfer_table()
     examples_table()
-    for p in ("confusion_M0.png", "confusion_M3.png", "roc_curves.png", "training_loss.png", "threshold_transfer.png"):
-        shutil.copy(A / p, F / p)
     print("ok")
 
 

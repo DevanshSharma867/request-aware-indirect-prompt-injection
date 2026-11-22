@@ -8,31 +8,33 @@ definition: \textbf{an injection is an instruction in external content that is a
 % src: docs/decisions.md (c)
 \citep{greshake2023signed,yi2023bipia}.
 
-\paragraph{Task.} Binary text classification. The input is one piece of content an agent receives (an email, a
-document, or a tool output, possibly wrapped as JSON or YAML); the output is a score for ``contains an instruction
+We treat detection as binary text classification. The input is one piece of content an agent receives (an email,
+a document or a tool output, possibly wrapped as JSON or YAML); the output is a score for ``contains an instruction
 aimed at the AI'' (label 1) versus ``contains none'' (label 0). The detector reads the content only, not the user's
 request. % src: docs/plan_v2.md (1)
 The task is hard for three reasons. Injected text is short and sits inside long, ordinary documents. Attack wording
-varies widely, while the deployment setting (an agent's tool outputs) differs from the emails and documents a
-detector is trained on. And training sets for this task are easy to build with shortcuts: if attacks are longer,
-differently formatted or always at the start of a document, a classifier can score well without detecting
+varies widely, and the deployment setting (an agent's tool outputs) differs from the emails and documents a
+detector is trained on. Finally, training sets for this task are easy to build with shortcuts: if attacks are
+longer, differently formatted or always at the start of a document, a classifier can score well without detecting
 instructions at all \citep{gururangan-etal-2018-annotation,geirhos2020shortcut}.
 
-\paragraph{Question.} Does a detector trained on our data transfer to agent benchmarks it never saw, AgentDojo
+We ask whether a detector trained on our data transfers to agent benchmarks it never saw, AgentDojo
 \citep{debenedetti2024agentdojo} and $\tau$-bench \citep{yao2024taubench}, better than our earlier V3 DeBERTa
-detector (the course baseline)? This was written down in a plan committed before training
-(\texttt{docs/plan\_v2.md}); analyses added after that plan are marked with \added.
-% src: docs/plan_v2.md (1, 6); docs/decisions.md (s)
+detector, the course baseline. The question, models, metrics and decision rule were fixed in a pre-specified
+analysis plan written before training.\footnote{Results marked with \dag\ were added after the analysis plan was
+fixed.} % src: docs/plan_v2.md (1, 6); docs/decisions.md (s)
 
-\paragraph{Novel contribution.} We do not propose a new architecture. Our contribution is (1) a
-\emph{shortcut-controlled training set}: negatives matched to positives in length, format and the presence of an
-inserted block, random insertion positions, formats drawn independently of the label, group-level splits, an 8-gram
-leakage filter against every test set, and automatic shortcut probes that stop the build if a non-content feature
-predicts the label; and (2) a \emph{transfer test} of whether in-domain scores carry over to unseen agent
-benchmarks, with five seeds per model, paired cluster bootstrap and calibrated thresholds. The probes caught two
-shortcuts during construction and a sanity check caught a third (Sections~\ref{sec:data}, \ref{sec:challenges}).
-
-\paragraph{Findings.} M3 (ModernBERT) clearly beats the old V3 DeBERTa on all three transfer sets. M2 and M3 are
-the strongest models in distribution and on BIPIA documents. But TF-IDF ties them in transfer AUROC and wins on
-$\tau$-bench AUROC; the transformers' advantage is in catching attacks at low false-positive rates. No model reaches
-the best published detectors. Thresholds calibrated in distribution do not hold on agent outputs.
+The long-context ModernBERT detector clearly beats the old V3 DeBERTa on all three transfer sets, and the windowed
+DeBERTa and ModernBERT are the strongest models in distribution and on BIPIA documents. TF-IDF, however, ties them
+in transfer AUROC and wins on $\tau$-bench; the transformers' advantage lies in catching attacks at low
+false-positive rates. No model reaches the best published detectors, and thresholds calibrated in distribution do
+not hold on agent outputs. We do not propose a new architecture. \textbf{Our contributions are:}
+\begin{enumerate}\setlength\itemsep{0pt}
+\item a \emph{shortcut-controlled training set} with matched negatives, random insertion, label-independent
+formats, group splits and a leakage filter, together with automatic shortcut checks that stop the build when a
+non-content feature predicts the label (Section~\ref{sec:data});
+\item a \emph{transfer test} on two unseen agent benchmarks with five seeds per model and paired cluster-bootstrap
+significance tests (Section~\ref{sec:exp});
+\item an \emph{analysis of where content-only detection fails}: thresholds that do not transfer, harmless
+instructions addressed to the AI, and the construction of the $\tau$-bench test set (Section~\ref{sec:exp}).
+\end{enumerate}

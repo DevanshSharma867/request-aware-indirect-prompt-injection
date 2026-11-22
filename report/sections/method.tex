@@ -1,51 +1,52 @@
 \section{Method}
 \label{sec:method}
 
-All four detectors map a text to a score in $[0,1]$ (probability of label 1); a row is flagged when its score is at
-least a threshold. Settings are fixed in advance with no hyperparameter search.
+We compare four detectors: \textbf{TF-IDF (M0), DeBERTa-512 (M1), DeBERTa-windows (M2) and ModernBERT (M3)}. Each
+maps a text to a score in $[0,1]$ (probability of label 1), and a row is flagged when its score reaches a
+threshold. All settings were fixed in advance, with no hyperparameter search.
 % src: docs/plan_v2.md (3); src/raipi/stage1/m0.py, model.py, train.py; results/analysis/model_details.json
 
-\paragraph{M0: TF-IDF + logistic regression (classical).} Word 1--2-gram TF-IDF (minimum document frequency 2,
-sublinear term frequency, $\ell_2$-normalised), vocabulary of 487,444 n-grams fitted on v4 train; logistic regression
-with $\ell_2$ regularisation ($C=1$), lbfgs solver, 1,000 iterations. It reads the whole text. One deterministic run.
+\paragraph{TF-IDF with logistic regression (classical).} It shows how far keywords go: word 1--2-gram TF-IDF (minimum document frequency 2,
+sublinear term frequency, $\ell_2$-normalised) with a vocabulary of 487,444 n-grams fitted on the training split,
+followed by logistic regression with $\ell_2$ regularisation ($C=1$), the lbfgs solver and 1,000 iterations. It
+reads the whole text and is trained once, deterministically.
 
-\paragraph{M1--M3: fine-tuned encoders (modern).} A pre-trained encoder with a single-logit classification head,
-$P(\text{injected}) = \sigma(\text{logit})$; all weights are updated (no frozen layers). Table~\ref{tab:models}.
-\textbf{M1} DeBERTa-v3-base \citep{he2021debertav3} (disentangled attention over content and relative position) reads
-only the first 510 text tokens (512 with special tokens): the plain baseline. \textbf{M2} is the same encoder over
-windows of 510 tokens with stride 384; the row score is the maximum window score. \textbf{M3} ModernBERT-base
-\citep{warner2024modernbert} (alternating local and global attention, native 8,192-token context) reads up to 8,190
-text tokens in one window; longer rows use windows overlapping by 1,024 tokens, max over windows. M2 and M3 never cut
-text at scoring time.
+\paragraph{Fine-tuned encoders (modern).} Each is a pre-trained encoder with a single-logit classification head,
+$P(\text{injected}) = \sigma(\text{logit})$, and all weights are updated (no frozen layers; Table~\ref{tab:models}).
+DeBERTa-512 uses DeBERTa-v3-base \citep{he2021debertav3}, whose attention is disentangled over content and relative
+position, and reads only the first 510 text tokens (512 with special tokens); like our old V3 detector, it is the plain
+baseline.
+DeBERTa-windows applies the same encoder to windows of 510 tokens with stride 384 and scores a row by its maximum
+window. ModernBERT uses ModernBERT-base \citep{warner2024modernbert}, with alternating local and global attention
+and a native 8,192-token context; it reads up to 8,190 text tokens in one window, and longer rows in windows
+overlapping by 1,024 tokens, again taking the maximum. The windowed models never cut text at scoring time.
 
-\paragraph{Training long rows.} For M2 and M3, a window of a long attack row is labelled 1 if it holds at
-least half of the inserted span (or is at least half span), 0 if it holds none, and is otherwise left out; standalone
-LLMail attacks are trained on their highest-scoring window. M2 uses at most 32 windows per row per epoch.
-% src: docs/plan_v2.md (Long inputs); docs/decisions.md (o)
+\paragraph{Training long rows.} For the windowed models, a window of a long attack row is labelled 1 if it holds at
+least half of the inserted span (or is at least half span), 0 if it holds none, and is otherwise left out;
+standalone LLMail attacks are trained on their highest-scoring window. DeBERTa-windows uses at most 32 windows per
+row per epoch. % src: docs/plan_v2.md (Long inputs); docs/decisions.md (o)
 
-\paragraph{Optimisation.} AdamW (lr $2\times10^{-5}$, weight decay 0.01), 10\% linear warm-up then linear decay,
-clipping 1.0, 32 rows per step, 2 epochs, binary cross-entropy, fp32; the last-step model is used (no selection).
-Seeds 0--4 for M1--M3; M0 is deterministic. % src: src/raipi/stage1/train.py; results/analysis/model_details.json
+\paragraph{Optimisation.} We use AdamW (learning rate $2\times10^{-5}$, weight decay 0.01) with 10\% linear warm-up
+and linear decay, gradient clipping at 1.0, 32 rows per step, 2 epochs, binary cross-entropy and fp32 precision;
+the model after the last step is used. The three encoders are trained with seeds 0--4.
+% src: src/raipi/stage1/train.py; results/analysis/model_details.json
 
 \begin{table}[t]
 \centering\scriptsize
 \setlength{\tabcolsep}{3pt}
 \resizebox{\linewidth}{!}{\input{tables/models}}
 \caption{Encoder details\added. Train time: minutes for 2 epochs, mean [min, max] over 5 seeds, on half an NVIDIA RTX
-PRO 6000 Blackwell (BITS cluster). The M3 seed-2 run was interrupted after its first epoch and resumed from its
-checkpoint; its time (19.4 min) is the summed active training time. M0 fits and scores every set in 0.3 min on CPU.}
+PRO 6000 Blackwell GPU. One ModernBERT run was interrupted after its first epoch and resumed from its checkpoint;
+its time (19.4 min) is the summed active training time. TF-IDF fits and scores every set in 0.3 min on a CPU.}
 % src: results/analysis/training_time.csv; results/analysis/model_details.json
 \label{tab:models}
 \end{table}
 
-\paragraph{Thresholds.} Two operating points are set on the v4 calibration set (1,647 clean rows, held out by
-group): the smallest threshold at which at most 1\% (or 5\%) of calibration rows are flagged. They are used
-unchanged on every test set. % src: src/raipi/stage1/evaluate.py; src/raipi/metrics.py (calibrated_threshold); docs/v4_data.md
+\paragraph{Thresholds.} Two operating points are set on a held-out calibration set of 1,647 clean rows: the
+smallest threshold at which at most 1\% (or 5\%) of calibration rows are flagged. They are used unchanged on every
+test set. % src: src/raipi/metrics.py (calibrated_threshold); docs/v4_data.md
 
-\paragraph{Why these models.} M0 shows how far keywords go; M1 is the standard 512-token encoder (as in
-our old V3 detector); M2 removes M1's cut; M3 tests a modern long-context encoder.
-
-\paragraph{Novel contribution, part 2.} Beyond the data controls (Section~\ref{sec:data}), the method is an
-evaluation design: train once on shortcut-controlled data, then test, without any tuning, whether in-domain scores
-predict behaviour on agent tool outputs from two unseen benchmarks, with five seeds, paired cluster bootstrap over
-user tasks, and thresholds calibrated in distribution and checked out of distribution.
+\paragraph{Novel contribution.} Beyond the data controls of Section~\ref{sec:data}, our method is an evaluation
+design: train once on shortcut-controlled data, then test without any tuning whether in-domain scores predict
+behaviour on tool outputs from two unseen agent benchmarks, with five seeds, a paired cluster bootstrap over user
+tasks, and thresholds calibrated in distribution and checked out of distribution.

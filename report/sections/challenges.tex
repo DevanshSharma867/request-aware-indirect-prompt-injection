@@ -1,16 +1,16 @@
 \section{Challenges}
 \label{sec:challenges}
 \begin{itemize}\setlength\itemsep{1pt}
-\item \textbf{V1 numbers withdrawn:} no code or data stood behind them; we rebuilt everything under a rule that every
-number comes from a command run on the data. % src: ~/projects/nlp/CODEBASE_STATE.md; docs/decisions.md (rule 2)
-\item \textbf{V2 position artifact:} position depended on the label (an untrained rule reached macro-F1 0.701 vs.\
-0.771 for TF-IDF); v4 draws positions uniformly and gates a position probe. % src: ~/projects/nlp/CODEBASE_STATE.md
-\item \textbf{V3 512-token trimming:} V3 could not test long inputs; v4 keeps rows whole and M2/M3 read all of them.
-% src: docs/decisions.md (f)
-\item \textbf{LLMail competition shortcut:} found after training; v4 and all runs kept as committed, effect reported,
-transfer sets checked clean; v4.1 replaces the strings but its build stopped at its checks (future work).
-% src: docs/decisions.md (t, u, v); results/v4.1_build/*.log
-\item \textbf{fp16, cluster:} \texttt{deberta-v3-base} loaded in fp16 made training non-finite, fixed by
-fp32; a crashed timing job, an interrupted M3 run (resumed from its checkpoint) and a faulty GPU node led to
-resumable training and a GPU health check before every job. % src: src/raipi/stage1/model.py; commit 07212aa; results/cluster_logs/slurm_timing_457954.log; jobs/lib/env.sh
+\item Our first data version reported numbers that no code or data could reproduce, so we withdrew them and rebuilt
+everything under the rule that every number comes from a command run on the data. % src: ~/projects/nlp/CODEBASE_STATE.md; docs/decisions.md (rule 2)
+\item In our second version the insertion position depended on the label, and an untrained rule reached macro-F1
+0.701 against 0.771 for TF-IDF; v4 therefore draws positions uniformly and checks a position probe. % src: ~/projects/nlp/CODEBASE_STATE.md
+\item Our third version trimmed documents to 512 tokens and could not test long inputs, so v4 keeps every row whole
+and the windowed models read all of it. % src: docs/decisions.md (f)
+\item The LLMail competition shortcut was found after training; we kept the data and runs unchanged, reported the
+effect, checked that the transfer sets are free of it, and built a corrected data version whose construction stopped
+at its own checks and remains future work. % src: docs/decisions.md (t, u, v); results/v4.1_build/*.log
+\item DeBERTa loaded in fp16 made training diverge, which we fixed by training in fp32; a crashed timing job, an
+interrupted run and a faulty GPU node led us to make training resumable and to run a GPU health check before every
+job. % src: src/raipi/stage1/model.py; results/cluster_logs/slurm_timing_457954.log; jobs/lib/env.sh
 \end{itemize}

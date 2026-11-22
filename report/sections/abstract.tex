@@ -2,8 +2,8 @@
 Indirect prompt injection places an instruction aimed at the AI inside data an agent reads. We train content
 detectors on a 26,457-row set built from LLMail-Inject, Enron and BIPIA % src: docs/v4_data.md
 in which length, format, insertion position and inserted blocks do not reveal the label, with shortcut probes that
-stop the build. We compare TF-IDF with logistic regression (M0), DeBERTa-v3 cut at 512 tokens (M1) or over windows
-(M2) and long-context ModernBERT (M3) on two unseen agent benchmarks, AgentDojo and $\tau$-bench. M3 beats our old
+stop the build. We compare TF-IDF with logistic regression, DeBERTa-v3 cut at 512 tokens or read in windows, and
+long-context ModernBERT on two unseen agent benchmarks, AgentDojo and $\tau$-bench. ModernBERT beats our earlier
 V3 DeBERTa on all three transfer sets (AUROC +0.37, +0.35, +0.31; intervals above zero). % src: results/stage1_table.json
 TF-IDF ties the transformers in transfer AUROC and wins on $\tau$-bench; the transformers catch more attacks at low
 false-positive rates. Calibrated thresholds do not transfer, and no model reaches the best published detectors.

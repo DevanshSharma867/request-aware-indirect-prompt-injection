@@ -1,18 +1,18 @@
 \appendix
 \section{Appendix}
-All items here were added after plan v2 (not in the registered plan).
+\label{app}
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=\linewidth]{figures/training_loss.png}
-\caption{Training loss per step, M1--M3, seeds 0--4 (thin: raw; thick: running mean over 25 steps).}
+\includegraphics[width=\linewidth]{figures/training_loss.pdf}
+\caption{Training loss (running mean over 25 steps), seeds 0--4 light to dark\added.}
 \label{fig:loss}
 \end{figure}
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=\linewidth]{figures/roc_curves.png}
-\caption{ROC curves, seed 0 of M0--M3 and the split-seed-0 run of the old V3 DeBERTa.}
+\includegraphics[width=\linewidth]{figures/roc_curves.pdf}
+\caption{ROC curves, seed 0 of each model and of the old V3 DeBERTa\added.}
 \label{fig:roc}
 \end{figure}
 
@@ -20,6 +20,6 @@ All items here were added after plan v2 (not in the registered plan).
 \centering\scriptsize
 \setlength{\tabcolsep}{2pt}
 \input{tables/examples}
-\caption{Error examples (random sample, numpy seed 0; text up to 120 characters, attack text never more than 200).}
+\caption{Error examples\added\ (random sample, fixed seed; first 100 characters).}
 \label{tab:examples}
 \end{table}
