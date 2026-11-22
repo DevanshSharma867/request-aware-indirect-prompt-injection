@@ -66,11 +66,12 @@ Analyses added after plan v2 (`scripts/analysis/`, outputs in `results/analysis/
 
 ```bash
 for s in classification headtohead errors tb_check summary dataset_stats model_details length_errors figures \
-         summary_additions report_tables; do .venv/bin/python scripts/analysis/$s.py; done
+         summary_additions report_tables paper_figures; do .venv/bin/python scripts/analysis/$s.py; done
 cd report && tectonic -X compile main.tex && cp main.pdf final_report.pdf
 ```
 
-`report_tables.py` writes every table of the report (`report/tables/`) from the result files.
+`report_tables.py` writes every table of the report (`report/tables/`) and `paper_figures.py` every figure
+(`report/figures/`) from the result files.
 
 ## Layout
 
