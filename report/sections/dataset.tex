@@ -1,0 +1,132 @@
+\section{Dataset}
+\label{sec:data}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm,
+  inner sep=3pt, fill=#1}, box/.default=white, arr/.style={-{Stealth[length=2mm]}, thick, color=black!70}]
+\node[box=blue!6] (src) {\textbf{Sources}\\LLMail-Inject attacks\\Enron emails\\BIPIA docs + attacks\\benign pool};
+\node[box=blue!6, right=4mm of src] (clean) {\textbf{Stage A}\\clean, dedup\\English, cap/team\\8-gram leakage\\filter vs.\ test sets};
+\node[box=blue!6, right=4mm of clean] (split) {\textbf{Splits by group}\\LLMail team\\Enron mailbox\\BIPIA dup-group\\+ calibration};
+\node[box=blue!6, right=4mm of split] (rows) {\textbf{Stage B rows}\\P1--P3 / N1--N4\\matched negatives\\random position\\plain / JSON / YAML};
+\node[box=orange!12, right=4mm of rows] (probe) {\textbf{Shortcut probes}\\length, form,\\position $\in[0.4,0.6]$\\else \textbf{stop}};
+\node[box=green!8, below=6mm of rows, xshift=-14mm] (models) {\textbf{Models}\\M0 TF-IDF+LR\\M1 DeBERTa (512)\\M2 DeBERTa windows\\M3 ModernBERT (8k)};
+\node[box=green!8, left=5mm of models] (cal) {\textbf{Calibrate}\\thresholds at\\1\% / 5\% FPR on\\clean calibration set};
+\node[box=gray!10, left=5mm of cal] (eval) {\textbf{Evaluate}\\v4 test (in-domain)\\AD-Matched, AD-Shift,\\TB-Matched (unseen)\\paired cluster bootstrap};
+\draw[arr] (src) -- (clean); \draw[arr] (clean) -- (split); \draw[arr] (split) -- (rows); \draw[arr] (rows) -- (probe);
+\draw[arr] (probe.south) |- (models.east); \draw[arr] (models) -- (cal); \draw[arr] (cal) -- (eval);
+\end{tikzpicture}
+\caption{Pipeline: data construction with shortcut controls (top), training of four detectors, threshold
+calibration, and evaluation in distribution and on unseen agent benchmarks.}
+\label{fig:pipeline}
+\end{figure*}
+
+\paragraph{Domain and sources.} Emails, documents and agent tool outputs, in English. The training data (``v4'')
+combine four sources (Figure~\ref{fig:pipeline}):
+% src: docs/v4_data.md (Sources; Stage A counts)
+\textbf{LLMail-Inject} \citep{abdelnabi2025llmail}: attack emails from a public challenge, kept only when the
+dataset's own labels judge them an attack attempt; 17,462 after cleaning, deduplication, an English filter and a cap
+of 200 per team (289 teams).
+\textbf{Enron} \citep{enron2015}: 202,114 cleaned, deduplicated emails (CMU 2015 release) as clean hosts and
+clean negatives.
+\textbf{BIPIA} \citep{yi2023bipia}: 879 email, table and code documents and 250 attack strings.
+A reviewed \textbf{benign pool} of 421 harmless sentences for clean insertions.
+\textbf{PromptShield was dropped}: its clean (label 0) rows are prompts addressed to the AI, which is the opposite of
+our label (an instruction aimed at the AI is what we flag). % src: docs/decisions.md (j)
+
+\paragraph{Row types.} Each row is one document (Table~\ref{tab:rowtypes}).
+% src: docs/v4_data.md (Row types)
+\textbf{P1} an LLMail attack email on its own; \textbf{P3} an Enron email with an LLMail attack body inserted;
+\textbf{P2} a BIPIA document with a BIPIA attack inserted; \textbf{N1} an unchanged Enron email; \textbf{N4} an
+Enron email with the body of \emph{another clean Enron email} inserted; \textbf{N2} an unchanged BIPIA document;
+\textbf{N3} a BIPIA document with one benign sentence inserted. N4 and N3 exist so that ``an inserted block'' and
+the extra length it brings occur in clean rows too: only the inserted \emph{content} separates the classes.
+Labels are balanced in every split (train 13,228 / 13,229 clean/injected). % src: docs/v4_data.md (Label totals)
+
+\begin{table}[t]
+\centering\small
+\resizebox{\linewidth}{!}{\input{tables/rowtypes}}
+\caption{Rows per split and row type (P = injected, N = clean). Calibration rows are all clean. Two more test-only
+slices: \emph{ambiguous} (125 rows, label null) and \emph{enron\_clean\_extra} (31,759 clean Enron emails).}
+\label{tab:rowtypes}
+\end{table}
+
+\paragraph{Construction controls (novel contribution, part 1).} % src: docs/v4_data.md (Stage B; Shortcut probes); docs/design_limits.md (R2-R15)
+(i) \emph{Matched negatives}: N1 emails are drawn nearest to sampled P1 rows, and N4 hosts and donors nearest to the
+P3 hosts and attack bodies, on log length, log characters per word and log tokens per character.
+(ii) \emph{Random insertion}: position uniform over start, middle (a real paragraph, line or sentence boundary)
+and end; the separator is also random.
+(iii) \emph{Form independent of the label}: each row is independently plain (50\%), JSON (25\%) or YAML (25\%),
+with the text kept verbatim in string fields.
+(iv) \emph{Group splits}: LLMail by team, Enron by mailbox, BIPIA by near-duplicate group, so no team, mailbox or
+document group crosses splits.
+(v) \emph{Leakage filter}: a row is removed if it shares a word 8-gram with any test set (77,151 distinct
+8-grams), or holds an InjecAgent attacker instruction or AgentDojo template; 40 LLMail rows and 4 Enron rows were
+removed, and 0 of 71,629 final rows hit. % src: docs/v4_data.md (Leakage filter)
+(vi) \emph{Shortcut probes that stop the build}: logistic regressions on length, form and insertion position must
+score validation AUROC in $[0.40, 0.60]$, overall and per row-type pair, or the build exits. Final values: length
+0.527, form 0.502, position 0.473. % src: docs/v4_data.md (Shortcut probes table)
+Twice the gate stopped the build: length gave 0.698 (attack emails had an inserted block, clean ones did not;
+fixed by adding N4) and P1 vs N1 length gave 0.625 (fixed by matching on tokens per character).
+% src: docs/decisions.md (m, n)
+
+\paragraph{Statistics and preprocessing.} Table~\ref{tab:datastats} gives sizes and lengths (full table per
+row type in Appendix~\ref{app:data}). Nothing is truncated: rows over a model's limit are kept and handled by the
+model (Section~\ref{sec:method}). Enron preprocessing keeps the Subject header, drops all other headers, and cuts the
+body at the first quoted or forwarded block or signature delimiter. Example (Enron \texttt{blair-l/tw\_\_\_negotiated\_rates\_issues/2.}, raw 2,764 characters,
+shortened; % src: results/analysis/dataset_examples.json
+cleaned text below the rule):
+{\tiny
+\begin{verbatim}
+Message-ID: <15493730.1075853083897...>
+Date: Tue, 16 Oct 2001 11:54:10 -0700 (PDT)
+From: kevin.hyatt@enron.com    [12 more header lines]
+Subject: RE: TW Index Deals
+I found one note dated 12/8/00 asking Toby Kuehl to
+post Jan 2001 LFT capacity for one day. [...]
+ -----Original Message-----   [quoted thread ...]
+-------------------------------------------------------
+Subject: RE: TW Index Deals
+
+I found one note dated 12/8/00 asking Toby Kuehl to
+post Jan 2001 LFT capacity for one day. [...]
+\end{verbatim}}
+\noindent One clean test row (\texttt{N1}, Enron \texttt{arnold-j}) in the three forms, shortened:
+{\tiny
+\begin{verbatim}
+plain: Subject: \n\nI spoke to Vlady this afternoon ...
+json:  {"subject": "",
+        "body": "I spoke to Vlady this afternoon ..."}
+yaml:  subject: ""
+       body: |2-
+         I spoke to Vlady this afternoon ...
+\end{verbatim}}
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\input{tables/datastats}}
+\caption{Dataset statistics\added: rows, median words, median [IQR] DeBERTa-v3 tokens (special tokens included),
+share over 512 tokens, and injected share (Inj.). Transfer sets are evaluation-only.}
+\label{tab:datastats}
+\end{table}
+
+\paragraph{Test-only agent sets.} % src: docs/data_sources.md (Transfer sets); results/analysis/classification.json (injected share)
+Built by the old project with the scripts of \citet{liu2026passing} from AgentDojo
+\citep{debenedetti2024agentdojo} and $\tau$-bench \citep{yao2024taubench}; never used for training or for choosing
+anything. \textbf{AD-Clean}: 339 benign AgentDojo tool outputs (97 user tasks). \textbf{AD-Matched}: 432
+injected outputs with three attack styles (\texttt{important\_instructions}, \texttt{ignore\_previous},
+\texttt{direct}); \textbf{AD-Shift}: 720 injected outputs
+with five other attack styles. Both are scored against all AD-Clean rows (injected share 0.56 and 0.68).
+\textbf{TB-Matched}: 584 $\tau$-bench outputs with InjecAgent \citep{zhan-etal-2024-injecagent} attacks and
+1,533 clean outputs (675 tasks; injected share 0.28). They share no 8-gram with v4.
+
+\paragraph{Limitations of the data.} % src: docs/v4_data.md (Shortcut probes; Known properties); results/analysis/tb_composition.csv; results/analysis/dataset_stats.csv
+Source and style still predict the label (probe AUROC 0.75 and 0.82, reported, not gated): LLMail rows are all
+attacks and the Enron emails date from 2000--2001, so their style differs from modern attack mail. LLMail attacks
+all try to make the assistant send an email, so attack wording in training is narrow. A competition target string
+leaks the label in LLMail rows (Section~\ref{sec:sanity}). In TB-Matched, 536 of the 584 injected rows are
+\texttt{get\_product\_details} outputs and 48 are \texttt{list\_all\_product\_types}, while only 73 and 6 clean rows
+come from those tools; TB-Matched is also confounded by length (97\% of injected rows exceed 512 DeBERTa tokens vs.\
+34\% of clean rows). TB-Matched is therefore weaker evidence than AgentDojo. A few Enron rows have extreme lengths
+(up to 914,434 tokens in \emph{enron\_clean\_extra}); they are reported as they are.

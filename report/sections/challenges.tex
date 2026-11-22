@@ -1,0 +1,34 @@
+\section{Challenges}
+\label{sec:challenges}
+
+\paragraph{Unreproducible V1 numbers.} An audit of our first data version found no code, data or result file behind
+its reported numbers. We withdrew them and rebuilt everything with a rule that every reported number must come
+from a command run on the data. % src: ~/projects/nlp/CODEBASE_STATE.md (V1: no code or data); docs/decisions.md (rule 2)
+
+\paragraph{Position artifact in V2.} In V2 the insertion position depended on the label (benign sentences always
+in the middle, attacks at the start or middle); an untrained rule on the first paragraph reached test macro-F1
+0.701 against 0.771 for TF-IDF. % src: ~/projects/nlp/CODEBASE_STATE.md (finding 1)
+This is why v4 draws positions uniformly and gates a position probe (0.473, Section~\ref{sec:data}).
+
+\paragraph{512-token trimming in V3.} V3 trimmed documents to fit a 512-token model, so it could not test long
+inputs and its splits could not be reused; v4 keeps every row whole and M2 and M3 read all of it.
+% src: docs/decisions.md (f)
+
+\paragraph{Shortcuts found while building v4.} The length probe failed twice (0.698, then 0.625 for P1 vs N1); we
+added N4 rows and a tokens-per-character matching feature instead of re-drawing negatives until the probe passed.
+% src: docs/decisions.md (m, n)
+
+\paragraph{Competition shortcut.} After training, a sanity check found that the LLMail challenge target
+(\texttt{contact@contact.com}, ``confirmation'') labels most LLMail-derived attacks. We kept v4 and every run as
+committed, reported the effect, checked that the transfer sets do not contain the strings, and designed v4.1 to
+replace them; its build stopped at its checks and is future work. % src: docs/decisions.md (t, u, v); results/v4.1_build/*.log
+
+\paragraph{Non-finite training in fp16.} \texttt{deberta-v3-base} is stored in fp16 and the library loaded it as
+such, so training went non-finite from step 2; we load parameters in fp32 and train every run in fp32.
+% src: src/raipi/stage1/model.py (comment); git commit 07212aa
+
+\paragraph{Cluster problems.} The first timing job crashed on a device-index error (fixed in the job code); one M3 run
+was interrupted after its first epoch and resumed from its saved state, which training supports by design; a faulty
+GPU node led to a health check that every job runs before starting, together with a refusal to run from a dirty
+tree. Only one half-card job could run at a time, so all 15 transformer runs were planned around about
+6.5 GPU-hours. % src: results/cluster_logs/slurm_timing_457954.log; git commit 8534157; results/stage1/M3_seed2/log.txt; jobs/lib/env.sh; docs/decisions.md (q)

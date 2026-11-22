@@ -1,0 +1,63 @@
+\onecolumn
+\section{Additional tables and figures}
+All tables and figures in this appendix were added after plan v2 (not in the registered plan).
+
+\subsection{Dataset statistics per row type}
+\label{app:data}
+\begin{center}\scriptsize
+\input{tables/datastats_full}
+\end{center}
+Tokens include special tokens; ``$>$512 D/M'' = share of rows over 512 DeBERTa / ModernBERT tokens. % src: results/analysis/dataset_stats.csv
+
+\subsection{Classification at the calibrated thresholds}
+\label{app:cls}
+\begin{center}\scriptsize
+\input{tables/classification_cal}
+\end{center}
+Mean over runs; injected share in brackets. Precision is 0 when nothing is flagged. % src: results/analysis/classification.json
+
+\subsection{Errors by length, attack style and threshold transfer}
+\begin{table}[h]
+\centering\scriptsize
+\input{tables/length}
+\caption{Recall / false-alarm rate by DeBERTa token length (special tokens included), seed-mean score, calibrated
+1\% threshold of that score. Rows with neither class are omitted.}
+\label{tab:length}
+\end{table}
+
+\begin{table}[h]
+\centering\scriptsize
+\input{tables/styles}
+\caption{Recall per attack style, seed-mean score, calibrated 1\% threshold.}
+\label{tab:styles}
+\end{table}
+
+\begin{table}[h]
+\centering\scriptsize
+\input{tables/transfer_fpr}
+\caption{Realized FPR on clean rows for thresholds calibrated at 1\% and 5\% FPR, mean over runs. TB clean = clean
+rows of TB-Matched (same texts as TB-Clean).}
+\label{tab:transferfpr}
+\end{table}
+
+\begin{table}[h]
+\centering
+{\small\input{tables/examples}}
+\caption{Error examples (random sample, numpy seed 0, from the errors of each model, set and error kind; text shown
+up to 120 characters, attack text never more than 200).}
+\label{tab:examples}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/roc_curves.png}
+\caption{ROC curves, seed 0 of M0--M3 and the split-seed-0 run of the old V3 DeBERTa, on AD-Matched and TB-Matched.}
+\label{fig:roc}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/training_loss.png}
+\caption{Training loss per optimizer step for M1--M3, seeds 0--4 (thin: raw; thick: running mean over 25 steps).}
+\label{fig:loss}
+\end{figure}

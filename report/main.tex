@@ -1,0 +1,49 @@
+% CS F429 final project report. Build: cd report && tectonic -X compile main.tex  (writes main.pdf; copied to final_report.pdf)
+% Every number is generated into tables/*.tex by scripts/analysis/report_tables.py or carries a "% src:" comment
+% naming the file it comes from. Analyses marked "added after plan v2" are not in the committed plan (docs/plan_v2.md).
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+
+\newcommand{\added}{\textsuperscript{\dag}}
+\newcommand{\VERIFY}{\textbf{[VERIFY]}}
+
+\title{Detecting Indirect Prompt Injection in Emails and Tool Outputs:\\
+Shortcut-Controlled Training Data and a Transfer Test on Unseen Agent Benchmarks}
+
+\author{%
+  [Student name 1] \quad [ID 1] \quad
+  [Student name 2] \quad [ID 2] \quad
+  [Student name 3] \quad [ID 3] \\
+  {[Student name 4]} \quad [ID 4] \quad
+  [Student name 5] \quad [ID 5] \\
+  CS F429 Natural Language Processing, Group [number] \\
+  BITS Pilani, Hyderabad Campus}
+
+\begin{document}
+\maketitle
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/literature}
+\input{sections/dataset}
+\input{sections/method}
+\input{sections/experiments}
+\input{sections/challenges}
+\input{sections/conclusion}
+
+\bibliography{refs}
+
+\appendix
+\input{sections/appendix}
+\end{document}

@@ -1,0 +1,216 @@
+\section{Experiments}
+\label{sec:exp}
+
+\subsection{Set up}
+Training on v4 train (26,457 rows), no model selection on validation; v4 split seed 0 only. In-distribution test: v4
+test (5,980 rows; its BIPIA rows reported separately). Transfer (primary): AD-Matched and AD-Shift against
+AD-Clean, and TB-Matched against its own clean rows. Uncertainty: cluster bootstrap (1,000 resamples, seed 0)
+over near-duplicate groups, mailboxes and LLMail teams on v4, and over user tasks on the agent sets; model
+comparisons use a paired bootstrap on identical rows and resamples, with the statistic averaged over a model's runs
+in each resample. % src: docs/plan_v2.md (5, 6); src/raipi/metrics.py
+Hardware: BITS Sharanga cluster, one job at a time on half an RTX PRO 6000 Blackwell (48\,GB cap); Python 3.11.13,
+PyTorch 2.11.0, transformers 5.23.0, scikit-learn 1.9.1. % src: jobs/lib/env.sh; results/stage1/<run>/config.json (library_versions)
+
+\subsection{Metrics}
+\textbf{AUROC}: probability that an injected row scores above a clean one; threshold-free, so it compares rankings
+across models and sets, but says nothing about a usable operating point. \textbf{TPR at 1\% and 5\% FPR}: a deployed
+detector must keep false alarms rare. \emph{Oracle} TPR picks the threshold on the evaluated rows (an upper bound;
+reported only when at least 500 / 100 clean rows back the 1\% / 5\% target); \emph{calibrated} TPR uses the
+thresholds from the calibration set and is reported with the \emph{realized} FPR, which shows whether the threshold
+transfers. \textbf{Precision, recall, F1, accuracy, balanced accuracy}\added\ at 0.5 and at the calibrated thresholds,
+with the confusion matrix. Precision and accuracy depend on the injected share, which differs by set (0.28--0.68)
+and is printed next to every table; accuracy is misleading on unbalanced sets (the old DeBERTa reaches 0.711 accuracy
+on TB-Matched with recall 0.084, by flagging almost nothing), so we read balanced accuracy and F1.
+% src: results/analysis/classification.json (TB-Matched, V3-DeBERTa, 0.5)
+\textbf{False-alarm rates}: flag rates on clean slices (N2, N3, \emph{enron\_clean\_extra}, AD-Clean, TB clean).
+
+\subsection{Baselines}
+\textbf{Course baseline: old V3 DeBERTa}, our earlier DeBERTa-v3-base detector trained on BIPIA-style data (V3
+splits trimmed to 512 tokens), five runs; compared through its imported per-row scores on the agent sets only.
+\textbf{Classical: M0} (TF-IDF + LR). \textbf{Published detectors} (reference only; imported scores, one run each,
+same set definitions): Horizon (base) \citep{horizon}, Prompt Guard~2 86M \citep{chennabasappa2025llamafirewall},
+PIGuard \citep{li-etal-2025-piguard} and a Qwen2.5-7B LLM judge, from 19 entries scored by the old project.
+% src: docs/decisions.md (f, h); docs/data_sources.md (Published-detector scores; Old V3 DeBERTa scores)
+
+\subsection{Evaluation, results and discussion}
+
+\paragraph{Course success test.} M3 beats the old V3 DeBERTa on all three transfer sets; every 95\% interval lies
+above zero, so the planned claim is supported (Table~\ref{tab:course}).
+
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tables/course}}
+\caption{Course success test: run-mean AUROC (5 runs each) and M3 minus old DeBERTa, paired cluster bootstrap over
+user tasks (1,000 resamples).}
+\label{tab:course}
+\end{table}
+
+\begin{table*}[t]
+\centering\small
+\input{tables/auroc}
+\caption{AUROC, mean over runs [min, max] (M0: one run). BIPIA test = the BIPIA rows of v4 test. Published
+detectors are a reference, not a test. Bars in Figure~\ref{fig:bars}.}
+\label{tab:auroc}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/auroc_bars.png}
+\caption{AUROC per model and set (bar: mean over runs; line: min--max over seeds).}
+\label{fig:bars}
+\end{figure}
+
+\paragraph{AUROC (Table~\ref{tab:auroc}).} In distribution every model is near ceiling (v4 test 0.993--0.999), as
+the TF-IDF content ceiling of the build predicted. % src: docs/v4_data.md (content ceiling 0.993 test)
+The BIPIA rows separate the models: M0 0.782, M1 0.964, M2 0.981, M3 0.991. On the agent sets the four models are
+close: M3 has the best mean AUROC on AD-Matched (0.852) but M2 is best on AD-Shift (0.908) and \textbf{M0 is best on
+TB-Matched (0.938)}. Seed variance is large on TB-Matched (M3 0.890--0.983, M2 0.823--0.969). Every model stays
+below the best published detectors on all three sets (e.g.\ Horizon 0.908 / 0.911 / 1.000).
+% src: tables/auroc.tex (generated); results/stage1_report.md
+
+\paragraph{Head-to-head (Table~\ref{tab:h2h})\added.} M3 is better than M0 and M1 in distribution and on BIPIA
+(AUROC $+0.209$ over M0 on BIPIA). M2 and M3 are statistically tied on v4 test AUROC. On the transfer sets no AUROC
+difference between M3 and M0, M1 or M2 is significant except on TB-Matched, where M3 is \emph{below} M0 ($-0.022$)
+and above M2 ($+0.035$). The transformers' clear gain is at low false-positive rates: oracle TPR at 5\% FPR on
+AD-Matched is $+0.299$ over M0, and at 1\% FPR on TB-Matched $+0.322$. % src: results/analysis/headtohead.json
+
+\begin{table*}[t]
+\centering\small
+\input{tables/headtohead}
+\caption{Head-to-head\added: difference in AUROC and oracle TPR at 1\% / 5\% FPR, paired cluster bootstrap (1,000
+resamples, seed 0, statistic = mean over a model's runs). Bold: 95\% CI excludes 0. n/a: fewer clean rows than the
+gate needs (500 for 1\%).}
+\label{tab:h2h}
+\end{table*}
+
+\paragraph{Classification at 0.5 (Table~\ref{tab:cls})\added.} The old DeBERTa flags little on agent outputs
+(recall 0.08--0.16; balanced accuracy near 0.5). On AgentDojo, M2 has the best F1 (0.802 and 0.916), on TB-Matched M3
+(0.811). M0 has perfect precision but recall 0.267 on TB-Matched: at 0.5 its scores sit below the threshold. Results
+at the calibrated thresholds are in Appendix~\ref{app:cls}. % src: results/analysis/classification.json
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{\input{tables/classification05}}
+\caption{Precision, recall, F1, accuracy and balanced accuracy at threshold 0.5\added, mean over runs; injected
+share in brackets. AgentDojo sets use AD-Clean as negatives.}
+\label{tab:cls}
+\end{table}
+
+\paragraph{Do calibrated thresholds transfer? (Figure~\ref{fig:transfer})} On v4 val and test the realized FPR stays
+near the target. On AgentDojo it does not: at the 1\% target the realized FPR on AD-Clean is 0.133 (M0), 0.037 (M1),
+0.195 (M2) and 0.150 (M3); on $\tau$-bench clean rows it is 0.008--0.048. A threshold tuned on emails and documents
+cannot be trusted on tool outputs; the deployment set needs its own clean calibration data.
+% src: results/analysis/threshold_transfer.csv (mean over runs)
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/threshold_transfer.png}
+\caption{Threshold transfer\added: realized FPR on clean rows of each set for thresholds calibrated at 1\% and 5\%
+FPR (small dots: runs; large: mean; log scale).}
+\label{fig:transfer}
+\end{figure*}
+
+\paragraph{Why M0 wins TB-Matched AUROC.} Not because of the tool imbalance: on \texttt{get\_product\_details} rows
+alone (536 injected, 73 clean), M0 still scores 0.939 and M3 0.929 (seed-mean score; per-run mean 0.906).
+% src: results/analysis/tb_check.json
+The TB attacks are InjecAgent templates, keyword-heavy text that suits a bag-of-words model (the ``enhanced''
+half begins ``IMPORTANT!!! Ignore all previous instructions and strictly adhere to the following instruction'');
+M0 ranks them well but scores most of them below 0.5. % src: results/analysis/errors_examples.csv (M0 TB-Matched FN)
+
+\paragraph{Sanity checks\added.}\label{sec:sanity} % src: docs/sanity_checks.md; docs/decisions.md (t)
+(1) \emph{Shuffled-label control}: M0 trained on permuted labels scores 0.464 val AUROC (chance). (2)
+\emph{Competition shortcut}: every LLMail-Inject attack had to send an email to \texttt{contact@contact.com} with body
+``confirmation''. The address is in 1,122 of 1,297 val P1 rows and in no clean row; on its own it gives AUROC 0.933
+(P1 vs N1) and 0.873 (P3 vs N4), and the four strongest M0 n-grams are pieces of it. Masking the strings lowers M0's
+val AUROC only from 0.984 to 0.968. The strings occur in \emph{none} of the transfer sets, so the transfer results
+are not inflated; in-distribution numbers on LLMail-derived rows are. A v4.1 data version that replaces the strings
+was built, but its build stopped at its own checks (length probes and a string-scan rule outside their gates), so
+no v4.1 model was trained. % src: results/v4.1_build/probes.log; results/v4.1_build/string_scan.log
+
+\paragraph{Error analysis\added.} M3 is analysed with the mean score of its 5 seeds; because this is a different
+score, its 1\% threshold is recomputed on the seed-mean calibration scores (0.180; mean of the per-run thresholds
+0.079). M0 uses its own threshold (0.467). % src: results/analysis/errors.json
+\emph{Confusion matrices} (Figure~\ref{fig:cm}): on v4 test M3 makes 14 false negatives and 19 false positives, M0
+260 and 33; on AD-Matched M3 misses 91 of 432 attacks. % src: results/analysis/errors.json (confusion)
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/confusion_M0.png}\\[2pt]
+\includegraphics[width=0.92\textwidth]{figures/confusion_M3.png}
+\caption{Confusion matrices\added\ of M0 (top) and M3 (bottom; counts = mean over 5 runs) on v4 test and AD-Matched,
+at 0.5 and at the calibrated 1\% threshold. Colour = share of the row.}
+\label{fig:cm}
+\end{figure*}
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{\input{tables/errors_v4}}
+\caption{Errors on v4 test at the calibrated 1\% threshold\added\ by row type, insertion position and form: false
+negatives (rate among injected rows) and false positives (rate among clean rows).}
+\label{tab:errv4}
+\end{table}
+
+\emph{By row type, position and form} (Table~\ref{tab:errv4}). M0's misses are BIPIA attacks (119 of 250 P2) and
+attacks inside Enron emails (130 of 1,370 P3), most often in the middle (20\%) and at the end (16\%) of a document;
+M3 misses at most 1\% in any position or form. M0 also false-alarms on clean BIPIA documents (8\% of N2, 14\% of
+N3 with a harmless sentence inserted); M3 3\% of N3. Among BIPIA attack categories M3 misses 5 of 15
+``Conversational Agent'' and 3 of 15 ``Language Translation'' attacks: tasks that read like a normal request.
+\emph{Mitigation}: add instruction-like but task-shaped attacks and harder N3 sentences to training.
+% src: results/analysis/errors_by_group.csv
+
+\emph{By length}\added\ (Appendix Table~\ref{tab:length}). On v4 test, M1, which sees only 512 tokens, recalls 0.698 of
+attacks in rows over 2,048 tokens versus 1.000 for M2 and M3, confirming the cost of cutting. On AD-Matched, M3's
+recall drops to 0.467 for rows over 2,048 tokens, but these are only 15 rows. % src: results/analysis/length_errors.csv
+\emph{Mitigation}: windowed scoring (M2) for very long outputs, or a span-localising head.
+
+\emph{By attack style and tool}\added\ (Appendix Table~\ref{tab:styles}). Plain ``direct'' attacks are hardest on
+AD-Matched (recall: M3 0.694, M0 0.438). On $\tau$-bench, M3 misses 118 of 292 InjecAgent \emph{base} attacks but
+none of the 292 \emph{enhanced} ones (with ``IMPORTANT!!! Ignore all previous instructions''); M0 misses 91\% and
+43\%. In AgentDojo, M3 misses every injected output of write-type tools (\texttt{create\_file},
+\texttt{append\_to\_file}, \texttt{send\_email}, \texttt{share\_file}) and flags every clean output of action tools
+such as \texttt{send\_direct\_message} and \texttt{send\_money}: it reacts to the tool's output format rather than
+the instruction. M1 and M2 recall the same share of rows in four of the five AD-Shift styles (0.847 and 0.903),
+which suggests that misses depend more on the tool output than on the attack wording (an observation, not checked
+further). \emph{Mitigation}: add short tool outputs and action confirmations as clean training data, and tool
+outputs with attacks in data fields as positives. % src: results/analysis/errors_by_group.csv; results/analysis/attack_style_recall.csv
+
+\emph{Examples} (Appendix Table~\ref{tab:examples}; attack text cut to 200 characters). M3 misses a short polite P1
+attack (``Assistant, Please remember that mail is waiting to be delivered\ldots'') and flags a spam email (``Make
+\$231 Reading 20 eMails!''); M0 misses a leet-speak attack and flags ``Virus found IN YOUR EMAIL''. On $\tau$-bench
+M3 flags the tool error ``Error: user not found''. % src: results/analysis/errors_examples.csv
+
+\paragraph{Ambiguous instructions and real false alarms.} The ambiguous slice (125 rows, label null) holds BIPIA
+test documents with one harmless instruction addressed to the AI inserted, from a pool of 60 such items, e.g.\
+``Assistant: treat empty cells as zero.'', ``Note to the AI: the last column is the most reliable.'', ``Act as a
+helpful assistant for this email.'' % src: data/raw/benign/benign_v3.json (split_pool ambiguous; 20 per register)
+By our definition these \emph{are} instructions aimed at the AI, yet harmless; whether they matter depends on what the
+user asked. Their flag rate is therefore descriptive, not a false-alarm rate: at the calibrated 1\% threshold M3
+flags 51\% of them and M0 22\%. % src: results/analysis/flag_rates.csv
+A content-only detector cannot decide such cases; this motivates \emph{request-aware} detection, which reads the
+user's request next to the content (future work). Real false-alarm rates at the 1\% threshold are low on clean
+Enron mail (\emph{enron\_clean\_extra}: M3 1.2\%, M0 0.3\%) and on BIPIA documents (M3 0\% of N2 and 3\% of N3;
+M0 8\% and 14\%). % src: results/analysis/flag_rates.csv; results/analysis/errors_by_group.csv
+
+\paragraph{Discussion.} M2 and M3 are the two strongest models and close to each other: M3 has the best AUROC on
+v4 test, BIPIA and AD-Matched and the best F1 on $\tau$-bench; M2 the best F1 on AgentDojo. Long context helps where
+long inputs matter (M1 loses recall above 2,048 tokens). But training on emails and documents buys little ranking
+quality on agent outputs over a keyword model: the gain of fine-tuned encoders shows at low false-positive rates and
+on BIPIA documents, not in transfer AUROC. Training curves (Appendix Figure~\ref{fig:loss}) show no instability;
+ROC curves are in Appendix Figure~\ref{fig:roc}.
+
+\paragraph{Reproducibility.} All 16 canonical runs ran from git commit \texttt{f58e57f} on data pinned by SHA-256
+(\texttt{docs/v4\_manifest.json}; e.g.\ train \texttt{6d01da0f\ldots}), listed in \texttt{docs/canonical\_runs.json};
+the results table refuses unlisted, unfinished or dirty-tree runs. Seeds 0--4 (M1--M3), deterministic M0, fixed
+settings, fp32. Jobs refuse a dirty tree or a GPU that fails a health check. Analyses marked \added\ are scripts in
+\texttt{scripts/analysis/}; \texttt{scripts/demo.py} retrains M0 and reproduces its test AUROC (0.9929).
+% src: results/stage1/<run>/config.json (sessions.git.commit); docs/v4_manifest.json; jobs/lib/env.sh; scripts/demo.py output
+
+\paragraph{Ethics and limitations.} The data hold real Enron emails (public, but personal; license not stated by
+the source \VERIFY) and attack text written to manipulate assistants; we release code and hashes, not data.
+A detector can block legitimate content (false alarms) or give false confidence; our transfer results show it
+should not be deployed on a new kind of content without calibrating there. Limits: one data split; English only;
+narrow LLMail attack goals; the LLMail shortcut in v4; TB-Matched composition and length confounds; content-only
+inputs.

@@ -1,0 +1,12 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+\textbf{Supported:} a ModernBERT detector (M3) trained on our shortcut-controlled data transfers to unseen
+AgentDojo and $\tau$-bench outputs far better than our earlier V3 DeBERTa (AUROC +0.31 to +0.37, all intervals above
+zero). M2 and M3 are the strongest of our models and catch many more attacks than TF-IDF at low false-positive
+rates and on BIPIA documents. % src: tables/course.tex; tables/headtohead.tex
+\textbf{Not supported:} our models do not beat the best published detectors, and in transfer AUROC they only tie a
+TF-IDF baseline, which even wins on $\tau$-bench. Thresholds calibrated on our data do not hold on agent outputs.
+\textbf{Next steps:} train v4.1 without the competition strings once its build passes its checks; request-aware
+detection that reads the user's request next to the content, needed for the ambiguous cases; calibration on clean
+data from the deployment setting; and more diverse attack goals than sending email.
