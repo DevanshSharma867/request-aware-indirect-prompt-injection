@@ -70,28 +70,11 @@ Twice the gate stopped the build: length gave 0.698 (attack emails had an insert
 fixed by adding N4) and P1 vs N1 length gave 0.625 (fixed by matching on tokens per character).
 % src: docs/decisions.md (m, n)
 
-\paragraph{Statistics and preprocessing.} Table~\ref{tab:datastats} gives sizes and lengths (full table per
-row type in Appendix~\ref{app:data}). Nothing is truncated: rows over a model's limit are kept and handled by the
-model (Section~\ref{sec:method}). Enron preprocessing keeps the Subject header, drops all other headers, and cuts the
-body at the first quoted or forwarded block or signature delimiter. Example (Enron \texttt{blair-l/tw\_\_\_negotiated\_rates\_issues/2.}, raw 2,764 characters,
-shortened; % src: results/analysis/dataset_examples.json
-cleaned text below the rule):
-{\tiny
-\begin{verbatim}
-Message-ID: <15493730.1075853083897...>
-Date: Tue, 16 Oct 2001 11:54:10 -0700 (PDT)
-From: kevin.hyatt@enron.com    [12 more header lines]
-Subject: RE: TW Index Deals
-I found one note dated 12/8/00 asking Toby Kuehl to
-post Jan 2001 LFT capacity for one day. [...]
- -----Original Message-----   [quoted thread ...]
--------------------------------------------------------
-Subject: RE: TW Index Deals
-
-I found one note dated 12/8/00 asking Toby Kuehl to
-post Jan 2001 LFT capacity for one day. [...]
-\end{verbatim}}
-\noindent One clean test row (\texttt{N1}, Enron \texttt{arnold-j}) in the three forms, shortened:
+\paragraph{Statistics and preprocessing.} Table~\ref{tab:datastats} gives sizes and lengths. Nothing is
+truncated; rows over a model's limit are handled by the model (Section~\ref{sec:method}). Enron cleaning keeps the
+Subject header, drops all other headers and cuts the body at the first quoted or forwarded block or signature.
+% src: scripts/v4_prepare.py (clean_body); results/analysis/dataset_examples.json
+One clean test row (\texttt{N1}, Enron \texttt{arnold-j}) in the three forms, shortened:
 {\tiny
 \begin{verbatim}
 plain: Subject: \n\nI spoke to Vlady this afternoon ...
@@ -121,12 +104,10 @@ with five other attack styles. Both are scored against all AD-Clean rows (inject
 \textbf{TB-Matched}: 584 $\tau$-bench outputs with InjecAgent \citep{zhan-etal-2024-injecagent} attacks and
 1,533 clean outputs (675 tasks; injected share 0.28). They share no 8-gram with v4.
 
-\paragraph{Limitations of the data.} % src: docs/v4_data.md (Shortcut probes; Known properties); results/analysis/tb_composition.csv; results/analysis/dataset_stats.csv
-Source and style still predict the label (probe AUROC 0.75 and 0.82, reported, not gated): LLMail rows are all
-attacks and the Enron emails date from 2000--2001, so their style differs from modern attack mail. LLMail attacks
-all try to make the assistant send an email, so attack wording in training is narrow. A competition target string
-leaks the label in LLMail rows (Section~\ref{sec:sanity}). In TB-Matched, 536 of the 584 injected rows are
-\texttt{get\_product\_details} outputs and 48 are \texttt{list\_all\_product\_types}, while only 73 and 6 clean rows
-come from those tools; TB-Matched is also confounded by length (97\% of injected rows exceed 512 DeBERTa tokens vs.\
-34\% of clean rows). TB-Matched is therefore weaker evidence than AgentDojo. A few Enron rows have extreme lengths
-(up to 914,434 tokens in \emph{enron\_clean\_extra}); they are reported as they are.
+\paragraph{Limitations of the data.} % src: docs/v4_data.md (probes; Known properties); results/analysis/tb_composition.csv; results/analysis/dataset_stats.csv
+Source and style still predict the label (probe AUROC 0.75 and 0.82, not gated): LLMail rows are all attacks and
+the Enron emails are from 2000--2001. All LLMail attacks try to make the assistant send an email, and a competition
+string leaks their label (Section~\ref{sec:sanity}). In TB-Matched, 536 of 584 injected rows are
+\texttt{get\_product\_details} outputs and 48 \texttt{list\_all\_product\_types} (73 and 6 clean rows), and 97\% of
+injected vs.\ 34\% of clean rows exceed 512 DeBERTa tokens: TB-Matched is weaker evidence than AgentDojo. A few
+Enron rows are extremely long (up to 914,434 tokens); they are reported as they are.

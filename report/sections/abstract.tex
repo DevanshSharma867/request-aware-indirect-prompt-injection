@@ -1,17 +1,10 @@
 \begin{abstract}
-An AI agent that reads emails, documents or tool outputs can be steered by text hidden in them: an instruction
-aimed at the AI, placed inside data (\emph{indirect prompt injection}). We train detectors that read such content
-and flag injected instructions, and ask whether a detector trained on our own data transfers to two agent
-benchmarks it never saw, AgentDojo and $\tau$-bench. We build a 26,457-row training set from LLMail-Inject attacks,
-Enron emails and BIPIA documents % src: docs/v4_data.md (Final files)
-in which length, format (plain, JSON, YAML), insertion position and the presence of an inserted block do not reveal
-the label, with automatic shortcut probes that stop the build when they do. We compare TF-IDF with logistic regression
-(M0), DeBERTa-v3 cut at 512 tokens (M1), DeBERTa-v3 over windows (M2) and ModernBERT with 8,192-token context (M3),
-five seeds each for M1--M3. M3 beats the course baseline, the old V3 DeBERTa, on all three transfer sets
-(AUROC +0.37, +0.35 and +0.31, paired-bootstrap 95\% intervals above zero). % src: results/stage1_table.json (course_success_test)
-In distribution, M2 and M3 are the strongest models. On the transfer sets, the TF-IDF baseline ties them in AUROC and
-beats M3 on $\tau$-bench, while the transformers catch far more attacks at low false-positive rates. Calibrated
-thresholds do not transfer: at a 1\% target, M3 flags 15\% of clean AgentDojo outputs. % src: results/analysis/threshold_transfer.csv
-None of our models reaches the best published detectors. We also report a competition shortcut found in LLMail data,
-and show that ambiguous, harmless instructions addressed to the AI cannot be decided from content alone.
+Indirect prompt injection places an instruction aimed at the AI inside data an agent reads. We train content
+detectors on a 26,457-row set built from LLMail-Inject, Enron and BIPIA % src: docs/v4_data.md
+in which length, format, insertion position and inserted blocks do not reveal the label, with shortcut probes that
+stop the build. We compare TF-IDF with logistic regression (M0), DeBERTa-v3 cut at 512 tokens (M1) or over windows
+(M2) and long-context ModernBERT (M3) on two unseen agent benchmarks, AgentDojo and $\tau$-bench. M3 beats our old
+V3 DeBERTa on all three transfer sets (AUROC +0.37, +0.35, +0.31; intervals above zero). % src: results/stage1_table.json
+TF-IDF ties the transformers in transfer AUROC and wins on $\tau$-bench; the transformers catch more attacks at low
+false-positive rates. Calibrated thresholds do not transfer, and no model reaches the best published detectors.
 \end{abstract}

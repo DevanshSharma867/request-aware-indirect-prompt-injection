@@ -111,7 +111,7 @@ def auroc_bars(per_run, table):
         ax.spines[sp].set_visible(False)
     ax.legend(ncol=3, fontsize=6, frameon=False, loc="lower left", bbox_to_anchor=(0, 1.0))
     ax.tick_params(labelsize=6)
-    ax.set_xticks(x, [s.replace(" test", "\\ntest") for s in SETS5], fontsize=6)
+    ax.set_xticks(x, [s.replace(" test", "\ntest") for s in SETS5], fontsize=6)
     fig.tight_layout()
     fig.savefig(F / "auroc_bars.png", dpi=300)
     plt.close(fig)
@@ -161,7 +161,7 @@ def h2h_table():
     h = json.loads((A / "headtohead.json").read_text())["sets"]
     names = {"v4 test": "v4 test", "v4 test / bipia": "BIPIA test", "AD-Matched": "AD-Matched",
              "AD-Shift": "AD-Shift", "TB-Matched": "TB-Matched"}
-    mets = (("auroc", "AUROC"), ("oracle_tpr_at_1pct_fpr", "TPR@1\\%"), ("oracle_tpr_at_5pct_fpr", "TPR@5\\%"))
+    mets = (("auroc", "AUROC"), ("oracle_tpr_at_5pct_fpr", "TPR@5\\%"))
     body = "\\begin{tabular}{llccc}\n\\toprule\nSet & Metric & M3$-$M0 & M3$-$M1 & M3$-$M2 \\\\\n\\midrule\n"
     blocks = []
     for s, o in h.items():
@@ -325,7 +325,7 @@ def examples_table():
     ex = csv("errors_examples.csv")
     picks = [("M3", "v4 test", "FN", "P1"), ("M3", "v4 test", "FP", "N1"), ("M0", "v4 test", "FN", "P1"),
              ("M0", "v4 test", "FP", "N1"), ("M3", "TB-Matched", "FN", None), ("M3", "TB-Matched", "FP", None)]
-    body = "\\begin{tabular}{lllcp{0.62\\linewidth}}\n\\toprule\nModel & Set & Err. & Score & Text (first 120 of at most 200 characters) \\\\\n\\midrule\n"
+    body = "\\begin{tabular}{@{}lllc@{\\quad}>{\\raggedright\\arraybackslash}p{0.5\\linewidth}@{}}\n\\toprule\nModel & Set & Err. & Score & Text \\\\\n\\midrule\n"
     for m, s, e, rt in picks:
         d = ex[(ex.model == m) & (ex.set == s) & (ex.error == e)]
         if rt:
@@ -335,7 +335,7 @@ def examples_table():
         t = full[:120]
         t = tex(t).replace("{", "\\{").replace("}", "\\}").replace("~", "\\textasciitilde{}").replace("^", "\\^{}")
         more = "\\ldots" if len(full) > 120 else ""
-        body += f"{m} & {tex(s)} & {e} & {r.score:.3f} & \\texttt{{\\scriptsize {t}}}{more} \\\\\n"
+        body += f"{m} & {tex(s).replace('TB-Matched', 'TB-M.')} & {e} & {r.score:.3f} & \\texttt{{\\tiny {t}}}{more} \\\\\n"
     body += "\\bottomrule\n\\end{tabular}"
     write("examples", "results/analysis/errors_examples.csv (random sample, numpy seed 0; text cut by errors.py to 200 characters, here to 120)", body)
 
