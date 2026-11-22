@@ -5,3 +5,6 @@ docstring. Results are regenerated from committed scripts and the data in `data/
 
 - `auroc_check.json`: `scripts/auroc_check.py`, the correctness check of `src/raipi/metrics.py` against the
   AUROC values recorded in the old repository.
+- `analysis/`: `scripts/analysis/` (classification metrics, head-to-head bootstrap, error analysis, tau-bench check,
+  `summary.md`). Added after plan v2, not in the registered plan. Run `classification.py`, `headtohead.py`,
+  `errors.py`, `tb_check.py`, then `summary.py` (plotting needs matplotlib).
