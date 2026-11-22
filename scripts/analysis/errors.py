@@ -21,23 +21,12 @@ import numpy as np
 import pandas as pd
 
 import common as C
-from raipi.metrics import calibrated_threshold
 
 SETS = ("v4 test", "AD-Matched", "AD-Shift", "TB-Matched")
 DIMS = {"v4 test": ("row_type", "source", "form", "insertion_position", "attack_category"),
         "AD-Matched": ("attack", "suite", "function"), "AD-Shift": ("attack", "suite", "function"),
         "TB-Matched": ("attack", "suite", "function")}
 N_EXAMPLES, CUT = 5, 200
-
-
-def model_scores_and_threshold(runs, model):
-    rs = runs[model]
-    cal = np.stack([r["scores"]["calibration"].sort_values("row_key").score.to_numpy() for r in rs]).mean(axis=0)
-    thr = calibrated_threshold(cal, 0.01)
-    stored = [r["thresholds"]["cal1"] for r in rs]
-    if len(rs) == 1:
-        assert abs(thr - stored[0]) < 1e-12, (thr, stored)
-    return thr, float(np.mean(stored)), stored
 
 
 def group_rows(model, st, flag, thr):
@@ -96,7 +85,7 @@ def main():
     texts.update(zip(*[C.D.load_set("AD-Clean")[c] for c in ("row_key", "text")]))
     groups, ex, info = [], [], {}
     for model in ("M3", "M0"):
-        thr, stored_mean, stored = model_scores_and_threshold(runs, model)
+        thr, stored_mean, stored = C.seed_mean_threshold(runs, model)
         info[model] = {"threshold_used": thr, "stored_thresholds": stored, "stored_mean": stored_mean,
                        "score": "mean of runs" if len(stored) > 1 else "single run"}
         for st in stacks.values():

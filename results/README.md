@@ -7,4 +7,5 @@ docstring. Results are regenerated from committed scripts and the data in `data/
   AUROC values recorded in the old repository.
 - `analysis/`: `scripts/analysis/` (classification metrics, head-to-head bootstrap, error analysis, tau-bench check,
   `summary.md`). Added after plan v2, not in the registered plan. Run `classification.py`, `headtohead.py`,
-  `errors.py`, `tb_check.py`, then `summary.py` (plotting needs matplotlib).
+  `errors.py`, `tb_check.py`, then `summary.py` (plotting needs matplotlib). Report additions: `dataset_stats.py`,
+  `model_details.py`, `length_errors.py`, `figures.py`, then `summary_additions.py` (`summary_additions.md`).

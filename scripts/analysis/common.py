@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 import stage1_results_table as T  # noqa: E402
 from raipi.stage1 import data as D  # noqa: E402
+from raipi.metrics import calibrated_threshold  # noqa: E402
 from raipi.stage1.evaluate import PAIRINGS, pairing  # noqa: E402
 
 LABEL = "added after plan v2, not in the registered plan"
@@ -173,3 +174,15 @@ def derived(c: dict) -> dict:
     f1 = (2 * prec * rec / (prec + rec) if prec + rec > 0 else 0.0) if pos else float("nan")
     return {"precision": prec, "recall": rec, "f1": f1, "accuracy": (tp + tn) / n,
             "balanced_accuracy": (rec + spec) / 2 if pos and neg else float("nan")}
+
+
+def seed_mean_threshold(runs, model, target=0.01):
+    """Calibrated threshold of the seed-mean score: the run rule (calibrated_threshold) applied to the mean over
+    runs of the calibration scores. Returns (threshold, mean of stored per-run thresholds, stored thresholds)."""
+    rs = runs[model]
+    cal = np.stack([r["scores"]["calibration"].sort_values("row_key").score.to_numpy() for r in rs]).mean(axis=0)
+    thr = calibrated_threshold(cal, target)
+    stored = [r["thresholds"]["cal1" if target == 0.01 else "cal5"] for r in rs]
+    if len(rs) == 1:
+        assert abs(thr - stored[0]) < 1e-12, (thr, stored)
+    return thr, float(np.mean(stored)), stored
